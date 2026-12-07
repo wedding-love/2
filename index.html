@@ -37,7 +37,7 @@
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  /* ============ БАЗА ============ */
+  /* ============ БАЗА + НАТИВНЫЙ СКРОЛЛ ЧЕРЕЗ HTML ============ */
   html, body {
     width: 100%;
     margin: 0;
@@ -45,10 +45,9 @@
     background: #000;
   }
 
-  /* СКРОЛЛ — нативный, на html (это самый надёжный способ на мобильных) */
   html {
-    overflow: hidden;              /* до открытия — заблокирован */
-    overscroll-behavior-y: none;   /* без pull-to-refresh */
+    overflow: hidden;
+    overscroll-behavior-y: none;
     scroll-behavior: smooth;
   }
 
@@ -72,16 +71,16 @@
     width: 100%;
   }
 
-  /* ============ БЛОК 1 — ГЕРОЙ ============ */
+  /* ============ БЛОК 1 — ГЕРОЙ (фон Изображение 101.jpeg) ============ */
   .hero {
     min-height: 100vh;
     min-height: 100dvh;
-    background: url('Изображение 95.jpeg') center center / cover no-repeat;
+    background: url('Изображение 101.jpeg') center center / cover no-repeat;
     background-color: #e8dcc8;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: clamp(40px, 9vh, 110px) 4vw clamp(28px, 5vh, 60px);
+    padding: clamp(48px, 11vh, 130px) 4vw clamp(28px, 5vh, 60px);
     text-align: center;
     box-sizing: border-box;
   }
@@ -90,7 +89,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: clamp(10px, 2vw, 26px);
+    gap: clamp(14px, 2.4vw, 32px);
   }
 
   /* ============ ОБЩИЙ КЛАСС ЗАГОЛОВКОВ ============ */
@@ -105,7 +104,7 @@
 
   .names {
     color: #fff;
-    text-shadow: 0 2px 16px rgba(0, 0, 0, .4);
+    text-shadow: 0 2px 16px rgba(0, 0, 0, .45);
 
     opacity: 0;
     transform: translateY(-30px);
@@ -133,7 +132,7 @@
 
   .date {
     color: #fff;
-    text-shadow: 0 1px 10px rgba(0, 0, 0, .35);
+    text-shadow: 0 1px 10px rgba(0, 0, 0, .4);
 
     opacity: 0;
     transform: translateY(-30px);
@@ -198,14 +197,14 @@
     user-select: none;
   }
 
-  /* ============ БЛОК 2 ============ */
+  /* ============ БЛОК 2 — ПРИГЛАШЕНИЕ ============ */
   .story {
     background: #efe4d0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: clamp(60px, 10vh, 140px) 6vw clamp(60px, 10vh, 140px);
-    gap: clamp(30px, 5vw, 70px);
+    padding: clamp(70px, 11vh, 150px) 6vw clamp(70px, 11vh, 150px);
+    gap: clamp(34px, 5vw, 68px);
     text-align: center;
   }
 
@@ -222,70 +221,13 @@
     max-width: 780px;
   }
 
-  /* ===== ФОТО С ДАТОЙ ===== */
-  .photo-wrap {
-    position: relative;
-    display: inline-block;
-    max-width: 100%;
-    margin-top: clamp(10px, 2vw, 30px);
-  }
-
-  .story-photo {
-    display: block;
-    max-width: min(90vw, 720px);
-    width: 100%;
-    height: auto;
-    filter: drop-shadow(0 24px 48px rgba(0, 0, 0, .35));
-  }
-
-  .photo-date {
-    position: absolute;
-    left: 50%;
-    top: 24%;
-    transform: translateX(-50%) translateY(20px);
-    color: var(--brown);
-    text-shadow:
-      0 0 22px rgba(255, 255, 255, .9),
-      0 2px 14px rgba(255, 255, 255, .7),
-      0 1px 2px rgba(255, 255, 255, .6);
-    pointer-events: none;
-    user-select: none;
-
-    opacity: 0;
-    transition:
-      opacity 1.3s ease,
-      transform 1.3s cubic-bezier(.22, 1, .36, 1);
-  }
-
-  .photo-wrap.visible .photo-date {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-    transition-delay: .4s;
-    animation: dateBreathe 3.6s ease-in-out 2s infinite;
-  }
-
-  @keyframes dateBreathe {
-    0%, 100% {
-      text-shadow:
-        0 0 22px rgba(255, 255, 255, .9),
-        0 2px 14px rgba(255, 255, 255, .7),
-        0 1px 2px rgba(255, 255, 255, .6);
-    }
-    50% {
-      text-shadow:
-        0 0 32px rgba(255, 255, 255, 1),
-        0 2px 24px rgba(255, 255, 255, .95),
-        0 1px 2px rgba(255, 255, 255, .75);
-    }
-  }
-
   /* ===== КОЛЛАЖ ===== */
   .collage {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: clamp(10px, 1.6vw, 20px);
     width: min(90vw, 720px);
-    margin-top: clamp(10px, 2vw, 30px);
+    margin-top: clamp(6px, 1.4vw, 18px);
   }
 
   .collage-item {
@@ -346,7 +288,6 @@
     overflow: hidden;
   }
 
-  /* после клика интро пропускает тач-события на скролл */
   body.opened .intro {
     pointer-events: none;
   }
@@ -458,7 +399,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .q, .center, .envelope, .hint, .names, .date, .scroll-hint,
-    .reveal, .photo-date, .collage-item {
+    .reveal, .collage-item {
       transition-duration: .01ms !important;
       transition-delay: 0s !important;
       animation: none;
@@ -470,7 +411,7 @@
 
   <section class="content">
 
-    <!-- ===== БЛОК 1 ===== -->
+    <!-- ===== БЛОК 1 (фон Изображение 101.jpeg) ===== -->
     <div class="hero">
       <div class="top">
         <div class="names title">Александр <span class="amp">&amp;</span> Мария</div>
@@ -483,7 +424,7 @@
       </div>
     </div>
 
-    <!-- ===== БЛОК 2 ===== -->
+    <!-- ===== БЛОК 2 (без фото 96) ===== -->
     <div class="story">
       <p class="greeting title reveal">Дорогие близкие и друзья!</p>
 
@@ -492,13 +433,6 @@
         самый счастливый день нашей жизни — день нашей свадьбы.
         Будем счастливы видеть вас среди наших гостей.
       </p>
-
-      <div class="photo-wrap reveal">
-        <img class="story-photo"
-             src="Изображение 96-Photoroom.png"
-             alt="Фото пары">
-        <div class="photo-date title">12.09.2027</div>
-      </div>
 
       <div class="collage reveal">
         <div class="collage-item"><img src="Изображение 100.jpeg" alt=""></div>
@@ -536,18 +470,13 @@
   function openInvitation() {
     if (document.documentElement.classList.contains('opened')) return;
 
-    // 1) класс на html включает нативный скролл html
     document.documentElement.classList.add('opened');
     document.body.classList.add('opened');
 
-    // 2) принудительный reflow — чтобы Safari сразу «увидел» скролл
     void document.documentElement.offsetHeight;
-
-    // 3) «толчок» — заставляем браузер зарегистрировать скролл-контейнер
     window.scrollTo(0, 1);
     window.scrollTo(0, 0);
 
-    // 4) убираем заставку после завершения анимации
     setTimeout(() => { intro.style.display = 'none'; }, 4400);
   }
 
