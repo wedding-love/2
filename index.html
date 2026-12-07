@@ -271,6 +271,126 @@
     opacity: 1; transform: translateY(0) scale(1); transition-delay: .45s;
   }
 
+  /* ============ БЛОК 3 — МЕСТО ПРОВЕДЕНИЯ (лёгкий кремовый оттенок) ============ */
+  .venue {
+    background: #faf7f2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: clamp(70px, 11vh, 150px) 6vw clamp(70px, 11vh, 150px);
+    gap: clamp(24px, 3.6vw, 44px);
+    text-align: center;
+  }
+
+  .venue-title {
+    color: var(--black);
+  }
+
+  /* декоративная точка-разделитель */
+  .venue-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    opacity: .55;
+  }
+
+  .venue-divider::before,
+  .venue-divider::after {
+    content: '';
+    display: block;
+    width: clamp(28px, 6vw, 60px);
+    height: 1px;
+    background: var(--black);
+  }
+
+  .venue-divider span {
+    display: block;
+    width: 5px;
+    height: 5px;
+    background: var(--black);
+    border-radius: 50%;
+  }
+
+  .venue-address {
+    font-family: 'OldStandard', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(15px, 2.1vw, 24px);
+    line-height: 1.7;
+    color: var(--black);
+    max-width: 640px;
+    opacity: .85;
+  }
+
+  .venue-address strong {
+    font-style: normal;
+    font-weight: 700;
+    display: block;
+    margin-bottom: .3em;
+    letter-spacing: .04em;
+  }
+
+  .venue-photo {
+    width: min(90vw, 720px);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .14);
+  }
+
+  .venue-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* кнопка «Показать на карте» */
+  .map-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 18px 44px;
+    border: 1.5px solid var(--black);
+    border-radius: 999px;
+    font-family: 'OldStandard', serif;
+    font-weight: 400;
+    font-size: clamp(13px, 1.6vw, 17px);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--black);
+    text-decoration: none;
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background .4s ease,
+      color .4s ease,
+      transform .35s cubic-bezier(.22, 1, .36, 1),
+      box-shadow .4s ease;
+  }
+
+  .map-btn svg {
+    width: 1.1em;
+    height: 1.1em;
+    flex-shrink: 0;
+    transition: transform .35s ease;
+  }
+
+  .map-btn:hover,
+  .map-btn:focus-visible,
+  .map-btn:active {
+    background: var(--black);
+    color: #fff;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .22);
+    transform: translateY(-2px);
+  }
+
+  .map-btn:hover svg,
+  .map-btn:active svg {
+    transform: translateY(-2px) scale(1.1);
+  }
+
   /* ===== ПОЯВЛЕНИЕ БЛОКОВ ===== */
   .reveal {
     opacity: 0;
@@ -297,7 +417,6 @@
     pointer-events: none;
   }
 
-  /* 4 четверти с тем же фоном = единое фото до клика */
   .q {
     position: absolute;
     width: 50%;
@@ -381,7 +500,6 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* подпись на светлом фоне — коричневая (читается лучше) */
   .hint {
     font-family: 'OldStandard', serif;
     font-style: italic;
@@ -406,7 +524,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .q, .center, .envelope, .hint, .names, .date, .scroll-hint,
-    .reveal, .collage-item {
+    .reveal, .collage-item, .map-btn {
       transition-duration: .01ms !important;
       transition-delay: 0s !important;
       animation: none;
@@ -447,6 +565,37 @@
         <div class="collage-item"><img src="Изображение 98.jpeg"  alt=""></div>
         <div class="collage-item"><img src="Изображение 97.jpeg"  alt=""></div>
       </div>
+    </div>
+
+    <!-- ===== БЛОК 3 — МЕСТО ПРОВЕДЕНИЯ ===== -->
+    <div class="venue">
+      <p class="venue-title title reveal">Место проведения</p>
+
+      <div class="venue-divider reveal"><span></span></div>
+
+      <p class="venue-address reveal">
+        <strong>Загородный клуб «Белый сад»</strong>
+        г. Москва, ул. Примерная, 1<br>
+        Сбор гостей в 15:00
+      </p>
+
+      <div class="venue-photo reveal">
+        <img src="Изображение 104.jpeg" alt="Место проведения">
+      </div>
+
+      <!-- ВАЖНО: замените ссылку на реальный адрес места -->
+      <a class="map-btn reveal"
+         href="https://yandex.ru/maps/?text=Москва,+ул.+Примерная,+1"
+         target="_blank"
+         rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        Показать на карте
+      </a>
     </div>
 
   </section>
