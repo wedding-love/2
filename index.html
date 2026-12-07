@@ -174,7 +174,7 @@
     transition-delay: 1.15s;
   }
 
-  /* ===== Кнопка «Листайте вниз» — как в примере ===== */
+  /* ===== «Листайте вниз» — просто белый текст без подложки ===== */
   .scroll-hint {
     margin-top: auto;
     padding-top: 40px;
@@ -195,21 +195,21 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: rgba(255, 255, 255, 0.96);
-    color: #1a1a1a;
-    padding: 11px 24px;
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: #ffffff;
     font-family: 'Montserrat', sans-serif;
     font-size: clamp(10px, 1.4vw, 12px);
     font-weight: 500;
-    letter-spacing: 1.2px;
+    letter-spacing: 2.4px;
     text-transform: uppercase;
     white-space: nowrap;
-    border: none;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    -webkit-backdrop-filter: blur(2px);
-    backdrop-filter: blur(2px);
-    transition: background .25s ease, transform .25s ease, box-shadow .25s ease;
+    text-shadow:
+      0 2px 12px rgba(0, 0, 0, .55),
+      0 1px 3px rgba(0, 0, 0, .35);
+    transition: opacity .25s ease, transform .25s ease;
     -webkit-tap-highlight-color: transparent;
     -webkit-appearance: none;
     appearance: none;
@@ -217,21 +217,20 @@
 
   .scroll-down-btn:hover,
   .scroll-down-btn:focus-visible {
-    background: #ffffff;
-    transform: scale(1.03);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    opacity: .8;
+    transform: translateY(-1px);
     outline: none;
   }
 
-  .scroll-down-btn:active { transform: scale(0.98); }
+  .scroll-down-btn:active { transform: translateY(0); }
 
   .scroll-down-btn svg {
-    margin-left: 8px;
+    margin-left: 10px;
     width: 11px;
     height: 11px;
     fill: none;
-    stroke: #1a1a1a;
-    stroke-width: 1.2;
+    stroke: #ffffff;
+    stroke-width: 1.4;
     flex-shrink: 0;
   }
 
@@ -848,7 +847,6 @@
     max-width: 640px;
   }
 
-  /* карточки — в ряд, каждая квадрат */
   .contacts-list {
     display: flex;
     flex-direction: row;
@@ -918,14 +916,29 @@
     text-transform: none;
   }
 
-  /* ============ БЛОК 9 — ФИНАЛЬНОЕ ФОТО (уменьшено) ============ */
-  .final-photo {
+  /* ============ БЛОК 9 — ФИНАЛЬНЫЙ (заголовок + фото) ============ */
+  .final {
     background: #111111;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: clamp(45px, 7vh, 85px) 6vw;
+    gap: clamp(28px, 4vw, 48px);
+    color: #ffffff;
+  }
+
+  .final-title {
+    color: #ffffff;
+    white-space: normal;
+    font-size: clamp(28px, 6vw, 68px);
+  }
+
+  .final-photo {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: clamp(45px, 7vh, 85px) 6vw;
-    text-align: center;
+    width: 100%;
   }
 
   .final-photo img {
@@ -1449,11 +1462,15 @@
       </div>
     </div>
 
-    <!-- ===== БЛОК 9 — ФИНАЛЬНОЕ ФОТО (уменьшено) ===== -->
-    <div class="final-photo">
-      <img class="anim-scale"
-           src="Изображение 106-Photoroom.png"
-           alt="Финальное фото">
+    <!-- ===== БЛОК 9 — «Мы вас очень ждём!» + финальное фото ===== -->
+    <div class="final">
+      <h2 class="title final-title anim-fade-up">Мы вас очень ждём!</h2>
+
+      <div class="final-photo">
+        <img class="anim-scale"
+             src="Изображение 106-Photoroom.png"
+             alt="Финальное фото">
+      </div>
     </div>
 
   </section>
@@ -1539,12 +1556,10 @@
   /* ===== кнопка «Листайте вниз» ===== */
   document.getElementById('scrollDownBtn')?.addEventListener('click', () => {
     const story = document.querySelector('.story');
-    if (story) {
-      story.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    if (story) story.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  /* ===== универсальный наблюдатель anim-* с stagger по индексу ===== */
+  /* ===== универсальный наблюдатель anim-* ===== */
   const fadeObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -1630,8 +1645,6 @@
 
     if (!name) { guestForm.querySelector('#guestName').focus(); return; }
     if (!attend) return;
-
-    /* fetch('https://formspree.io/f/xxxxx', { method: 'POST', body: new FormData(guestForm) }); */
 
     guestForm.classList.add('hidden');
     formSuccess.classList.add('visible');
