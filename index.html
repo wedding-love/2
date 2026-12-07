@@ -37,7 +37,7 @@
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  /* ============ БАЗА + СКРОЛЛ ЧЕРЕЗ BODY ============ */
+  /* ============ БАЗА + НАТИВНЫЙ СКРОЛЛ ЧЕРЕЗ BODY ============ */
   html, body {
     width: 100%;
     min-height: 100%;
@@ -90,7 +90,7 @@
     gap: clamp(8px, 1.4vw, 20px);
   }
 
-  /* ===== ИМЕНА — Ekaterina (декоративный рукописный) ===== */
+  /* ===== ИМЕНА — Ekaterina ===== */
   .names {
     font-family: 'Ekaterina', 'OldStandard', serif;
     font-weight: 400;
@@ -125,24 +125,21 @@
     vertical-align: middle;
   }
 
-  /* ===== ДАТА — OldStandard Italic ===== */
+  /* ===== ДАТА — Ekaterina (как и имена) ===== */
   .date {
-    font-family: 'OldStandard', serif;
-    font-style: italic;
+    font-family: 'Ekaterina', 'OldStandard', serif;
     font-weight: 400;
-    font-size: clamp(15px, 2.4vw, 34px);
-    letter-spacing: .28em;
-    text-transform: uppercase;
+    font-size: clamp(22px, 3.6vw, 52px);
+    letter-spacing: .02em;
     color: #fff;
     white-space: nowrap;
     text-shadow: 0 1px 10px rgba(0, 0, 0, .35);
-    padding-left: .28em;
 
     opacity: 0;
     transform: translateY(-30px);
     transition:
-      opacity 1.2s ease,
-      transform 1.2s cubic-bezier(.22, 1, .36, 1);
+      opacity 1.4s ease,
+      transform 1.4s cubic-bezier(.22, 1, .36, 1);
   }
 
   body.opened .date {
@@ -212,11 +209,11 @@
     text-align: center;
   }
 
-  /* приветствие — OldStandard Bold */
+  /* ===== Приветствие — Ekaterina (как имена) ===== */
   .greeting {
-    font-family: 'OldStandard', serif;
-    font-weight: 700;
-    font-size: clamp(30px, 5.4vw, 84px);
+    font-family: 'Ekaterina', 'OldStandard', serif;
+    font-weight: 400;
+    font-size: clamp(40px, 7vw, 108px);
     line-height: 1.2;
     color: var(--brown);
     letter-spacing: .01em;
@@ -244,8 +241,8 @@
     opacity: 0;
     transform: translateY(30px);
     transition:
-      opacity 1s ease,
-      transform 1s cubic-bezier(.22, 1, .36, 1);
+      opacity 1.1s ease,
+      transform 1.1s cubic-bezier(.22, 1, .36, 1);
   }
 
   .animate-lines.visible .line {
@@ -254,10 +251,10 @@
   }
 
   .animate-lines.visible .line:nth-child(1) { transition-delay: 0s;   }
-  .animate-lines.visible .line:nth-child(2) { transition-delay: .18s; }
-  .animate-lines.visible .line:nth-child(3) { transition-delay: .36s; }
-  .animate-lines.visible .line:nth-child(4) { transition-delay: .54s; }
-  .animate-lines.visible .line:nth-child(5) { transition-delay: .72s; }
+  .animate-lines.visible .line:nth-child(2) { transition-delay: .2s;  }
+  .animate-lines.visible .line:nth-child(3) { transition-delay: .4s;  }
+  .animate-lines.visible .line:nth-child(4) { transition-delay: .6s;  }
+  .animate-lines.visible .line:nth-child(5) { transition-delay: .8s;  }
 
   /* ===== ФОТО С ДАТОЙ ВНУТРИ ===== */
   .photo-wrap {
@@ -275,16 +272,16 @@
     filter: drop-shadow(0 24px 48px rgba(0, 0, 0, .35));
   }
 
-  /* дата — OldStandard Bold, коричневая, чуть ниже верхнего края */
+  /* дата — Ekaterina (как имена), коричневая */
   .photo-date {
     position: absolute;
     left: 50%;
-    top: 24%;                     /* ⬇ чуть ниже (было 18%) */
+    top: 24%;
     transform: translateX(-50%) translateY(20px);
-    font-family: 'OldStandard', serif;
-    font-weight: 700;
-    font-size: clamp(28px, 6vw, 80px);
-    letter-spacing: .04em;
+    font-family: 'Ekaterina', 'OldStandard', serif;
+    font-weight: 400;
+    font-size: clamp(36px, 7.6vw, 104px);
+    letter-spacing: .01em;
     color: var(--brown);
     text-shadow:
       0 0 22px rgba(255, 255, 255, .9),
@@ -303,9 +300,8 @@
   .photo-wrap.visible .photo-date {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
-    transition-delay: .35s;
-    /* после появления — лёгкое «дыхание» свечения */
-    animation: dateBreathe 3.6s ease-in-out 1.9s infinite;
+    transition-delay: .4s;
+    animation: dateBreathe 3.6s ease-in-out 2s infinite;
   }
 
   @keyframes dateBreathe {
@@ -323,13 +319,13 @@
     }
   }
 
-  /* ===== АНИМАЦИЯ ПОЯВЛЕНИЯ БЛОКОВ (фото) ===== */
+  /* ===== ПОЯВЛЕНИЕ БЛОКА ФОТО ===== */
   .reveal {
     opacity: 0;
     transform: translateY(60px);
     transition:
-      opacity 1.3s ease,
-      transform 1.3s cubic-bezier(.22, 1, .36, 1);
+      opacity 1.4s ease,
+      transform 1.4s cubic-bezier(.22, 1, .36, 1);
   }
 
   .reveal.visible {
@@ -533,38 +529,48 @@
 
   function openInvitation() {
     if (document.body.classList.contains('opened')) return;
+
+    // всегда стартуем с первого блока
+    window.scrollTo(0, 0);
     document.body.classList.add('opened');
+
+    // подстраховка: ещё раз на 0 после включения скролла
+    requestAnimationFrame(() => window.scrollTo(0, 0));
+
     setTimeout(() => { intro.style.display = 'none'; }, 4400);
   }
 
   openBtn.addEventListener('click', openInvitation);
   centerInner.addEventListener('click', openInvitation);
 
-  /* ===== появление строк текста ===== */
-  const lines = document.querySelectorAll('.animate-lines');
-  const ioLines = new IntersectionObserver((entries) => {
+  /* ===== появление блоков ТОЛЬКО при полной видимости =====
+     threshold: 0.85  — элемент должен быть виден минимум на 85%
+     rootMargin снизу -10% — «полная видимость» = в пределах 90% высоты экрана
+     для фото порог чуть ниже (0.6), т.к. фото может быть высоким        */
+  const textEls  = document.querySelectorAll('.animate-lines');
+  const photoEls = document.querySelectorAll('.reveal');
+
+  const ioText = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
-        ioLines.unobserve(entry.target);
+        ioText.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
+  }, { threshold: 0.85, rootMargin: '0px 0px -10% 0px' });
 
-  lines.forEach(el => ioLines.observe(el));
+  textEls.forEach(el => ioText.observe(el));
 
-  /* ===== появление блока с фото ===== */
-  const reveals = document.querySelectorAll('.reveal');
-  const ioReveal = new IntersectionObserver((entries) => {
+  const ioPhoto = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
-        ioReveal.unobserve(entry.target);
+        ioPhoto.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+  }, { threshold: 0.6, rootMargin: '0px 0px -10% 0px' });
 
-  reveals.forEach(el => ioReveal.observe(el));
+  photoEls.forEach(el => ioPhoto.observe(el));
 </script>
 
 </body>
