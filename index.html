@@ -63,7 +63,7 @@
     --line: rgba(17, 17, 17, .7);
   }
 
-  /* ============ АНИМАЦИИ (как в примере) ============ */
+  /* ============ АНИМАЦИИ ============ */
   .anim-fade-up {
     opacity: 0;
     transform: translateY(40px);
@@ -119,7 +119,6 @@
     gap: clamp(16px, 2.8vw, 38px);
   }
 
-  /* заголовки — Lighthaus */
   .title {
     font-family: 'Lighthaus', 'Montserrat', sans-serif;
     font-weight: 400;
@@ -147,7 +146,6 @@
     transition-delay: .9s;
   }
 
-  /* амперсанд — Cormorant Garamond Italic (из примера) */
   .names .amp {
     display: inline-block;
     font-family: 'Cormorant Garamond', serif;
@@ -176,13 +174,12 @@
     transition-delay: 1.15s;
   }
 
+  /* ===== Кнопка «Листайте вниз» — как в примере ===== */
   .scroll-hint {
     margin-top: auto;
     padding-top: 40px;
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
+    justify-content: center;
     opacity: 0;
     transform: translateY(16px);
     transition: opacity 1.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.7s cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -194,32 +191,48 @@
     transition-delay: 1.4s;
   }
 
-  .scroll-text {
+  .scroll-down-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.96);
+    color: #1a1a1a;
+    padding: 11px 24px;
     font-family: 'Montserrat', sans-serif;
-    font-weight: 300;
-    font-size: clamp(11px, 1.6vw, 14px);
-    letter-spacing: .3em;
+    font-size: clamp(10px, 1.4vw, 12px);
+    font-weight: 500;
+    letter-spacing: 1.2px;
     text-transform: uppercase;
-    color: #fff;
-    text-shadow:
-      0 2px 12px rgba(0, 0, 0, .55),
-      0 1px 3px rgba(0, 0, 0, .35);
-    user-select: none;
+    white-space: nowrap;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    transition: background .25s ease, transform .25s ease, box-shadow .25s ease;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-appearance: none;
+    appearance: none;
   }
 
-  .scroll-line {
-    width: 2px;
-    height: clamp(46px, 7vh, 78px);
-    background: #fff;
-    opacity: .9;
-    transform-origin: top center;
-    animation: linePulse 2.6s ease-in-out infinite;
-    box-shadow: 0 0 10px rgba(0, 0, 0, .35);
+  .scroll-down-btn:hover,
+  .scroll-down-btn:focus-visible {
+    background: #ffffff;
+    transform: scale(1.03);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    outline: none;
   }
 
-  @keyframes linePulse {
-    0%, 100% { transform: scaleY(.55); opacity: .65; }
-    50%      { transform: scaleY(1);   opacity: 1;   }
+  .scroll-down-btn:active { transform: scale(0.98); }
+
+  .scroll-down-btn svg {
+    margin-left: 8px;
+    width: 11px;
+    height: 11px;
+    fill: none;
+    stroke: #1a1a1a;
+    stroke-width: 1.2;
+    flex-shrink: 0;
   }
 
   /* ============ ОБЩЕЕ ДЛЯ БЕЛЫХ БЛОКОВ ============ */
@@ -251,7 +264,6 @@
     max-width: 760px;
   }
 
-  /* дата — Bodoni Moda (из примера) */
   .wedding-date {
     font-family: 'Bodoni Moda', serif;
     font-weight: 400;
@@ -488,7 +500,6 @@
   .event:nth-child(odd) .event-card  { text-align: right; }
   .event:nth-child(even) .event-card { text-align: left; }
 
-  /* время в карточке — Lighthaus */
   .event-time {
     font-family: 'Lighthaus', 'Montserrat', sans-serif;
     font-size: clamp(24px, 3.6vw, 46px);
@@ -497,7 +508,6 @@
     letter-spacing: .02em;
   }
 
-  /* описание — Montserrat */
   .event-title {
     font-family: 'Montserrat', sans-serif;
     font-weight: 300;
@@ -537,7 +547,7 @@
     }
   }
 
-  /* ============ БЛОК 5 — ДРЕСС-КОД + ПАЛИТРА ============ */
+  /* ============ БЛОК 5 — ДРЕСС-КОД ============ */
   .dresscode-text {
     font-family: 'Montserrat', sans-serif;
     font-weight: 300;
@@ -620,7 +630,7 @@
     transform: translateY(-2px);
   }
 
-  /* ============ БЛОК 7 — АНКЕТА ГОСТЯ (на чёрном фоне) ============ */
+  /* ============ БЛОК 7 — АНКЕТА ГОСТЯ ============ */
   .guest-form {
     background: #111111;
     display: flex;
@@ -814,7 +824,7 @@
 
   .form.hidden { display: none; }
 
-  /* ============ БЛОК 8 — КОНТАКТЫ (на чёрном фоне) ============ */
+  /* ============ БЛОК 8 — КОНТАКТЫ (квадратные карточки) ============ */
   .contacts {
     background: #111111;
     display: flex;
@@ -838,28 +848,34 @@
     max-width: 640px;
   }
 
+  /* карточки — в ряд, каждая квадрат */
   .contacts-list {
     display: flex;
-    flex-direction: column;
-    gap: clamp(14px, 2vw, 22px);
-    width: min(92vw, 480px);
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+    gap: clamp(14px, 2.2vw, 24px);
+    width: min(92vw, 460px);
   }
 
   .contact-item {
+    flex: 1 1 0;
+    aspect-ratio: 1 / 1;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: clamp(14px, 2vw, 20px) clamp(18px, 2.5vw, 26px);
+    justify-content: center;
+    gap: clamp(10px, 1.4vw, 14px);
+    padding: clamp(14px, 2vw, 22px);
     border: 1px solid rgba(255, 255, 255, .35);
-    border-radius: 12px;
+    border-radius: 14px;
     text-decoration: none;
     color: #ffffff;
-    font-family: 'Lighthaus', 'Montserrat', serif;
-    font-size: clamp(16px, 2vw, 22px);
-    letter-spacing: .05em;
-    text-transform: uppercase;
-    transition: background .35s ease, border-color .35s ease, transform .35s cubic-bezier(.22, 1, .36, 1);
+    text-align: center;
+    transition:
+      background .35s ease,
+      border-color .35s ease,
+      transform .35s cubic-bezier(.22, 1, .36, 1);
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -868,31 +884,12 @@
   .contact-item:active {
     background: rgba(255, 255, 255, .08);
     border-color: #ffffff;
-    transform: translateY(-2px);
-  }
-
-  .contact-name {
-    text-align: left;
-    line-height: 1.3;
-    text-transform: none;
-    font-family: 'Lighthaus', serif;
-    font-size: clamp(20px, 2.6vw, 28px);
-  }
-
-  .contact-role {
-    display: block;
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 300;
-    font-size: clamp(11px, 1.4vw, 13px);
-    color: rgba(255, 255, 255, .6);
-    margin-top: 6px;
-    letter-spacing: .06em;
-    text-transform: none;
+    transform: translateY(-3px);
   }
 
   .contact-icon {
-    width: clamp(30px, 4vw, 40px);
-    height: clamp(30px, 4vw, 40px);
+    width: clamp(34px, 5vw, 44px);
+    height: clamp(34px, 5vw, 44px);
     flex-shrink: 0;
     display: flex;
     align-items: center;
@@ -902,7 +899,26 @@
 
   .contact-icon svg { width: 100%; height: 100%; display: block; }
 
-  /* ============ БЛОК 9 — ФИНАЛЬНОЕ ФОТО ============ */
+  .contact-name {
+    font-family: 'Lighthaus', serif;
+    font-size: clamp(16px, 2vw, 22px);
+    line-height: 1.2;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  .contact-role {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: clamp(10px, 1.3vw, 12px);
+    color: rgba(255, 255, 255, .6);
+    margin-top: 6px;
+    letter-spacing: .06em;
+    text-transform: none;
+  }
+
+  /* ============ БЛОК 9 — ФИНАЛЬНОЕ ФОТО (уменьшено) ============ */
   .final-photo {
     background: #111111;
     display: flex;
@@ -914,7 +930,7 @@
 
   .final-photo img {
     display: block;
-    width: min(88vw, 640px);
+    width: min(70vw, 480px);
     height: auto;
     user-select: none;
     pointer-events: none;
@@ -1162,8 +1178,12 @@
       </div>
 
       <div class="scroll-hint">
-        <p class="scroll-text">Листайте вниз</p>
-        <div class="scroll-line"></div>
+        <button class="scroll-down-btn" id="scrollDownBtn" type="button">
+          Листайте вниз
+          <svg viewBox="0 0 10 10" aria-hidden="true">
+            <polyline points="1,3 5,7 9,3"/>
+          </svg>
+        </button>
       </div>
     </div>
 
@@ -1387,7 +1407,7 @@
       </div>
     </div>
 
-    <!-- ===== БЛОК 8 — КОНТАКТЫ ===== -->
+    <!-- ===== БЛОК 8 — КОНТАКТЫ (квадратные карточки) ===== -->
     <div class="contacts">
       <h2 class="title section-title anim-fade-up">Контакты</h2>
 
@@ -1401,14 +1421,14 @@
            href="https://t.me/alexander"
            target="_blank"
            rel="noopener noreferrer">
-          <span class="contact-name">
-            Александр
-            <span class="contact-role">@alexander</span>
-          </span>
           <span class="contact-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24">
               <path fill="currentColor" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
             </svg>
+          </span>
+          <span class="contact-name">
+            Александр
+            <span class="contact-role">@alexander</span>
           </span>
         </a>
 
@@ -1416,20 +1436,20 @@
            href="https://t.me/maria"
            target="_blank"
            rel="noopener noreferrer">
-          <span class="contact-name">
-            Мария
-            <span class="contact-role">@maria</span>
-          </span>
           <span class="contact-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24">
               <path fill="currentColor" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
             </svg>
           </span>
+          <span class="contact-name">
+            Мария
+            <span class="contact-role">@maria</span>
+          </span>
         </a>
       </div>
     </div>
 
-    <!-- ===== БЛОК 9 — ФИНАЛЬНОЕ ФОТО ===== -->
+    <!-- ===== БЛОК 9 — ФИНАЛЬНОЕ ФОТО (уменьшено) ===== -->
     <div class="final-photo">
       <img class="anim-scale"
            src="Изображение 106-Photoroom.png"
@@ -1516,7 +1536,15 @@
   openBtn.addEventListener('click', openInvitation);
   centerInner.addEventListener('click', openInvitation);
 
-  /* ===== универсальный наблюдатель anim-* с stagger по индексу соседей ===== */
+  /* ===== кнопка «Листайте вниз» ===== */
+  document.getElementById('scrollDownBtn')?.addEventListener('click', () => {
+    const story = document.querySelector('.story');
+    if (story) {
+      story.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+  /* ===== универсальный наблюдатель anim-* с stagger по индексу ===== */
   const fadeObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -1535,7 +1563,7 @@
   document.querySelectorAll('.anim-fade-up, .anim-fade-left, .anim-fade-right, .anim-scale')
     .forEach(el => fadeObserver.observe(el));
 
-  /* ===== события программы — поочерёдное появление ===== */
+  /* ===== события программы ===== */
   const events = document.querySelectorAll('.event');
   const ioEvents = new IntersectionObserver((entries) => {
     let counter = 0;
@@ -1550,7 +1578,7 @@
   }, { threshold: 0.25, rootMargin: '0px 0px -8% 0px' });
   events.forEach(el => ioEvents.observe(el));
 
-  /* ===== палитра — поочерёдное появление ===== */
+  /* ===== палитра ===== */
   const palette = document.querySelector('.palette');
   if (palette) {
     const ioPalette = new IntersectionObserver((entries) => {
@@ -1564,7 +1592,7 @@
     ioPalette.observe(palette);
   }
 
-  /* ===== модальное окно «Пожелания» ===== */
+  /* ===== модальное окно ===== */
   const wishesModal = document.getElementById('wishesModal');
   const openWishes  = document.getElementById('openWishesBtn');
 
@@ -1590,7 +1618,7 @@
     if (e.key === 'Escape' && wishesModal.classList.contains('open')) closeModal();
   });
 
-  /* ===== анкета гостя — заглушка отправки ===== */
+  /* ===== анкета ===== */
   const guestForm   = document.getElementById('guestForm');
   const formSuccess = document.getElementById('formSuccess');
 
