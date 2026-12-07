@@ -7,17 +7,31 @@
 <style>
   /* ============ ШРИФТЫ ============ */
   @font-face {
-    font-family: 'Nunito';
-    src: url('Nunito-ExtraLight.ttf') format('truetype');
+    font-family: 'OldStandard';
+    src: url('OldStandard-Regular.ttf') format('truetype');
     font-display: swap;
-    font-weight: 200;
+    font-weight: 400;
     font-style: normal;
   }
   @font-face {
-    font-family: 'Nunito';
-    src: url('Nunito-Light.ttf') format('truetype');
+    font-family: 'OldStandard';
+    src: url('OldStandard-Bold.ttf') format('truetype');
     font-display: swap;
-    font-weight: 300;
+    font-weight: 700;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'OldStandard';
+    src: url('OldStandard-Italic.ttf') format('truetype');
+    font-display: swap;
+    font-weight: 400;
+    font-style: italic;
+  }
+  @font-face {
+    font-family: 'Ekaterina';
+    src: url('ekaterinavelikayaone.ttf') format('truetype');
+    font-display: swap;
+    font-weight: 400;
     font-style: normal;
   }
 
@@ -34,23 +48,20 @@
   }
 
   body {
-    font-family: 'Nunito', sans-serif;
-    font-weight: 300;
+    font-family: 'OldStandard', Georgia, serif;
+    font-weight: 400;
     -webkit-tap-highlight-color: transparent;
     --brown: #3f2a1b;
 
-    /* блокируем скролл до открытия */
     overflow-y: hidden;
     overscroll-behavior-y: none;
     -webkit-overflow-scrolling: touch;
   }
 
-  /* после открытия — нативный плавный скролл body */
   body.opened {
     overflow-y: auto;
   }
 
-  /* ============ КОНТЕЙНЕР КОНТЕНТА ============ */
   .content {
     position: relative;
     z-index: 1;
@@ -76,14 +87,15 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: clamp(6px, 1.1vw, 16px);
+    gap: clamp(8px, 1.4vw, 20px);
   }
 
+  /* ===== ИМЕНА — Ekaterina (декоративный рукописный) ===== */
   .names {
-    font-family: 'Nunito', sans-serif;
-    font-weight: 200;
-    font-size: clamp(24px, 7.4vw, 128px);
-    line-height: 1.1;
+    font-family: 'Ekaterina', 'OldStandard', serif;
+    font-weight: 400;
+    font-size: clamp(28px, 8vw, 130px);
+    line-height: 1.15;
     color: #fff;
     letter-spacing: .01em;
     white-space: nowrap;
@@ -92,8 +104,8 @@
     opacity: 0;
     transform: translateY(-30px);
     transition:
-      opacity 1.2s ease,
-      transform 1.2s cubic-bezier(.22, 1, .36, 1);
+      opacity 1.4s ease,
+      transform 1.4s cubic-bezier(.22, 1, .36, 1);
   }
 
   body.opened .names {
@@ -104,21 +116,27 @@
 
   .names .amp {
     display: inline-block;
-    margin: 0 .14em;
-    font-size: .72em;
+    font-family: 'OldStandard', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: .6em;
+    margin: 0 .18em;
     opacity: .85;
+    vertical-align: middle;
   }
 
+  /* ===== ДАТА — OldStandard Italic ===== */
   .date {
-    font-family: 'Nunito', sans-serif;
-    font-weight: 200;
-    font-size: clamp(15px, 2.5vw, 36px);
-    letter-spacing: .34em;
+    font-family: 'OldStandard', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(15px, 2.4vw, 34px);
+    letter-spacing: .28em;
     text-transform: uppercase;
     color: #fff;
     white-space: nowrap;
     text-shadow: 0 1px 10px rgba(0, 0, 0, .35);
-    padding-left: .34em;
+    padding-left: .28em;
 
     opacity: 0;
     transform: translateY(-30px);
@@ -170,18 +188,19 @@
   }
 
   .scroll-text {
-    font-family: 'Nunito', sans-serif;
-    font-weight: 300;
-    font-size: clamp(13px, 1.7vw, 18px);
-    letter-spacing: .32em;
+    font-family: 'OldStandard', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(12px, 1.6vw, 17px);
+    letter-spacing: .3em;
     text-transform: uppercase;
     color: #fff;
-    padding-left: .32em;
+    padding-left: .3em;
     text-shadow: 0 1px 8px rgba(0, 0, 0, .35);
     user-select: none;
   }
 
-  /* ============ БЛОК 2 — ИСТОРИЯ (фон с тарелкой = 93.jpeg) ============ */
+  /* ============ БЛОК 2 — ИСТОРИЯ (фон 93.jpeg) ============ */
   .story {
     background: url('Изображение 93.jpeg') center center / cover no-repeat;
     background-color: #f0e6d2;
@@ -193,36 +212,52 @@
     text-align: center;
   }
 
-  /* весь текст на втором экране — ТЁМНО-КОРИЧНЕВЫЙ */
+  /* приветствие — OldStandard Bold */
   .greeting {
-    font-family: 'Nunito', sans-serif;
-    font-weight: 200;
-    font-size: clamp(32px, 5.8vw, 88px);
-    line-height: 1.15;
+    font-family: 'OldStandard', serif;
+    font-weight: 700;
+    font-size: clamp(30px, 5.4vw, 84px);
+    line-height: 1.2;
     color: var(--brown);
     letter-spacing: .01em;
-    white-space: nowrap;
     text-shadow:
       0 0 22px rgba(255, 255, 255, .55),
       0 1px 6px rgba(255, 255, 255, .35);
   }
 
+  /* текст приглашения — OldStandard Regular */
   .invitation-text {
-    font-family: 'Nunito', sans-serif;
-    font-weight: 300;
+    font-family: 'OldStandard', serif;
+    font-weight: 400;
     font-size: clamp(16px, 2.3vw, 28px);
     line-height: 1.7;
     color: var(--brown);
-    max-width: 760px;
+    max-width: 820px;
     text-shadow:
       0 0 22px rgba(255, 255, 255, .55),
       0 1px 4px rgba(255, 255, 255, .3);
   }
 
-  .invitation-text .space {
+  /* ===== АНИМАЦИЯ СТРОК ТЕКСТА ===== */
+  .animate-lines .line {
     display: block;
-    height: .8em;
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+      opacity 1s ease,
+      transform 1s cubic-bezier(.22, 1, .36, 1);
   }
+
+  .animate-lines.visible .line {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .animate-lines.visible .line:nth-child(1) { transition-delay: 0s;   }
+  .animate-lines.visible .line:nth-child(2) { transition-delay: .18s; }
+  .animate-lines.visible .line:nth-child(3) { transition-delay: .36s; }
+  .animate-lines.visible .line:nth-child(4) { transition-delay: .54s; }
+  .animate-lines.visible .line:nth-child(5) { transition-delay: .72s; }
 
   /* ===== ФОТО С ДАТОЙ ВНУТРИ ===== */
   .photo-wrap {
@@ -240,16 +275,16 @@
     filter: drop-shadow(0 24px 48px rgba(0, 0, 0, .35));
   }
 
-  /* дата — ещё выше, коричневая, с мягким светлым ореолом */
+  /* дата — OldStandard Bold, коричневая, чуть ниже верхнего края */
   .photo-date {
     position: absolute;
     left: 50%;
-    top: 18%;                     /* ⬆ было bottom: 30% — теперь верхняя зона */
+    top: 24%;                     /* ⬇ чуть ниже (было 18%) */
     transform: translateX(-50%) translateY(20px);
-    font-family: 'Nunito', sans-serif;
-    font-weight: 200;
+    font-family: 'OldStandard', serif;
+    font-weight: 700;
     font-size: clamp(28px, 6vw, 80px);
-    letter-spacing: .06em;
+    letter-spacing: .04em;
     color: var(--brown);
     text-shadow:
       0 0 22px rgba(255, 255, 255, .9),
@@ -269,9 +304,26 @@
     opacity: 1;
     transform: translateX(-50%) translateY(0);
     transition-delay: .35s;
+    /* после появления — лёгкое «дыхание» свечения */
+    animation: dateBreathe 3.6s ease-in-out 1.9s infinite;
   }
 
-  /* ===== АНИМАЦИЯ ПОЯВЛЕНИЯ ПРИ СКРОЛЛЕ ===== */
+  @keyframes dateBreathe {
+    0%, 100% {
+      text-shadow:
+        0 0 22px rgba(255, 255, 255, .9),
+        0 2px 14px rgba(255, 255, 255, .7),
+        0 1px 2px rgba(255, 255, 255, .6);
+    }
+    50% {
+      text-shadow:
+        0 0 32px rgba(255, 255, 255, 1),
+        0 2px 24px rgba(255, 255, 255, .95),
+        0 1px 2px rgba(255, 255, 255, .75);
+    }
+  }
+
+  /* ===== АНИМАЦИЯ ПОЯВЛЕНИЯ БЛОКОВ (фото) ===== */
   .reveal {
     opacity: 0;
     transform: translateY(60px);
@@ -377,16 +429,17 @@
   }
 
   .hint {
-    font-family: 'Nunito', sans-serif;
-    font-weight: 300;
-    font-size: clamp(14px, 2vw, 22px);
-    letter-spacing: .24em;
+    font-family: 'OldStandard', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(13px, 1.9vw, 21px);
+    letter-spacing: .22em;
     text-transform: uppercase;
     color: var(--brown);
     text-align: center;
     line-height: 1.55;
     max-width: 92vw;
-    padding-left: .24em;
+    padding-left: .22em;
     text-shadow: 0 1px 0 rgba(255, 255, 255, .35);
     animation: hintPulse 2.6s ease-in-out infinite;
     user-select: none;
@@ -399,7 +452,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .q, .center, .envelope, .hint, .names, .date, .scroll-hint,
-    .reveal, .photo-date {
+    .reveal, .photo-date, .animate-lines .line {
       transition-duration: .01ms !important;
       transition-delay: 0s !important;
       animation: none;
@@ -409,10 +462,9 @@
 </head>
 <body>
 
-  <!-- ===== ОСНОВНОЙ КОНТЕНТ ===== -->
   <section class="content">
 
-    <!-- БЛОК 1: фон 95 + имена/дата/скролл -->
+    <!-- ===== БЛОК 1 ===== -->
     <div class="hero">
       <div class="top">
         <div class="names">Александр <span class="amp">&amp;</span> Мария</div>
@@ -425,18 +477,24 @@
       </div>
     </div>
 
-    <!-- БЛОК 2: фон 93 + текст приглашения + фото с датой -->
+    <!-- ===== БЛОК 2 ===== -->
     <div class="story">
-      <p class="greeting reveal">Дорогие близкие<br>и друзья!</p>
 
-      <p class="invitation-text reveal">
-        С радостью и волнением приглашаем вас<br>
-        разделить с нами самый счастливый день<br>
-        нашей жизни — день нашей свадьбы.
-        <span class="space"></span>
-        Будем счастливы видеть вас<br>
-        среди наших гостей.
+      <p class="greeting animate-lines">
+        <span class="line">Дорогие близкие</span>
+        <span class="line">и друзья!</span>
       </p>
+
+      <div class="invitation-text animate-lines">
+        <span class="line">С радостью и волнением приглашаем вас</span>
+        <span class="line">разделить с нами самый счастливый день</span>
+        <span class="line">нашей жизни — день нашей свадьбы.</span>
+      </div>
+
+      <div class="invitation-text animate-lines">
+        <span class="line">Будем счастливы видеть вас</span>
+        <span class="line">среди наших гостей.</span>
+      </div>
 
       <div class="photo-wrap reveal">
         <img class="story-photo"
@@ -444,6 +502,7 @@
              alt="Фото пары">
         <div class="photo-date">12.09.2027</div>
       </div>
+
     </div>
 
   </section>
@@ -481,18 +540,31 @@
   openBtn.addEventListener('click', openInvitation);
   centerInner.addEventListener('click', openInvitation);
 
-  /* ===== плавное появление блоков при скролле ===== */
-  const reveals = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
+  /* ===== появление строк текста ===== */
+  const lines = document.querySelectorAll('.animate-lines');
+  const ioLines = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
       if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('visible'), i * 120);
-        io.unobserve(entry.target);
+        entry.target.classList.add('visible');
+        ioLines.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
+
+  lines.forEach(el => ioLines.observe(el));
+
+  /* ===== появление блока с фото ===== */
+  const reveals = document.querySelectorAll('.reveal');
+  const ioReveal = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        ioReveal.unobserve(entry.target);
       }
     });
   }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
 
-  reveals.forEach(el => io.observe(el));
+  reveals.forEach(el => ioReveal.observe(el));
 </script>
 
 </body>
