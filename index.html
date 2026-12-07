@@ -23,11 +23,14 @@
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
+  /* ============ БАЗА + СКРОЛЛ ЧЕРЕЗ BODY ============ */
   html, body {
     width: 100%;
-    height: 100%;
-    overflow: hidden;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
     background: #000;
+    overflow-x: hidden;
   }
 
   body {
@@ -35,16 +38,24 @@
     font-weight: 300;
     -webkit-tap-highlight-color: transparent;
     --brown: #3f2a1b;
+
+    /* блокируем скролл до открытия */
+    overflow-y: hidden;
+    overscroll-behavior-y: none;
+    -webkit-overflow-scrolling: touch;
   }
 
-  /* ============ КОНТЕЙНЕР СТРАНИЦЫ ============ */
-  .content {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
+  /* после открытия — нативный плавный скролл body */
+  body.opened {
     overflow-y: auto;
-    overflow-x: hidden;
-    -webkit-overflow-scrolling: touch;
+  }
+
+  /* ============ КОНТЕЙНЕР КОНТЕНТА ============ */
+  .content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    touch-action: pan-y;
   }
 
   /* ============ БЛОК 1 — ГЕРОЙ (Изображение 95.jpeg) ============ */
@@ -170,7 +181,7 @@
     user-select: none;
   }
 
-  /* ============ БЛОК 2 — ИСТОРИЯ (Изображение 93.jpeg) ============ */
+  /* ============ БЛОК 2 — ИСТОРИЯ (фон с тарелкой = 93.jpeg) ============ */
   .story {
     background: url('Изображение 93.jpeg') center center / cover no-repeat;
     background-color: #f0e6d2;
@@ -182,15 +193,18 @@
     text-align: center;
   }
 
+  /* весь текст на втором экране — ТЁМНО-КОРИЧНЕВЫЙ */
   .greeting {
     font-family: 'Nunito', sans-serif;
     font-weight: 200;
     font-size: clamp(32px, 5.8vw, 88px);
     line-height: 1.15;
-    color: #fff;
+    color: var(--brown);
     letter-spacing: .01em;
-    text-shadow: 0 2px 18px rgba(0, 0, 0, .4);
     white-space: nowrap;
+    text-shadow:
+      0 0 22px rgba(255, 255, 255, .55),
+      0 1px 6px rgba(255, 255, 255, .35);
   }
 
   .invitation-text {
@@ -198,9 +212,11 @@
     font-weight: 300;
     font-size: clamp(16px, 2.3vw, 28px);
     line-height: 1.7;
-    color: #fff;
+    color: var(--brown);
     max-width: 760px;
-    text-shadow: 0 1px 12px rgba(0, 0, 0, .35);
+    text-shadow:
+      0 0 22px rgba(255, 255, 255, .55),
+      0 1px 4px rgba(255, 255, 255, .3);
   }
 
   .invitation-text .space {
@@ -224,29 +240,29 @@
     filter: drop-shadow(0 24px 48px rgba(0, 0, 0, .35));
   }
 
-  /* дата поверх фото — поднята выше и коричневая, с мягким светлым ореолом
-     для читаемости на фотографии */
+  /* дата — ещё выше, коричневая, с мягким светлым ореолом */
   .photo-date {
     position: absolute;
     left: 50%;
-    bottom: 30%;              /* было 8% — поднято выше */
-    transform: translateX(-50%);
+    top: 18%;                     /* ⬆ было bottom: 30% — теперь верхняя зона */
+    transform: translateX(-50%) translateY(20px);
     font-family: 'Nunito', sans-serif;
     font-weight: 200;
     font-size: clamp(28px, 6vw, 80px);
     letter-spacing: .06em;
     color: var(--brown);
     text-shadow:
-      0 0 18px rgba(255, 255, 255, .9),
+      0 0 22px rgba(255, 255, 255, .9),
       0 2px 14px rgba(255, 255, 255, .7),
       0 1px 2px rgba(255, 255, 255, .6);
     white-space: nowrap;
     pointer-events: none;
     user-select: none;
 
-    /* отдельная анимация появления даты (выезд снизу + fade) */
     opacity: 0;
-    transition: opacity 1.3s ease, transform 1.3s cubic-bezier(.22, 1, .36, 1);
+    transition:
+      opacity 1.3s ease,
+      transform 1.3s cubic-bezier(.22, 1, .36, 1);
   }
 
   .photo-wrap.visible .photo-date {
@@ -267,12 +283,6 @@
   .reveal.visible {
     opacity: 1;
     transform: translateY(0);
-  }
-
-  /* дата стартует чуть ниже — переопределяем transform у photo-date,
-     чтобы не конфликтовало с translateX */
-  .photo-wrap.reveal .photo-date {
-    transform: translateX(-50%) translateY(30px);
   }
 
   /* ============ ЗАСТАВКА ============ */
@@ -402,7 +412,7 @@
   <!-- ===== ОСНОВНОЙ КОНТЕНТ ===== -->
   <section class="content">
 
-    <!-- БЛОК 1 -->
+    <!-- БЛОК 1: фон 95 + имена/дата/скролл -->
     <div class="hero">
       <div class="top">
         <div class="names">Александр <span class="amp">&amp;</span> Мария</div>
@@ -415,7 +425,7 @@
       </div>
     </div>
 
-    <!-- БЛОК 2 -->
+    <!-- БЛОК 2: фон 93 + текст приглашения + фото с датой -->
     <div class="story">
       <p class="greeting reveal">Дорогие близкие<br>и друзья!</p>
 
@@ -457,7 +467,7 @@
   </div>
 
 <script>
-  /* ===== открытие приглашения ===== */
+  /* ===== открытие ===== */
   const openBtn     = document.getElementById('openBtn');
   const centerInner = document.getElementById('centerInner');
   const intro       = document.getElementById('intro');
@@ -476,7 +486,6 @@
   const io = new IntersectionObserver((entries) => {
     entries.forEach((entry, i) => {
       if (entry.isIntersecting) {
-        // лёгкий каскад: каждый следующий блок с задержкой
         setTimeout(() => entry.target.classList.add('visible'), i * 120);
         io.unobserve(entry.target);
       }
