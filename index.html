@@ -4,13 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Приглашение</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Bodoni+Moda:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+
 <style>
-  /* ============ ШРИФТ (один на всё — Lighthaus) ============ */
+  /* ============ ШРИФТЫ ============ */
+  @font-face {
+    font-family: 'Lighthaus';
+    src: url('Lighthaus.otf') format('opentype');
+    font-display: swap;
+    font-weight: 300;
+    font-style: normal;
+  }
   @font-face {
     font-family: 'Lighthaus';
     src: url('Lighthaus.otf') format('opentype');
     font-display: swap;
     font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Lighthaus';
+    src: url('Lighthaus.otf') format('opentype');
+    font-display: swap;
+    font-weight: 500;
     font-style: normal;
   }
 
@@ -38,14 +55,42 @@
   body {
     width: 100%;
     min-height: 100vh;
-    font-family: 'Lighthaus', Georgia, serif;
-    font-weight: 400;
-    font-style: normal;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
     -webkit-tap-highlight-color: transparent;
     --brown: #3f2a1b;
     --black: #111111;
     --line: rgba(17, 17, 17, .7);
   }
+
+  /* ============ АНИМАЦИИ (как в примере) ============ */
+  .anim-fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .anim-fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  .anim-fade-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 1.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .anim-fade-left.visible { opacity: 1; transform: translateX(0); }
+
+  .anim-fade-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 1.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .anim-fade-right.visible { opacity: 1; transform: translateX(0); }
+
+  .anim-scale {
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 1.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .anim-scale.visible { opacity: 1; transform: scale(1); }
 
   .content {
     position: relative;
@@ -74,12 +119,14 @@
     gap: clamp(16px, 2.8vw, 38px);
   }
 
+  /* заголовки — Lighthaus */
   .title {
-    font-family: 'Lighthaus', Georgia, serif;
+    font-family: 'Lighthaus', 'Montserrat', sans-serif;
     font-weight: 400;
     font-size: clamp(26px, 6.4vw, 88px);
     line-height: 1.2;
-    letter-spacing: .01em;
+    letter-spacing: .06em;
+    text-transform: uppercase;
     white-space: nowrap;
   }
 
@@ -88,9 +135,10 @@
     text-shadow:
       0 2px 18px rgba(0, 0, 0, .55),
       0 1px 4px rgba(0, 0, 0, .35);
+
     opacity: 0;
-    transform: translateY(-30px);
-    transition: opacity 1.4s ease, transform 1.4s cubic-bezier(.22, 1, .36, 1);
+    transform: translateY(40px);
+    transition: opacity 1.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.7s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
 
   body.opened .names {
@@ -99,12 +147,17 @@
     transition-delay: .9s;
   }
 
+  /* амперсанд — Cormorant Garamond Italic (из примера) */
   .names .amp {
     display: inline-block;
-    font-size: .7em;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: .8em;
     margin: 0 .18em;
     opacity: .9;
     vertical-align: middle;
+    text-transform: none;
   }
 
   .date {
@@ -113,8 +166,8 @@
       0 1px 14px rgba(0, 0, 0, .5),
       0 1px 4px rgba(0, 0, 0, .35);
     opacity: 0;
-    transform: translateY(-30px);
-    transition: opacity 1.4s ease, transform 1.4s cubic-bezier(.22, 1, .36, 1);
+    transform: translateY(40px);
+    transition: opacity 1.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.7s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
 
   body.opened .date {
@@ -132,7 +185,7 @@
     gap: 16px;
     opacity: 0;
     transform: translateY(16px);
-    transition: opacity 1.2s ease, transform 1.2s cubic-bezier(.22, 1, .36, 1);
+    transition: opacity 1.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.7s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
 
   body.opened .scroll-hint {
@@ -142,8 +195,11 @@
   }
 
   .scroll-text {
-    font-size: clamp(14px, 1.9vw, 20px);
-    letter-spacing: .12em;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: clamp(11px, 1.6vw, 14px);
+    letter-spacing: .3em;
+    text-transform: uppercase;
     color: #fff;
     text-shadow:
       0 2px 12px rgba(0, 0, 0, .55),
@@ -186,16 +242,22 @@
   .greeting { color: var(--black); }
 
   .invitation-text {
-    font-size: clamp(16px, 2.3vw, 28px);
-    line-height: 1.85;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: clamp(14px, 1.9vw, 17px);
+    line-height: 1.9;
+    letter-spacing: .02em;
     color: var(--black);
     max-width: 760px;
   }
 
+  /* дата — Bodoni Moda (из примера) */
   .wedding-date {
+    font-family: 'Bodoni Moda', serif;
+    font-weight: 400;
     font-size: clamp(30px, 4.6vw, 58px);
     line-height: 1.2;
-    letter-spacing: .04em;
+    letter-spacing: .06em;
     color: var(--black);
     margin-top: clamp(2px, 1vw, 8px);
   }
@@ -222,7 +284,10 @@
     object-fit: cover;
     user-select: none;
     pointer-events: none;
+    transition: transform 1.2s cubic-bezier(0.25, 0.8, 0.4, 1);
   }
+
+  .collage-item:hover img { transform: scale(1.05); }
 
   /* ===== БЛОК 3 — МЕСТО ПРОВЕДЕНИЯ ===== */
   .venue-content {
@@ -258,10 +323,11 @@
   }
 
   .venue-address {
-    font-size: clamp(15px, 2vw, 23px);
-    line-height: 1.8;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: clamp(13px, 1.7vw, 16px);
+    line-height: 1.9;
     color: var(--black);
-    opacity: .92;
   }
 
   .map-btn {
@@ -271,18 +337,17 @@
     padding: 14px 36px;
     border: 1.5px solid var(--black);
     border-radius: 999px;
-    font-family: 'Lighthaus', Georgia, serif;
-    font-size: clamp(15px, 2vw, 23px);
-    letter-spacing: .02em;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    font-size: clamp(11px, 1.5vw, 13px);
+    letter-spacing: .25em;
+    text-transform: uppercase;
     color: var(--black);
     text-decoration: none;
     background: transparent;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    transition:
-      background .4s ease, color .4s ease,
-      transform .35s cubic-bezier(.22, 1, .36, 1),
-      box-shadow .4s ease;
+    transition: background .4s ease, color .4s ease, transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .4s ease;
   }
 
   .map-btn:hover,
@@ -325,11 +390,7 @@
     top: 12px;
     bottom: 12px;
     width: 1px;
-    background: linear-gradient(
-      to bottom, transparent,
-      var(--line) 8%, var(--line) 92%,
-      transparent
-    );
+    background: linear-gradient(to bottom, transparent, var(--line) 8%, var(--line) 92%, transparent);
     transform: translateX(-50%);
     pointer-events: none;
   }
@@ -365,7 +426,7 @@
     transform: translate(-50%, -50%) scale(0);
     opacity: 0;
     z-index: 2;
-    transition: opacity .45s ease, transform .6s cubic-bezier(.34, 1.4, .64, 1);
+    transition: opacity .6s ease, transform .8s cubic-bezier(.34, 1.4, .64, 1);
   }
 
   .event::after {
@@ -378,7 +439,7 @@
     transform: translate(-50%, -50%) scale(0);
     opacity: 0;
     z-index: 3;
-    transition: opacity .4s ease, transform .5s cubic-bezier(.34, 1.4, .64, 1);
+    transition: opacity .5s ease, transform .6s cubic-bezier(.34, 1.4, .64, 1);
   }
 
   .event.visible::before {
@@ -389,7 +450,7 @@
   .event.visible::after {
     opacity: 1;
     transform: translate(-50%, -50%) scale(1);
-    transition-delay: .18s;
+    transition-delay: .2s;
   }
 
   .event-card {
@@ -401,16 +462,16 @@
     border-radius: 4px;
     background: #fff;
     opacity: 0;
-    transition: opacity .9s ease, transform 1s cubic-bezier(.22, 1, .36, 1), box-shadow .35s ease;
+    transition: opacity 1.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.7s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow .35s ease;
   }
 
-  .event:nth-child(odd) .event-card  { transform: translateX(55px) scale(.88); }
-  .event:nth-child(even) .event-card { transform: translateX(-55px) scale(.88); }
+  .event:nth-child(odd) .event-card  { transform: translateX(55px) scale(.9); }
+  .event:nth-child(even) .event-card { transform: translateX(-55px) scale(.9); }
 
   .event.visible .event-card {
     opacity: 1;
     transform: translateX(0) scale(1);
-    transition-delay: .12s;
+    transition-delay: .15s;
   }
 
   .event-card:hover { box-shadow: 0 12px 26px rgba(0, 0, 0, .12); }
@@ -427,19 +488,26 @@
   .event:nth-child(odd) .event-card  { text-align: right; }
   .event:nth-child(even) .event-card { text-align: left; }
 
+  /* время в карточке — Lighthaus */
   .event-time {
+    font-family: 'Lighthaus', 'Montserrat', sans-serif;
     font-size: clamp(24px, 3.6vw, 46px);
     line-height: 1.1;
     color: var(--black);
     letter-spacing: .02em;
   }
 
+  /* описание — Montserrat */
   .event-title {
-    font-size: clamp(14px, 1.7vw, 19px);
-    line-height: 1.5;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: clamp(11px, 1.5vw, 13px);
+    line-height: 1.6;
+    letter-spacing: .15em;
+    text-transform: uppercase;
     color: var(--black);
-    margin-top: 6px;
-    opacity: .78;
+    margin-top: 8px;
+    opacity: .75;
   }
 
   @media (max-width: 640px) {
@@ -471,11 +539,13 @@
 
   /* ============ БЛОК 5 — ДРЕСС-КОД + ПАЛИТРА ============ */
   .dresscode-text {
-    font-size: clamp(16px, 2.3vw, 26px);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: clamp(14px, 1.9vw, 17px);
     line-height: 1.9;
+    letter-spacing: .02em;
     color: var(--black);
     max-width: 720px;
-    opacity: .9;
   }
 
   .palette {
@@ -497,7 +567,7 @@
     opacity: 0;
     transform: translateY(24px) scaleY(.7);
     transform-origin: center center;
-    transition: opacity 1s ease, transform 1.1s cubic-bezier(.22, 1, .36, 1);
+    transition: opacity 1.4s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.4s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
 
   .palette.visible .palette-stripe {
@@ -513,11 +583,13 @@
 
   /* ============ БЛОК 6 — ПОЖЕЛАНИЯ ============ */
   .wishes-text {
-    font-size: clamp(16px, 2.3vw, 26px);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: clamp(14px, 1.9vw, 17px);
     line-height: 1.9;
+    letter-spacing: .02em;
     color: var(--black);
     max-width: 700px;
-    opacity: .9;
   }
 
   .show-btn {
@@ -527,17 +599,16 @@
     padding: 16px 46px;
     border: 1.5px solid var(--black);
     border-radius: 999px;
-    font-family: 'Lighthaus', Georgia, serif;
-    font-size: clamp(15px, 2vw, 22px);
-    letter-spacing: .06em;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    font-size: clamp(11px, 1.5vw, 13px);
+    letter-spacing: .28em;
+    text-transform: uppercase;
     color: var(--black);
     background: transparent;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    transition:
-      background .4s ease, color .4s ease,
-      transform .35s cubic-bezier(.22, 1, .36, 1),
-      box-shadow .4s ease;
+    transition: background .4s ease, color .4s ease, transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .4s ease;
   }
 
   .show-btn:hover,
@@ -561,13 +632,14 @@
     color: #ffffff;
   }
 
-  .guest-form .section-title {
-    color: #ffffff;
-  }
+  .guest-form .section-title { color: #ffffff; }
 
   .guest-form-intro {
-    font-size: clamp(15px, 2vw, 22px);
-    line-height: 1.8;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: clamp(13px, 1.8vw, 16px);
+    line-height: 1.9;
+    letter-spacing: .02em;
     color: rgba(255, 255, 255, .85);
     max-width: 640px;
   }
@@ -587,9 +659,12 @@
   }
 
   .form-label {
-    font-size: clamp(16px, 2vw, 22px);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    font-size: clamp(12px, 1.5vw, 14px);
+    letter-spacing: .18em;
+    text-transform: uppercase;
     color: #ffffff;
-    letter-spacing: .02em;
     display: block;
     margin-bottom: 4px;
   }
@@ -602,15 +677,14 @@
     border-radius: 8px;
     background: transparent;
     color: #ffffff;
-    font-family: 'Lighthaus', Georgia, serif;
-    font-size: clamp(15px, 1.9vw, 20px);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: clamp(14px, 1.8vw, 16px);
     transition: border-color .3s ease, background .3s ease;
   }
 
   .form-input::placeholder,
-  .form-textarea::placeholder {
-    color: rgba(255, 255, 255, .4);
-  }
+  .form-textarea::placeholder { color: rgba(255, 255, 255, .4); }
 
   .form-input:focus,
   .form-textarea:focus {
@@ -619,12 +693,8 @@
     background: rgba(255, 255, 255, .04);
   }
 
-  .form-textarea {
-    resize: vertical;
-    min-height: 100px;
-  }
+  .form-textarea { resize: vertical; min-height: 100px; }
 
-  /* ===== ВСЕ ВАРИАНТЫ ОТВЕТОВ — В СТОЛБИК (flex-direction: column) ===== */
   .option-list {
     display: flex;
     flex-direction: column;
@@ -642,17 +712,16 @@
     border-radius: 8px;
     cursor: pointer;
     color: rgba(255, 255, 255, .85);
-    font-size: clamp(14px, 1.8vw, 19px);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: clamp(13px, 1.7vw, 15px);
+    letter-spacing: .02em;
     transition: border-color .3s ease, background .3s ease, color .3s ease;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
   }
 
-  .option input {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-  }
+  .option input { position: absolute; opacity: 0; pointer-events: none; }
 
   .option-indicator {
     width: 16px;
@@ -664,9 +733,7 @@
     transition: border-color .3s ease, background .3s ease;
   }
 
-  .option-checkbox .option-indicator {
-    border-radius: 3px;
-  }
+  .option-checkbox .option-indicator { border-radius: 3px; }
 
   .option input:checked ~ .option-indicator {
     border-color: #ffffff;
@@ -681,13 +748,9 @@
     background: #111;
   }
 
-  .option-checkbox input:checked ~ .option-indicator::after {
-    border-radius: 1px;
-  }
+  .option-checkbox input:checked ~ .option-indicator::after { border-radius: 1px; }
 
-  .option input:checked ~ .option-text {
-    color: #ffffff;
-  }
+  .option input:checked ~ .option-text { color: #ffffff; }
 
   .option:has(input:checked) {
     border-color: #ffffff;
@@ -704,15 +767,14 @@
     border-radius: 999px;
     background: transparent;
     color: #ffffff;
-    font-family: 'Lighthaus', Georgia, serif;
-    font-size: clamp(16px, 2vw, 22px);
-    letter-spacing: .06em;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    font-size: clamp(12px, 1.6vw, 14px);
+    letter-spacing: .28em;
+    text-transform: uppercase;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    transition:
-      background .4s ease, color .4s ease,
-      transform .35s cubic-bezier(.22, 1, .36, 1),
-      box-shadow .4s ease;
+    transition: background .4s ease, color .4s ease, transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .4s ease;
     margin-top: clamp(6px, 1vw, 12px);
   }
 
@@ -732,17 +794,22 @@
     border: 1px solid rgba(255, 255, 255, .3);
     border-radius: 8px;
     color: #ffffff;
-    font-size: clamp(16px, 2vw, 22px);
-    line-height: 1.7;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: clamp(14px, 1.8vw, 16px);
+    line-height: 1.9;
   }
 
   .form-success.visible { display: block; }
 
   .form-success-title {
     display: block;
+    font-family: 'Lighthaus', serif;
+    font-weight: 400;
     font-size: clamp(24px, 3.4vw, 38px);
-    margin-bottom: 12px;
-    letter-spacing: .02em;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
   }
 
   .form.hidden { display: none; }
@@ -759,13 +826,14 @@
     color: #ffffff;
   }
 
-  .contacts .section-title {
-    color: #ffffff;
-  }
+  .contacts .section-title { color: #ffffff; }
 
   .contacts-intro {
-    font-size: clamp(15px, 2vw, 22px);
-    line-height: 1.8;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: clamp(13px, 1.8vw, 16px);
+    line-height: 1.9;
+    letter-spacing: .02em;
     color: rgba(255, 255, 255, .85);
     max-width: 640px;
   }
@@ -787,13 +855,11 @@
     border-radius: 12px;
     text-decoration: none;
     color: #ffffff;
-    font-family: 'Lighthaus', Georgia, serif;
+    font-family: 'Lighthaus', 'Montserrat', serif;
     font-size: clamp(16px, 2vw, 22px);
-    letter-spacing: .02em;
-    transition:
-      background .35s ease,
-      border-color .35s ease,
-      transform .35s cubic-bezier(.22, 1, .36, 1);
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    transition: background .35s ease, border-color .35s ease, transform .35s cubic-bezier(.22, 1, .36, 1);
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -808,14 +874,20 @@
   .contact-name {
     text-align: left;
     line-height: 1.3;
+    text-transform: none;
+    font-family: 'Lighthaus', serif;
+    font-size: clamp(20px, 2.6vw, 28px);
   }
 
   .contact-role {
     display: block;
-    font-size: clamp(12px, 1.5vw, 15px);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: clamp(11px, 1.4vw, 13px);
     color: rgba(255, 255, 255, .6);
-    margin-top: 4px;
+    margin-top: 6px;
     letter-spacing: .06em;
+    text-transform: none;
   }
 
   .contact-icon {
@@ -828,15 +900,9 @@
     color: #ffffff;
   }
 
-  .contact-icon svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-    stroke: currentColor;
-    fill: currentColor;
-  }
+  .contact-icon svg { width: 100%; height: 100%; display: block; }
 
-  /* ============ БЛОК 9 — ФИНАЛЬНОЕ ФОТО (Изображение 106) ============ */
+  /* ============ БЛОК 9 — ФИНАЛЬНОЕ ФОТО ============ */
   .final-photo {
     background: #111111;
     display: flex;
@@ -869,10 +935,7 @@
     transition: opacity .45s ease, visibility .45s ease;
   }
 
-  .modal.open {
-    opacity: 1;
-    visibility: visible;
-  }
+  .modal.open { opacity: 1; visibility: visible; }
 
   .modal-backdrop {
     position: absolute;
@@ -896,13 +959,10 @@
     transform: scale(.92) translateY(24px);
     transition: transform .5s cubic-bezier(.22, 1, .36, 1);
     text-align: left;
-    font-family: 'Lighthaus', Georgia, serif;
     color: var(--black);
   }
 
-  .modal.open .modal-card {
-    transform: scale(1) translateY(0);
-  }
+  .modal.open .modal-card { transform: scale(1) translateY(0); }
 
   .modal-close {
     position: absolute;
@@ -932,8 +992,11 @@
   }
 
   .modal-title {
-    font-family: 'Lighthaus', Georgia, serif;
+    font-family: 'Lighthaus', serif;
+    font-weight: 400;
     font-size: clamp(26px, 4vw, 42px);
+    letter-spacing: .05em;
+    text-transform: uppercase;
     line-height: 1.2;
     color: var(--black);
     margin-bottom: clamp(20px, 3vw, 32px);
@@ -941,8 +1004,11 @@
   }
 
   .modal-body p {
-    font-size: clamp(15px, 1.9vw, 20px);
-    line-height: 1.75;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: clamp(13px, 1.7vw, 15px);
+    line-height: 1.9;
+    letter-spacing: .02em;
     color: var(--black);
     margin-bottom: clamp(16px, 2.2vw, 22px);
   }
@@ -951,22 +1017,12 @@
 
   .modal-body strong {
     display: block;
-    font-weight: 400;
-    font-size: clamp(16px, 2.1vw, 22px);
-    margin-bottom: 4px;
-    letter-spacing: .02em;
-  }
-
-  /* ============ АНИМАЦИЯ ПОЯВЛЕНИЯ СНИЗУ ВВЕРХ ============ */
-  .reveal {
-    opacity: 0;
-    transform: translateY(70px);
-    transition: opacity 1.3s ease, transform 1.3s cubic-bezier(.22, 1, .36, 1);
-  }
-
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    font-size: clamp(12px, 1.4vw, 13px);
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
   }
 
   /* ============ ЗАСТАВКА ============ */
@@ -1063,14 +1119,15 @@
   }
 
   .hint {
-    font-size: clamp(13px, 1.9vw, 21px);
-    letter-spacing: .22em;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    font-size: clamp(10px, 1.4vw, 12px);
+    letter-spacing: .3em;
     text-transform: uppercase;
     color: var(--brown);
     text-align: center;
-    line-height: 1.55;
+    line-height: 1.6;
     max-width: 92vw;
-    padding-left: .22em;
     text-shadow: 0 1px 0 rgba(255, 255, 255, .35);
     animation: hintPulse 2.6s ease-in-out infinite;
     user-select: none;
@@ -1083,7 +1140,8 @@
 
   @media (prefers-reduced-motion: reduce) {
     .q, .center, .envelope, .hint, .names, .date, .scroll-hint,
-    .reveal, .event, .event-card, .event::before, .event::after,
+    .anim-fade-up, .anim-fade-left, .anim-fade-right, .anim-scale,
+    .event, .event-card, .event::before, .event::after,
     .palette-stripe, .map-btn, .show-btn, .submit-btn, .modal, .modal-card {
       transition-duration: .01ms !important;
       transition-delay: 0s !important;
@@ -1111,34 +1169,34 @@
 
     <!-- ===== БЛОК 2 — ПРИГЛАШЕНИЕ ===== -->
     <div class="story section">
-      <h2 class="greeting title section-title reveal">Дорогие близкие!</h2>
+      <h2 class="greeting title section-title anim-fade-up">Дорогие близкие!</h2>
 
-      <p class="invitation-text reveal">
+      <p class="invitation-text anim-fade-up">
         С радостью и волнением приглашаем вас разделить с нами
         самый счастливый день нашей жизни — день нашей свадьбы.
         Будем счастливы видеть вас среди наших гостей.
       </p>
 
-      <p class="wedding-date reveal">12 · 09 · 2027</p>
+      <p class="wedding-date anim-fade-up">12 · 09 · 2027</p>
 
-      <div class="collage reveal">
-        <div class="collage-item"><img src="Изображение 100.jpeg" alt=""></div>
-        <div class="collage-item"><img src="Изображение 99.jpeg"  alt=""></div>
-        <div class="collage-item"><img src="Изображение 98.jpeg"  alt=""></div>
-        <div class="collage-item"><img src="Изображение 97.jpeg"  alt=""></div>
+      <div class="collage">
+        <div class="collage-item anim-scale"><img src="Изображение 100.jpeg" alt=""></div>
+        <div class="collage-item anim-scale"><img src="Изображение 99.jpeg"  alt=""></div>
+        <div class="collage-item anim-scale"><img src="Изображение 98.jpeg"  alt=""></div>
+        <div class="collage-item anim-scale"><img src="Изображение 97.jpeg"  alt=""></div>
       </div>
     </div>
 
     <!-- ===== БЛОК 3 — МЕСТО ПРОВЕДЕНИЯ ===== -->
     <div class="venue section">
-      <h2 class="venue-title title section-title reveal">Место проведения</h2>
+      <h2 class="venue-title title section-title anim-fade-up">Место проведения</h2>
 
-      <div class="venue-content reveal">
-        <div class="venue-photo">
+      <div class="venue-content">
+        <div class="venue-photo anim-fade-left">
           <img src="2026-12-07 19.51.17-Photoroom.png" alt="Место проведения">
         </div>
 
-        <div class="venue-info">
+        <div class="venue-info anim-fade-right">
           <p class="venue-address">
             Загородный клуб «Белый сад»<br>
             г. Москва, ул. Примерная, 1
@@ -1156,7 +1214,7 @@
 
     <!-- ===== БЛОК 4 — ПРОГРАММА ДНЯ ===== -->
     <div class="program">
-      <h2 class="title section-title reveal">Программа дня</h2>
+      <h2 class="title section-title anim-fade-up">Программа дня</h2>
 
       <div class="program-list">
         <div class="event">
@@ -1198,16 +1256,16 @@
 
     <!-- ===== БЛОК 5 — ДРЕСС-КОД ===== -->
     <div class="dresscode section">
-      <h2 class="title section-title reveal">Дресс-код</h2>
+      <h2 class="title section-title anim-fade-up">Дресс-код</h2>
 
-      <p class="dresscode-text reveal">
+      <p class="dresscode-text anim-fade-up">
         Мы будем очень признательны, если вы поддержите палитру нашего
         торжества и выберете наряд в этих тёплых, природных оттенках.
         Пусть этот день будет по-настоящему красивым и гармоничным
         для всех нас. Спасибо, что будете рядом!
       </p>
 
-      <div class="palette reveal">
+      <div class="palette">
         <div class="palette-stripe" style="--c:#f2e8d5"></div>
         <div class="palette-stripe" style="--c:#d6c4a8"></div>
         <div class="palette-stripe" style="--c:#a67c52"></div>
@@ -1218,36 +1276,35 @@
 
     <!-- ===== БЛОК 6 — ПОЖЕЛАНИЯ ===== -->
     <div class="wishes section">
-      <h2 class="title section-title reveal">Пожелания</h2>
+      <h2 class="title section-title anim-fade-up">Пожелания</h2>
 
-      <p class="wishes-text reveal">
+      <p class="wishes-text anim-fade-up">
         Несколько тёплых слов о том, что сделает наш праздник
         ещё более уютным и радостным для каждого из вас.
       </p>
 
-      <button class="show-btn" id="openWishesBtn" type="button">
+      <button class="show-btn anim-fade-up" id="openWishesBtn" type="button">
         Показать
       </button>
     </div>
 
-    <!-- ===== БЛОК 7 — АНКЕТА ГОСТЯ (на чёрном фоне, всё в столбик) ===== -->
+    <!-- ===== БЛОК 7 — АНКЕТА ГОСТЯ ===== -->
     <div class="guest-form">
-      <h2 class="title section-title reveal">Анкета гостя</h2>
+      <h2 class="title section-title anim-fade-up">Анкета гостя</h2>
 
-      <p class="guest-form-intro reveal">
+      <p class="guest-form-intro anim-fade-up">
         Пожалуйста, ответьте на несколько вопросов, чтобы мы могли
         позаботиться о каждом госте и сделать праздник по-настоящему
         комфортным для вас.
       </p>
 
-      <form class="guest-form-el form reveal" id="guestForm" novalidate>
-        <div class="form-group">
+      <form class="guest-form-el form" id="guestForm" novalidate>
+        <div class="form-group anim-fade-up">
           <label class="form-label" for="guestName">Имя и фамилия</label>
-          <input class="form-input" type="text" id="guestName" name="name"
-                 placeholder="Как вас зовут?" required>
+          <input class="form-input" type="text" id="guestName" name="name" placeholder="Как вас зовут?" required>
         </div>
 
-        <div class="form-group">
+        <div class="form-group anim-fade-up">
           <span class="form-label">Придёте ли вы?</span>
           <div class="option-list">
             <label class="option">
@@ -1263,7 +1320,7 @@
           </div>
         </div>
 
-        <div class="form-group">
+        <div class="form-group anim-fade-up">
           <span class="form-label">С кем вы будете?</span>
           <div class="option-list">
             <label class="option">
@@ -1284,7 +1341,7 @@
           </div>
         </div>
 
-        <div class="form-group">
+        <div class="form-group anim-fade-up">
           <span class="form-label">Предпочтения по напиткам</span>
           <div class="option-list">
             <label class="option option-checkbox">
@@ -1315,15 +1372,12 @@
           </div>
         </div>
 
-        <div class="form-group">
-          <label class="form-label" for="guestNotes">
-            Аллергии и особые пожелания по еде
-          </label>
-          <textarea class="form-textarea" id="guestNotes" name="notes"
-                    placeholder="Например: аллергия на орехи, вегетарианство…"></textarea>
+        <div class="form-group anim-fade-up">
+          <label class="form-label" for="guestNotes">Аллергии и особые пожелания по еде</label>
+          <textarea class="form-textarea" id="guestNotes" name="notes" placeholder="Например: аллергия на орехи, вегетарианство…"></textarea>
         </div>
 
-        <button class="submit-btn" type="submit">Отправить</button>
+        <button class="submit-btn anim-fade-up" type="submit">Отправить</button>
       </form>
 
       <div class="form-success" id="formSuccess">
@@ -1333,17 +1387,17 @@
       </div>
     </div>
 
-    <!-- ===== БЛОК 8 — КОНТАКТЫ (на чёрном фоне, с Telegram) ===== -->
+    <!-- ===== БЛОК 8 — КОНТАКТЫ ===== -->
     <div class="contacts">
-      <h2 class="title section-title reveal">Контакты</h2>
+      <h2 class="title section-title anim-fade-up">Контакты</h2>
 
-      <p class="contacts-intro reveal">
+      <p class="contacts-intro anim-fade-up">
         Если у вас остались вопросы — напишите нам в Telegram,
         мы всегда рады помочь и ответить.
       </p>
 
       <div class="contacts-list">
-        <a class="contact-item reveal"
+        <a class="contact-item anim-fade-up"
            href="https://t.me/alexander"
            target="_blank"
            rel="noopener noreferrer">
@@ -1352,13 +1406,13 @@
             <span class="contact-role">@alexander</span>
           </span>
           <span class="contact-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="none">
+            <svg viewBox="0 0 24 24">
               <path fill="currentColor" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
             </svg>
           </span>
         </a>
 
-        <a class="contact-item reveal"
+        <a class="contact-item anim-fade-up"
            href="https://t.me/maria"
            target="_blank"
            rel="noopener noreferrer">
@@ -1367,7 +1421,7 @@
             <span class="contact-role">@maria</span>
           </span>
           <span class="contact-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="none">
+            <svg viewBox="0 0 24 24">
               <path fill="currentColor" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
             </svg>
           </span>
@@ -1377,7 +1431,7 @@
 
     <!-- ===== БЛОК 9 — ФИНАЛЬНОЕ ФОТО ===== -->
     <div class="final-photo">
-      <img class="reveal"
+      <img class="anim-scale"
            src="Изображение 106-Photoroom.png"
            alt="Финальное фото">
     </div>
@@ -1462,18 +1516,24 @@
   openBtn.addEventListener('click', openInvitation);
   centerInner.addEventListener('click', openInvitation);
 
-  /* ===== появление блоков снизу вверх при видимости ===== */
-  const revealEls = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries) => {
+  /* ===== универсальный наблюдатель anim-* с stagger по индексу соседей ===== */
+  const fadeObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        io.unobserve(entry.target);
+        const parent = entry.target.parentElement;
+        const siblings = parent
+          ? Array.from(parent.querySelectorAll('.anim-fade-up, .anim-fade-left, .anim-fade-right, .anim-scale'))
+          : [entry.target];
+        const idx = siblings.indexOf(entry.target);
+        const delay = Math.min(Math.max(0, idx) * 70, 400);
+        setTimeout(() => entry.target.classList.add('visible'), delay);
+        fadeObserver.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
+  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
 
-  revealEls.forEach(el => io.observe(el));
+  document.querySelectorAll('.anim-fade-up, .anim-fade-left, .anim-fade-right, .anim-scale')
+    .forEach(el => fadeObserver.observe(el));
 
   /* ===== события программы — поочерёдное появление ===== */
   const events = document.querySelectorAll('.event');
@@ -1481,17 +1541,28 @@
     let counter = 0;
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        const delay = counter * 160;
+        const delay = counter * 180;
         counter++;
-        setTimeout(() => {
-          entry.target.classList.add('visible');
-        }, delay);
+        setTimeout(() => entry.target.classList.add('visible'), delay);
         ioEvents.unobserve(entry.target);
       }
     });
   }, { threshold: 0.25, rootMargin: '0px 0px -8% 0px' });
-
   events.forEach(el => ioEvents.observe(el));
+
+  /* ===== палитра — поочерёдное появление ===== */
+  const palette = document.querySelector('.palette');
+  if (palette) {
+    const ioPalette = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          palette.classList.add('visible');
+          ioPalette.disconnect();
+        }
+      });
+    }, { threshold: 0.3 });
+    ioPalette.observe(palette);
+  }
 
   /* ===== модальное окно «Пожелания» ===== */
   const wishesModal = document.getElementById('wishesModal');
@@ -1512,15 +1583,11 @@
   }
 
   openWishes.addEventListener('click', openModal);
-
   wishesModal.querySelectorAll('[data-close]').forEach(el => {
     el.addEventListener('click', closeModal);
   });
-
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && wishesModal.classList.contains('open')) {
-      closeModal();
-    }
+    if (e.key === 'Escape' && wishesModal.classList.contains('open')) closeModal();
   });
 
   /* ===== анкета гостя — заглушка отправки ===== */
@@ -1533,25 +1600,13 @@
     const name   = guestForm.querySelector('#guestName').value.trim();
     const attend = guestForm.querySelector('input[name="attend"]:checked');
 
-    if (!name) {
-      guestForm.querySelector('#guestName').focus();
-      return;
-    }
+    if (!name) { guestForm.querySelector('#guestName').focus(); return; }
+    if (!attend) return;
 
-    if (!attend) {
-      return;
-    }
-
-    /* === ЗДЕСЬ МОЖНО ОТПРАВИТЬ НА БЭКЕНД ===
-       fetch('https://formspree.io/f/xxxxx', {
-         method: 'POST',
-         body: new FormData(guestForm)
-       });
-    */
+    /* fetch('https://formspree.io/f/xxxxx', { method: 'POST', body: new FormData(guestForm) }); */
 
     guestForm.classList.add('hidden');
     formSuccess.classList.add('visible');
-
     formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 </script>
