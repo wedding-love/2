@@ -71,16 +71,16 @@
     width: 100%;
   }
 
-  /* ============ БЛОК 1 — ГЕРОЙ (фон Изображение 101.jpeg) ============ */
+  /* ============ БЛОК 1 — ГЕРОЙ (фон Изображение 103.jpeg) ============ */
   .hero {
     min-height: 100vh;
     min-height: 100dvh;
-    background: url('Изображение 101.jpeg') center center / cover no-repeat;
-    background-color: #e8dcc8;
+    background: url('Изображение 103.jpeg') center center / cover no-repeat;
+    background-color: #d6c4a8;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: clamp(48px, 11vh, 130px) 4vw clamp(28px, 5vh, 60px);
+    padding: clamp(56px, 12vh, 140px) 4vw clamp(28px, 5vh, 60px);
     text-align: center;
     box-sizing: border-box;
   }
@@ -89,14 +89,14 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: clamp(14px, 2.4vw, 32px);
+    gap: clamp(16px, 2.8vw, 38px);
   }
 
-  /* ============ ОБЩИЙ КЛАСС ЗАГОЛОВКОВ ============ */
+  /* ============ ОБЩИЙ КЛАСС ЗАГОЛОВКОВ (увеличены) ============ */
   .title {
     font-family: 'Ekaterina', 'OldStandard', serif;
     font-weight: 400;
-    font-size: clamp(20px, 5vw, 68px);
+    font-size: clamp(26px, 6.4vw, 88px);
     line-height: 1.2;
     letter-spacing: .01em;
     white-space: nowrap;
@@ -104,7 +104,9 @@
 
   .names {
     color: #fff;
-    text-shadow: 0 2px 16px rgba(0, 0, 0, .45);
+    text-shadow:
+      0 2px 18px rgba(0, 0, 0, .55),
+      0 1px 4px rgba(0, 0, 0, .35);
 
     opacity: 0;
     transform: translateY(-30px);
@@ -126,13 +128,15 @@
     font-weight: 400;
     font-size: .8em;
     margin: 0 .18em;
-    opacity: .85;
+    opacity: .9;
     vertical-align: middle;
   }
 
   .date {
     color: #fff;
-    text-shadow: 0 1px 10px rgba(0, 0, 0, .4);
+    text-shadow:
+      0 1px 14px rgba(0, 0, 0, .5),
+      0 1px 4px rgba(0, 0, 0, .35);
 
     opacity: 0;
     transform: translateY(-30px);
@@ -147,7 +151,7 @@
     transition-delay: 1.15s;
   }
 
-  /* ===== скролл-хинт ===== */
+  /* ===== скролл-хинт (белый, с усиленной тенью) ===== */
   .scroll-hint {
     margin-top: auto;
     padding-top: 40px;
@@ -170,36 +174,38 @@
   }
 
   .scroll-line {
-    width: 1px;
-    height: clamp(44px, 7vh, 76px);
+    width: 2px;
+    height: clamp(46px, 7vh, 78px);
     background: #fff;
-    opacity: .65;
+    opacity: .9;
     transform-origin: top center;
     animation: linePulse 2.6s ease-in-out infinite;
-    box-shadow: 0 0 6px rgba(0, 0, 0, .25);
+    box-shadow: 0 0 10px rgba(0, 0, 0, .35);
   }
 
   @keyframes linePulse {
-    0%, 100% { transform: scaleY(.55); opacity: .45; }
-    50%      { transform: scaleY(1);   opacity: .9;  }
+    0%, 100% { transform: scaleY(.55); opacity: .65; }
+    50%      { transform: scaleY(1);   opacity: 1;   }
   }
 
   .scroll-text {
     font-family: 'OldStandard', serif;
     font-style: italic;
     font-weight: 400;
-    font-size: clamp(12px, 1.6vw, 17px);
+    font-size: clamp(14px, 1.9vw, 20px);
     letter-spacing: .3em;
     text-transform: uppercase;
     color: #fff;
     padding-left: .3em;
-    text-shadow: 0 1px 8px rgba(0, 0, 0, .35);
+    text-shadow:
+      0 2px 12px rgba(0, 0, 0, .55),
+      0 1px 3px rgba(0, 0, 0, .35);
     user-select: none;
   }
 
-  /* ============ БЛОК 2 — ПРИГЛАШЕНИЕ ============ */
+  /* ============ БЛОК 2 — ПРИГЛАШЕНИЕ (белый фон) ============ */
   .story {
-    background: #efe4d0;
+    background: #ffffff;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -235,7 +241,7 @@
     aspect-ratio: 1 / 1;
     overflow: hidden;
     border-radius: 6px;
-    box-shadow: 0 12px 26px rgba(63, 42, 27, .22);
+    box-shadow: 0 12px 26px rgba(63, 42, 27, .18);
 
     opacity: 0;
     transform: translateY(40px) scale(.94);
@@ -411,7 +417,7 @@
 
   <section class="content">
 
-    <!-- ===== БЛОК 1 (фон Изображение 101.jpeg) ===== -->
+    <!-- ===== БЛОК 1 (фон Изображение 103.jpeg) ===== -->
     <div class="hero">
       <div class="top">
         <div class="names title">Александр <span class="amp">&amp;</span> Мария</div>
@@ -420,13 +426,13 @@
 
       <div class="scroll-hint">
         <div class="scroll-line"></div>
-        <p class="scroll-text">Листайте ниже</p>
+        <p class="scroll-text">Листайте вниз</p>
       </div>
     </div>
 
-    <!-- ===== БЛОК 2 (без фото 96) ===== -->
+    <!-- ===== БЛОК 2 (белый фон) ===== -->
     <div class="story">
-      <p class="greeting title reveal">Дорогие близкие и друзья!</p>
+      <p class="greeting title reveal">Дорогие близкие</p>
 
       <p class="invitation-text reveal">
         С радостью и волнением приглашаем вас разделить с нами
