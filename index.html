@@ -88,12 +88,9 @@
     text-shadow:
       0 2px 18px rgba(0, 0, 0, .55),
       0 1px 4px rgba(0, 0, 0, .35);
-
     opacity: 0;
     transform: translateY(-30px);
-    transition:
-      opacity 1.4s ease,
-      transform 1.4s cubic-bezier(.22, 1, .36, 1);
+    transition: opacity 1.4s ease, transform 1.4s cubic-bezier(.22, 1, .36, 1);
   }
 
   body.opened .names {
@@ -115,12 +112,9 @@
     text-shadow:
       0 1px 14px rgba(0, 0, 0, .5),
       0 1px 4px rgba(0, 0, 0, .35);
-
     opacity: 0;
     transform: translateY(-30px);
-    transition:
-      opacity 1.4s ease,
-      transform 1.4s cubic-bezier(.22, 1, .36, 1);
+    transition: opacity 1.4s ease, transform 1.4s cubic-bezier(.22, 1, .36, 1);
   }
 
   body.opened .date {
@@ -136,12 +130,9 @@
     flex-direction: column;
     align-items: center;
     gap: 16px;
-
     opacity: 0;
     transform: translateY(16px);
-    transition:
-      opacity 1.2s ease,
-      transform 1.2s cubic-bezier(.22, 1, .36, 1);
+    transition: opacity 1.2s ease, transform 1.2s cubic-bezier(.22, 1, .36, 1);
   }
 
   body.opened .scroll-hint {
@@ -192,9 +183,7 @@
   }
 
   /* ===== БЛОК 2 — ПРИГЛАШЕНИЕ ===== */
-  .greeting {
-    color: var(--black);
-  }
+  .greeting { color: var(--black); }
 
   .invitation-text {
     font-size: clamp(16px, 2.3vw, 28px);
@@ -291,8 +280,7 @@
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
     transition:
-      background .4s ease,
-      color .4s ease,
+      background .4s ease, color .4s ease,
       transform .35s cubic-bezier(.22, 1, .36, 1),
       box-shadow .4s ease;
   }
@@ -338,10 +326,8 @@
     bottom: 12px;
     width: 1px;
     background: linear-gradient(
-      to bottom,
-      transparent,
-      var(--line) 8%,
-      var(--line) 92%,
+      to bottom, transparent,
+      var(--line) 8%, var(--line) 92%,
       transparent
     );
     transform: translateX(-50%);
@@ -371,36 +357,28 @@
   .event::before {
     content: '';
     position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 11px;
-    height: 11px;
+    left: 50%; top: 50%;
+    width: 11px; height: 11px;
     border-radius: 50%;
     border: 1px solid var(--black);
     background: #fff;
     transform: translate(-50%, -50%) scale(0);
     opacity: 0;
     z-index: 2;
-    transition:
-      opacity .45s ease,
-      transform .6s cubic-bezier(.34, 1.4, .64, 1);
+    transition: opacity .45s ease, transform .6s cubic-bezier(.34, 1.4, .64, 1);
   }
 
   .event::after {
     content: '';
     position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 5px;
-    height: 5px;
+    left: 50%; top: 50%;
+    width: 5px; height: 5px;
     border-radius: 50%;
     background: var(--black);
     transform: translate(-50%, -50%) scale(0);
     opacity: 0;
     z-index: 3;
-    transition:
-      opacity .4s ease,
-      transform .5s cubic-bezier(.34, 1.4, .64, 1);
+    transition: opacity .4s ease, transform .5s cubic-bezier(.34, 1.4, .64, 1);
   }
 
   .event.visible::before {
@@ -423,10 +401,7 @@
     border-radius: 4px;
     background: #fff;
     opacity: 0;
-    transition:
-      opacity .9s ease,
-      transform 1s cubic-bezier(.22, 1, .36, 1),
-      box-shadow .35s ease;
+    transition: opacity .9s ease, transform 1s cubic-bezier(.22, 1, .36, 1), box-shadow .35s ease;
   }
 
   .event:nth-child(odd) .event-card  { transform: translateX(55px) scale(.88); }
@@ -438,9 +413,7 @@
     transition-delay: .12s;
   }
 
-  .event-card:hover {
-    box-shadow: 0 12px 26px rgba(0, 0, 0, .12);
-  }
+  .event-card:hover { box-shadow: 0 12px 26px rgba(0, 0, 0, .12); }
 
   .event-card::before {
     content: '';
@@ -496,7 +469,7 @@
     }
   }
 
-  /* ============ БЛОК 5 — ДРЕСС-КОД + ПАЛИТРА (без засветов) ============ */
+  /* ============ БЛОК 5 — ДРЕСС-КОД + ПАЛИТРА ============ */
   .dresscode-text {
     font-size: clamp(16px, 2.3vw, 26px);
     line-height: 1.9;
@@ -515,20 +488,16 @@
     flex-wrap: nowrap;
   }
 
-  /* полосочки — чистый цвет, капсульная форма, без прозрачности/маски */
   .palette-stripe {
     width: clamp(38px, 6vw, 66px);
     height: clamp(90px, 14vw, 160px);
     background: var(--c);
     border-radius: 999px;
     flex: 0 0 auto;
-
     opacity: 0;
     transform: translateY(24px) scaleY(.7);
     transform-origin: center center;
-    transition:
-      opacity 1s ease,
-      transform 1.1s cubic-bezier(.22, 1, .36, 1);
+    transition: opacity 1s ease, transform 1.1s cubic-bezier(.22, 1, .36, 1);
   }
 
   .palette.visible .palette-stripe {
@@ -542,7 +511,7 @@
   .palette.visible .palette-stripe:nth-child(4) { transition-delay: .3s;  }
   .palette.visible .palette-stripe:nth-child(5) { transition-delay: .4s;  }
 
-  /* ============ БЛОК 6 — ПОЖЕЛАНИЯ (с модалкой) ============ */
+  /* ============ БЛОК 6 — ПОЖЕЛАНИЯ ============ */
   .wishes-text {
     font-size: clamp(16px, 2.3vw, 26px);
     line-height: 1.9;
@@ -566,8 +535,7 @@
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
     transition:
-      background .4s ease,
-      color .4s ease,
+      background .4s ease, color .4s ease,
       transform .35s cubic-bezier(.22, 1, .36, 1),
       box-shadow .4s ease;
   }
@@ -581,6 +549,206 @@
     transform: translateY(-2px);
   }
 
+  /* ============ БЛОК 7 — АНКЕТА ГОСТЯ (на чёрном фоне) ============ */
+  .guest-form {
+    background: #111111;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: clamp(45px, 7vh, 85px) 6vw;
+    gap: clamp(24px, 3.5vw, 42px);
+    color: #ffffff;
+  }
+
+  .guest-form .section-title {
+    color: #ffffff;
+  }
+
+  .guest-form-intro {
+    font-size: clamp(15px, 2vw, 22px);
+    line-height: 1.8;
+    color: rgba(255, 255, 255, .85);
+    max-width: 640px;
+  }
+
+  .guest-form-el {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(22px, 3vw, 32px);
+    width: min(92vw, 620px);
+    text-align: left;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .form-label {
+    font-size: clamp(16px, 2vw, 22px);
+    color: #ffffff;
+    letter-spacing: .02em;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .form-input,
+  .form-textarea {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid rgba(255, 255, 255, .5);
+    border-radius: 8px;
+    background: transparent;
+    color: #ffffff;
+    font-family: 'Lighthaus', Georgia, serif;
+    font-size: clamp(15px, 1.9vw, 20px);
+    transition: border-color .3s ease, background .3s ease;
+  }
+
+  .form-input::placeholder,
+  .form-textarea::placeholder {
+    color: rgba(255, 255, 255, .4);
+  }
+
+  .form-input:focus,
+  .form-textarea:focus {
+    outline: none;
+    border-color: #ffffff;
+    background: rgba(255, 255, 255, .04);
+  }
+
+  .form-textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  /* опции (radio / checkbox) */
+  .option-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .option {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 18px;
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 999px;
+    cursor: pointer;
+    color: rgba(255, 255, 255, .85);
+    font-size: clamp(14px, 1.7vw, 18px);
+    transition: border-color .3s ease, background .3s ease, color .3s ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .option-indicator {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, .65);
+    flex-shrink: 0;
+    position: relative;
+    transition: border-color .3s ease, background .3s ease;
+  }
+
+  .option-checkbox .option-indicator {
+    border-radius: 3px;
+  }
+
+  .option input:checked ~ .option-indicator {
+    border-color: #ffffff;
+    background: #ffffff;
+  }
+
+  .option input:checked ~ .option-indicator::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: #111;
+  }
+
+  .option-checkbox input:checked ~ .option-indicator::after {
+    border-radius: 1px;
+  }
+
+  .option input:checked ~ .option-text {
+    color: #ffffff;
+  }
+
+  .option:has(input:checked) {
+    border-color: #ffffff;
+    background: rgba(255, 255, 255, .08);
+  }
+
+  /* кнопка отправки */
+  .submit-btn {
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 52px;
+    border: 1.5px solid #ffffff;
+    border-radius: 999px;
+    background: transparent;
+    color: #ffffff;
+    font-family: 'Lighthaus', Georgia, serif;
+    font-size: clamp(16px, 2vw, 22px);
+    letter-spacing: .06em;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background .4s ease, color .4s ease,
+      transform .35s cubic-bezier(.22, 1, .36, 1),
+      box-shadow .4s ease;
+    margin-top: clamp(6px, 1vw, 12px);
+  }
+
+  .submit-btn:hover,
+  .submit-btn:focus-visible,
+  .submit-btn:active {
+    background: #ffffff;
+    color: #111111;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(255, 255, 255, .15);
+  }
+
+  /* сообщение об успехе */
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: clamp(30px, 4vw, 48px) clamp(20px, 4vw, 40px);
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: clamp(16px, 2vw, 22px);
+    line-height: 1.7;
+  }
+
+  .form-success.visible { display: block; }
+
+  .form-success-title {
+    display: block;
+    font-size: clamp(24px, 3.4vw, 38px);
+    margin-bottom: 12px;
+    letter-spacing: .02em;
+  }
+
+  .form.hidden { display: none; }
+
   /* ============ МОДАЛЬНОЕ ОКНО ============ */
   .modal {
     position: fixed;
@@ -592,9 +760,7 @@
     padding: 20px;
     opacity: 0;
     visibility: hidden;
-    transition:
-      opacity .45s ease,
-      visibility .45s ease;
+    transition: opacity .45s ease, visibility .45s ease;
   }
 
   .modal.open {
@@ -689,9 +855,7 @@
   .reveal {
     opacity: 0;
     transform: translateY(70px);
-    transition:
-      opacity 1.3s ease,
-      transform 1.3s cubic-bezier(.22, 1, .36, 1);
+    transition: opacity 1.3s ease, transform 1.3s cubic-bezier(.22, 1, .36, 1);
   }
 
   .reveal.visible {
@@ -707,9 +871,7 @@
     overflow: hidden;
   }
 
-  body.opened .intro {
-    pointer-events: none;
-  }
+  body.opened .intro { pointer-events: none; }
 
   .q {
     position: absolute;
@@ -816,7 +978,7 @@
   @media (prefers-reduced-motion: reduce) {
     .q, .center, .envelope, .hint, .names, .date, .scroll-hint,
     .reveal, .event, .event-card, .event::before, .event::after,
-    .palette-stripe, .map-btn, .show-btn, .modal, .modal-card {
+    .palette-stripe, .map-btn, .show-btn, .submit-btn, .modal, .modal-card {
       transition-duration: .01ms !important;
       transition-delay: 0s !important;
       animation: none;
@@ -841,7 +1003,7 @@
       </div>
     </div>
 
-    <!-- ===== БЛОК 2 — ПРИГЛАШЕНИЕ + ДАТА + КОЛЛАЖ ===== -->
+    <!-- ===== БЛОК 2 — ПРИГЛАШЕНИЕ ===== -->
     <div class="story section">
       <h2 class="greeting title section-title reveal">Дорогие близкие!</h2>
 
@@ -948,7 +1110,7 @@
       </div>
     </div>
 
-    <!-- ===== БЛОК 6 — ПОЖЕЛАНИЯ ===== -->
+    <!-- ===== БЛОК 6 — ПОЖЕЛАНИЯ (кнопка БЕЗ .reveal, всегда видна) ===== -->
     <div class="wishes section">
       <h2 class="title section-title reveal">Пожелания</h2>
 
@@ -957,14 +1119,117 @@
         ещё более уютным и радостным для каждого из вас.
       </p>
 
-      <button class="show-btn reveal" id="openWishesBtn" type="button">
+      <button class="show-btn" id="openWishesBtn" type="button">
         Показать
       </button>
     </div>
 
+    <!-- ===== БЛОК 7 — АНКЕТА ГОСТЯ (на чёрном фоне) ===== -->
+    <div class="guest-form">
+      <h2 class="title section-title reveal">Анкета гостя</h2>
+
+      <p class="guest-form-intro reveal">
+        Пожалуйста, ответьте на несколько вопросов, чтобы мы могли
+        позаботиться о каждом госте и сделать праздник по-настоящему
+        комфортным для вас.
+      </p>
+
+      <form class="guest-form-el form reveal" id="guestForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="guestName">Имя и фамилия</label>
+          <input class="form-input" type="text" id="guestName" name="name"
+                 placeholder="Как вас зовут?" required>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">Придёте ли вы?</span>
+          <div class="option-list">
+            <label class="option">
+              <input type="radio" name="attend" value="yes" required>
+              <span class="option-indicator"></span>
+              <span class="option-text">Приду с радостью</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="attend" value="no">
+              <span class="option-indicator"></span>
+              <span class="option-text">К сожалению, не смогу</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">С кем вы будете?</span>
+          <div class="option-list">
+            <label class="option">
+              <input type="radio" name="with" value="alone">
+              <span class="option-indicator"></span>
+              <span class="option-text">Один / одна</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="with" value="couple">
+              <span class="option-indicator"></span>
+              <span class="option-text">С парой</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="with" value="child">
+              <span class="option-indicator"></span>
+              <span class="option-text">С ребёнком</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">Предпочтения по напиткам</span>
+          <div class="option-list">
+            <label class="option option-checkbox">
+              <input type="checkbox" name="drinks" value="wine">
+              <span class="option-indicator"></span>
+              <span class="option-text">Вино</span>
+            </label>
+            <label class="option option-checkbox">
+              <input type="checkbox" name="drinks" value="champagne">
+              <span class="option-indicator"></span>
+              <span class="option-text">Шампанское</span>
+            </label>
+            <label class="option option-checkbox">
+              <input type="checkbox" name="drinks" value="whiskey">
+              <span class="option-indicator"></span>
+              <span class="option-text">Виски</span>
+            </label>
+            <label class="option option-checkbox">
+              <input type="checkbox" name="drinks" value="cognac">
+              <span class="option-indicator"></span>
+              <span class="option-text">Коньяк</span>
+            </label>
+            <label class="option option-checkbox">
+              <input type="checkbox" name="drinks" value="soft">
+              <span class="option-indicator"></span>
+              <span class="option-text">Безалкогольные</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="guestNotes">
+            Аллергии и особые пожелания по еде
+          </label>
+          <textarea class="form-textarea" id="guestNotes" name="notes"
+                    placeholder="Например: аллергия на орехи, вегетарианство…"></textarea>
+        </div>
+
+        <button class="submit-btn" type="submit">Отправить</button>
+      </form>
+
+      <div class="form-success" id="formSuccess">
+        <span class="form-success-title">Спасибо!</span>
+        Ваша анкета отправлена. Мы очень рады,<br>
+        что вы будете с нами в этот день.
+      </div>
+    </div>
+
   </section>
 
-  <!-- ===== МОДАЛЬНОЕ ОКНО ===== -->
+  <!-- ===== МОДАЛЬНОЕ ОКНО «Пожелания» ===== -->
   <div class="modal" id="wishesModal" aria-hidden="true">
     <div class="modal-backdrop" data-close></div>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="wishesModalTitle">
@@ -1102,6 +1367,47 @@
       closeModal();
     }
   });
+
+  /* ===== анкета гостя — заглушка отправки ===== */
+  const guestForm   = document.getElementById('guestForm');
+  const formSuccess = document.getElementById('formSuccess');
+
+  guestForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    /* === ВАЛИДАЦИЯ === */
+    const name   = guestForm.querySelector('#guestName').value.trim();
+    const attend = guestForm.querySelector('input[name="attend"]:checked');
+
+    if (!name) {
+      guestForm.querySelector('#guestName').focus();
+      return;
+    }
+
+    if (!attend) {
+      // подсветим группу «Придёте ли вы»
+      const group = attendGroup;
+      return;
+    }
+
+    /* === ЗДЕСЬ МОЖНО ОТПРАВИТЬ НА БЭКЕНД ===
+       Например:
+       fetch('https://formspree.io/f/xxxxx', {
+         method: 'POST',
+         body: new FormData(guestForm)
+       });
+    */
+
+    /* === ЗАГЛУШКА: показываем сообщение === */
+    guestForm.classList.add('hidden');
+    formSuccess.classList.add('visible');
+
+    // плавно прокрутим к сообщению
+    formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  // сохраняем ссылку на группу attend для валидации
+  const attendGroup = guestForm.querySelectorAll('input[name="attend"]')[0].closest('.form-group');
 </script>
 
 </body>
