@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Приглашение</title>
+<style>
+  /* ============ ШРИФТЫ ============ */
+  @font-face {
+    font-family: 'Berold';
+    src: url('Berold.otf') format('opentype');
+    font-display: swap;
+    font-weight: normal;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Carolina';
+    src: url('carolina.ttf') format('truetype');
+    font-display: swap;
+    font-weight: normal;
+    font-style: normal;
+  }
+
+  /* ============ БАЗА ============ */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+  }
+
+  body {
+    font-family: 'Berold', serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* ============ НОВАЯ СТРАНИЦА (содержимое) ============ */
+  .content {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: url('Изображение 93.jpeg') center center / cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+  }
+
+  .content-inner {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 1.1s ease .85s, transform 1.1s cubic-bezier(.22,.61,.36,1) .85s;
+  }
+
+  body.opened .content-inner {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .names {
+    font-family: 'Carolina', cursive;
+    font-size: clamp(38px, 9vw, 110px);
+    line-height: 1.15;
+    color: #fff;
+    text-shadow: 0 4px 34px rgba(0, 0, 0, .35);
+    letter-spacing: .01em;
+  }
+
+  .names .amp {
+    font-family: 'Carolina', cursive;
+    display: inline-block;
+    margin: 0 .12em;
+    font-size: .8em;
+    opacity: .9;
+  }
+
+  .date {
+    font-family: 'Berold', serif;
+    margin-top: clamp(14px, 3vw, 34px);
+    font-size: clamp(15px, 2.6vw, 30px);
+    letter-spacing: .38em;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, .35);
+    padding-left: .38em; /* компенсация letter-spacing */
+  }
+
+  /* ============ ИНТРО (заставка) ============ */
+  .intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    overflow: hidden;
+  }
+
+  /* 4 части экрана с тем же фоном */
+  .q {
+    position: absolute;
+    width: 50%;
+    height: 50%;
+    background-image: url('Изображение 93.jpeg');
+    background-size: 200% 200%;
+    background-repeat: no-repeat;
+    will-change: transform;
+    transition: transform 1.35s cubic-bezier(.77, 0, .18, 1);
+  }
+
+  .q.tl { top: 0;    left: 0;   background-position: 0%   0%;   }
+  .q.tr { top: 0;    right: 0;  background-position: 100% 0%;   }
+  .q.bl { bottom: 0; left: 0;   background-position: 0%   100%; }
+  .q.br { bottom: 0; right: 0;  background-position: 100% 100%; }
+
+  /* разлёт на 4 стороны */
+  body.opened .q.tl { transform: translate(-101%, -101%); }
+  body.opened .q.tr { transform: translate(101%, -101%);  }
+  body.opened .q.bl { transform: translate(-101%, 101%);  }
+  body.opened .q.br { transform: translate(101%, 101%);   }
+
+  /* центральный слой: конверт + кнопка */
+  .center {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity .55s ease, transform .55s ease;
+  }
+
+  body.opened .center {
+    opacity: 0;
+    transform: scale(1.06);
+    pointer-events: none;
+  }
+
+  .envelope {
+    display: block;
+    width: clamp(230px, 40vw, 460px);
+    height: auto;
+    user-select: none;
+    pointer-events: none;
+    animation: floaty 5s ease-in-out infinite;
+  }
+
+  @keyframes floaty {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-10px); }
+  }
+
+  /* круглая полностью прозрачная кнопка */
+  .open-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: clamp(210px, 36vw, 420px);
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 0;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  /* на случай если нужен визуальный хинт — убери display:none */
+  .open-btn::after {
+    content: '';
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .q, .center, .content-inner, .envelope { transition-duration: .01ms; animation: none; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ===== НОВАЯ СТРАНИЦА ===== -->
+  <section class="content">
+    <div class="content-inner">
+      <div class="names">Александр <span class="amp">&amp;</span> Мария</div>
+      <div class="date">12 · 09 · 2026</div>
+    </div>
+  </section>
+
+  <!-- ===== ЗАСТАВКА ===== -->
+  <div class="intro" id="intro">
+    <div class="q tl"></div>
+    <div class="q tr"></div>
+    <div class="q bl"></div>
+    <div class="q br"></div>
+
+    <div class="center">
+      <img class="envelope"
+           src="Роскошный конверт с золотой печатью-лебедем-Photoroom.png"
+           alt="Конверт">
+      <button class="open-btn" id="openBtn" aria-label="Открыть приглашение"></button>
+    </div>
+  </div>
+
+<script>
+  const openBtn = document.getElementById('openBtn');
+
+  openBtn.addEventListener('click', () => {
+    if (document.body.classList.contains('opened')) return;
+
+    document.body.classList.add('opened');
+
+    // после завершения анимации — убираем заставку из потока (оптимизация)
+    const intro = document.getElementById('intro');
+    intro.addEventListener('transitionend', () => {
+      intro.style.display = 'none';
+    }, { once: true });
+  });
+</script>
+
+</body>
+</html>
