@@ -194,19 +194,17 @@
     50%      { transform: scaleY(1);   opacity: 1;   }
   }
 
-  /* ============ ОБЩЕЕ ДЛЯ БЕЛЫХ БЛОКОВ (компактно) ============ */
+  /* ============ ОБЩЕЕ ДЛЯ БЕЛЫХ БЛОКОВ ============ */
   .section {
     background: #ffffff;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    /* уменьшенные отступы — блоки занимают столько, сколько нужно */
     padding: clamp(45px, 7vh, 85px) 6vw;
     gap: clamp(24px, 3.5vw, 42px);
   }
 
-  /* заголовки секций — БЕЗ декоративных чёрточек */
   .section-title {
     color: var(--black);
     display: inline-block;
@@ -224,6 +222,16 @@
     line-height: 1.85;
     color: var(--black);
     max-width: 760px;
+  }
+
+  /* дата свадьбы в блоке «Дорогие близкие» */
+  .wedding-date {
+    font-family: 'Lighthaus', 'OldStandard', Georgia, serif;
+    font-size: clamp(30px, 4.6vw, 58px);
+    line-height: 1.2;
+    letter-spacing: .04em;
+    color: var(--black);
+    margin-top: clamp(2px, 1vw, 8px);
   }
 
   .collage {
@@ -348,7 +356,6 @@
     flex-direction: column;
   }
 
-  /* вертикальная линия по центру */
   .program-list::before {
     content: '';
     position: absolute;
@@ -375,21 +382,18 @@
     padding: clamp(10px, 1.6vw, 18px) 0;
   }
 
-  /* карточка слева (нечётные) */
   .event:nth-child(odd) {
     justify-content: flex-start;
     padding-left: 12px;
     padding-right: calc(50% + 16px);
   }
 
-  /* карточка справа (чётные) */
   .event:nth-child(even) {
     justify-content: flex-end;
     padding-right: 12px;
     padding-left: calc(50% + 16px);
   }
 
-  /* точка-медальон (внешнее кольцо) */
   .event::before {
     content: '';
     position: absolute;
@@ -408,7 +412,6 @@
       transform .6s cubic-bezier(.34, 1.4, .64, 1);
   }
 
-  /* внутренняя точка */
   .event::after {
     content: '';
     position: absolute;
@@ -437,7 +440,6 @@
     transition-delay: .18s;
   }
 
-  /* карточка события */
   .event-card {
     position: relative;
     width: 100%;
@@ -453,16 +455,9 @@
       box-shadow .35s ease;
   }
 
-  /* стартовое состояние: карточка «прижата» к центральной линии */
-  .event:nth-child(odd) .event-card {
-    transform: translateX(55px) scale(.88);
-  }
+  .event:nth-child(odd) .event-card  { transform: translateX(55px) scale(.88); }
+  .event:nth-child(even) .event-card { transform: translateX(-55px) scale(.88); }
 
-  .event:nth-child(even) .event-card {
-    transform: translateX(-55px) scale(.88);
-  }
-
-  /* появление: карточка плавно отъезжает на своё место */
   .event.visible .event-card {
     opacity: 1;
     transform: translateX(0) scale(1);
@@ -473,7 +468,6 @@
     box-shadow: 0 12px 26px rgba(0, 0, 0, .12);
   }
 
-  /* внутренний тонкий ободок */
   .event-card::before {
     content: '';
     position: absolute;
@@ -483,7 +477,7 @@
     pointer-events: none;
   }
 
-  .event:nth-child(odd) .event-card { text-align: right; }
+  .event:nth-child(odd) .event-card  { text-align: right; }
   .event:nth-child(even) .event-card { text-align: left; }
 
   .event-time {
@@ -506,12 +500,8 @@
     opacity: .78;
   }
 
-  /* мобильная версия программы */
   @media (max-width: 640px) {
-    .program-list::before {
-      left: 20px;
-      transform: none;
-    }
+    .program-list::before { left: 20px; transform: none; }
 
     .event,
     .event:nth-child(odd),
@@ -521,16 +511,13 @@
     }
 
     .event::before,
-    .event::after {
-      left: 20px;
-    }
+    .event::after { left: 20px; }
 
     .event-card,
     .event:nth-child(odd) .event-card,
     .event:nth-child(even) .event-card {
       max-width: none;
       text-align: left;
-      /* прижата к точке слева */
       transform: translateX(30px) scale(.9);
     }
 
@@ -539,6 +526,72 @@
       transform: translateX(0) scale(1);
     }
   }
+
+  /* ============ БЛОК 5 — ДРЕСС-КОД + ПАЛИТРА ============ */
+  .dresscode-text {
+    font-family: 'OldStandard', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(16px, 2.3vw, 26px);
+    line-height: 1.9;
+    color: var(--black);
+    max-width: 720px;
+    opacity: .9;
+  }
+
+  /* палитра из «мягких» полосочек */
+  .palette {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(12px, 2vw, 22px);
+    padding: clamp(10px, 1.5vw, 20px) 0;
+    width: 100%;
+    flex-wrap: nowrap;
+  }
+
+  .palette-stripe {
+    width: clamp(38px, 6vw, 66px);
+    height: clamp(90px, 14vw, 160px);
+    background: var(--c);
+    border-radius: 999px;
+    flex: 0 0 auto;
+
+    /* мягкое растворение краёв сверху и снизу */
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 18%,
+      #000 82%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 18%,
+      #000 82%,
+      transparent 100%
+    );
+
+    /* поочерёдное появление */
+    opacity: 0;
+    transform: translateY(24px) scaleY(.7);
+    transform-origin: center center;
+    transition:
+      opacity 1s ease,
+      transform 1.1s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .palette.visible .palette-stripe {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+
+  .palette.visible .palette-stripe:nth-child(1) { transition-delay: 0s;   }
+  .palette.visible .palette-stripe:nth-child(2) { transition-delay: .1s;  }
+  .palette.visible .palette-stripe:nth-child(3) { transition-delay: .2s;  }
+  .palette.visible .palette-stripe:nth-child(4) { transition-delay: .3s;  }
+  .palette.visible .palette-stripe:nth-child(5) { transition-delay: .4s;  }
 
   /* ============ АНИМАЦИЯ ПОЯВЛЕНИЯ СНИЗУ ВВЕРХ ============ */
   .reveal {
@@ -673,7 +726,8 @@
 
   @media (prefers-reduced-motion: reduce) {
     .q, .center, .envelope, .hint, .names, .date, .scroll-hint,
-    .reveal, .event, .event-card, .event::before, .event::after, .map-btn {
+    .reveal, .event, .event-card, .event::before, .event::after,
+    .palette-stripe, .map-btn {
       transition-duration: .01ms !important;
       transition-delay: 0s !important;
       animation: none;
@@ -698,7 +752,7 @@
       </div>
     </div>
 
-    <!-- ===== БЛОК 2 — ПРИГЛАШЕНИЕ ===== -->
+    <!-- ===== БЛОК 2 — ПРИГЛАШЕНИЕ + ДАТА + КОЛЛАЖ ===== -->
     <div class="story section">
       <h2 class="greeting title section-title reveal">Дорогие близкие!</h2>
 
@@ -707,6 +761,8 @@
         самый счастливый день нашей жизни — день нашей свадьбы.
         Будем счастливы видеть вас среди наших гостей.
       </p>
+
+      <p class="wedding-date reveal">12 · 09 · 2027</p>
 
       <div class="collage reveal">
         <div class="collage-item"><img src="Изображение 100.jpeg" alt=""></div>
@@ -783,6 +839,26 @@
       </div>
     </div>
 
+    <!-- ===== БЛОК 5 — ДРЕСС-КОД + ПАЛИТРА ===== -->
+    <div class="dresscode section">
+      <h2 class="title section-title reveal">Дресс-код</h2>
+
+      <p class="dresscode-text reveal">
+        Мы будем очень признательны, если вы поддержите палитру нашего
+        торжества и выберете наряд в этих тёплых, природных оттенках.
+        Пусть этот день будет по-настоящему красивым и гармоничным
+        для всех нас. Спасибо, что будете рядом!
+      </p>
+
+      <div class="palette reveal">
+        <div class="palette-stripe" style="--c:#f2e8d5"></div>
+        <div class="palette-stripe" style="--c:#d6c4a8"></div>
+        <div class="palette-stripe" style="--c:#a67c52"></div>
+        <div class="palette-stripe" style="--c:#6b5b4a"></div>
+        <div class="palette-stripe" style="--c:#3f2a1b"></div>
+      </div>
+    </div>
+
   </section>
 
   <!-- ===== ЗАСТАВКА ===== -->
@@ -824,7 +900,7 @@
   openBtn.addEventListener('click', openInvitation);
   centerInner.addEventListener('click', openInvitation);
 
-  /* ===== появление заголовков и блоков снизу вверх при видимости ===== */
+  /* ===== появление блоков снизу вверх при видимости ===== */
   const revealEls = document.querySelectorAll('.reveal');
   const io = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -837,11 +913,9 @@
 
   revealEls.forEach(el => io.observe(el));
 
-  /* ===== события программы: поочерёдное появление при прокрутке ===== */
+  /* ===== события программы — поочерёдное появление ===== */
   const events = document.querySelectorAll('.event');
   const ioEvents = new IntersectionObserver((entries) => {
-    // если несколько событий попали в кадр одновременно —
-    // показываем их по очереди с задержкой 160 мс
     let counter = 0;
     entries.forEach(entry => {
       if (entry.isIntersecting) {
