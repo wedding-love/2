@@ -5,21 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Приглашение</title>
 <style>
-  /* ============ ШРИФТЫ ============ */
-  /* Заголовки — MAK Bold */
+  /* ============ ШРИФТЫ (лёгкие начертания) ============ */
   @font-face {
     font-family: 'MAK';
-    src: url('MAK-bold.otf') format('opentype');
-    font-display: swap;
-    font-weight: 700;
-    font-style: normal;
-  }
-  /* Основной текст — Nunito Regular */
-  @font-face {
-    font-family: 'Nunito';
-    src: url('Nunito-Regular.ttf') format('truetype');
+    src: url('MAK.otf') format('opentype');
     font-display: swap;
     font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Nunito';
+    src: url('Nunito-Light.ttf') format('truetype');
+    font-display: swap;
+    font-weight: 300;
     font-style: normal;
   }
 
@@ -35,67 +33,172 @@
 
   body {
     font-family: 'Nunito', sans-serif;
+    font-weight: 300;
     -webkit-tap-highlight-color: transparent;
-
-    /* основной цвет текста — тёмно-коричневый */
     --brown: #3f2a1b;
-    --brown-soft: #5a3d28;
   }
 
-  /* ============ НОВАЯ СТРАНИЦА (содержимое) ============ */
+  /* ============ НОВАЯ СТРАНИЦА (фон Изображение 95.jpeg) ============ */
   .content {
     position: fixed;
     inset: 0;
     z-index: 1;
-    background: url('Изображение 93.jpeg') center center / cover no-repeat;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 24px;
-  }
-
-  .content-inner {
+    background: url('Изображение 95.jpeg') center center / cover no-repeat fixed;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
     opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 1.1s ease .85s, transform 1.1s cubic-bezier(.22,.61,.36,1) .85s;
+    transition: opacity .9s ease .15s;
   }
 
-  body.opened .content-inner {
+  body.opened .content {
     opacity: 1;
-    transform: translateY(0);
   }
 
-  /* Имена — заголовок шрифтом MAK */
+  /* ===== ГЕРОЙ-ЭКРАН ===== */
+  .hero {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: clamp(40px, 9vh, 110px) 4vw clamp(28px, 5vh, 60px);
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  .top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(6px, 1.1vw, 14px);
+  }
+
+  /* ===== ИМЕНА ===== */
   .names {
     font-family: 'MAK', sans-serif;
-    font-weight: 700;
-    font-size: clamp(44px, 10vw, 128px);
-    line-height: 1.08;
+    font-weight: 400;
+    font-size: clamp(18px, 6.4vw, 108px);
+    line-height: 1.1;
     color: var(--brown);
-    letter-spacing: .015em;
+    letter-spacing: .005em;
+    white-space: nowrap;
     text-shadow: 0 1px 0 rgba(255, 255, 255, .35);
+
+    /* анимация сверху вниз */
+    opacity: 0;
+    transform: translateY(-30px);
+    transition:
+      opacity 1.2s ease,
+      transform 1.2s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  body.opened .names {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: .9s;
   }
 
   .names .amp {
-    font-family: 'MAK', sans-serif;
     display: inline-block;
-    margin: 0 .14em;
+    margin: 0 .12em;
     font-size: .72em;
-    opacity: .85;
+    opacity: .8;
   }
 
-  /* Дата — заголовок шрифтом MAK */
+  /* ===== ДАТА ===== */
   .date {
     font-family: 'MAK', sans-serif;
-    font-weight: 700;
-    margin-top: clamp(16px, 3.4vw, 38px);
-    font-size: clamp(16px, 2.8vw, 34px);
-    letter-spacing: .34em;
+    font-weight: 400;
+    font-size: clamp(13px, 2.1vw, 29px);
+    letter-spacing: .32em;
     text-transform: uppercase;
     color: var(--brown);
+    white-space: nowrap;
     text-shadow: 0 1px 0 rgba(255, 255, 255, .3);
-    padding-left: .34em;
+    padding-left: .32em;
+
+    opacity: 0;
+    transform: translateY(-30px);
+    transition:
+      opacity 1.2s ease,
+      transform 1.2s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  body.opened .date {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 1.15s;
+  }
+
+  /* ===== СКРОЛЛ-ХИНТ ВНИЗУ ===== */
+  .scroll-hint {
+    margin-top: auto;
+    padding-top: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 1.2s ease,
+      transform 1.2s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  body.opened .scroll-hint {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 1.4s;
+  }
+
+  /* тонкая вертикальная полосочка — индикатор «листайте ниже» */
+  .scroll-line {
+    width: 1px;
+    height: clamp(36px, 6vh, 60px);
+    background: var(--brown);
+    opacity: .45;
+    transform-origin: top center;
+    animation: linePulse 2.6s ease-in-out infinite;
+  }
+
+  @keyframes linePulse {
+    0%, 100% { transform: scaleY(.55); opacity: .35; }
+    50%      { transform: scaleY(1);   opacity: .7; }
+  }
+
+  .scroll-text {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 300;
+    font-size: clamp(11px, 1.4vw, 15px);
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    color: var(--brown);
+    padding-left: .32em;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .35);
+    user-select: none;
+  }
+
+  /* ===== НИЖНИЙ БЛОК (заполнить по необходимости) ===== */
+  .below {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 6vw;
+    text-align: center;
+  }
+
+  .below-placeholder {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 300;
+    font-size: clamp(14px, 2vw, 20px);
+    letter-spacing: .1em;
+    line-height: 1.7;
+    color: var(--brown);
+    opacity: .45;
   }
 
   /* ============ ИНТРО (заставка) ============ */
@@ -115,7 +218,8 @@
     background-size: 200% 200%;
     background-repeat: no-repeat;
     will-change: transform;
-    transition: transform 1.35s cubic-bezier(.77, 0, .18, 1);
+    /* медленнее и плавнее */
+    transition: transform 2.4s cubic-bezier(.19, 1, .22, 1);
   }
 
   .q.tl { top: 0;    left: 0;   background-position: 0%   0%;   }
@@ -137,7 +241,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: opacity .55s ease, transform .55s ease;
+    transition: opacity .8s ease, transform .8s ease;
   }
 
   body.opened .center {
@@ -146,7 +250,6 @@
     pointer-events: none;
   }
 
-  /* вертикальная колонка: конверт + подпись */
   .center-inner {
     display: flex;
     flex-direction: column;
@@ -162,7 +265,6 @@
     line-height: 0;
   }
 
-  /* Конверт — сильно увеличен по ширине (и высота тянется пропорционально) */
   .envelope {
     display: block;
     width: clamp(380px, 88vw, 1000px);
@@ -178,7 +280,6 @@
     50%      { transform: translateY(-14px); }
   }
 
-  /* круглая полностью прозрачная кнопка поверх конверта */
   .open-btn {
     position: absolute;
     inset: 0;
@@ -195,31 +296,31 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* подпись под конвертом — Nunito, тёмно-коричневый */
   .hint {
     font-family: 'Nunito', sans-serif;
-    font-weight: 400;
-    font-size: clamp(13px, 1.9vw, 21px);
-    letter-spacing: .26em;
+    font-weight: 300;
+    font-size: clamp(12px, 1.7vw, 19px);
+    letter-spacing: .24em;
     text-transform: uppercase;
     color: var(--brown);
     text-align: center;
     line-height: 1.55;
     max-width: 92vw;
-    padding-left: .26em;
+    padding-left: .24em;
     text-shadow: 0 1px 0 rgba(255, 255, 255, .35);
     animation: hintPulse 2.6s ease-in-out infinite;
     user-select: none;
   }
 
   @keyframes hintPulse {
-    0%, 100% { opacity: .55; }
-    50%      { opacity: 1;   }
+    0%, 100% { opacity: .5; }
+    50%      { opacity: 1;  }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .q, .center, .content-inner, .envelope, .hint {
-      transition-duration: .01ms;
+    .q, .center, .envelope, .hint, .names, .date, .scroll-hint, .content {
+      transition-duration: .01ms !important;
+      transition-delay: 0s !important;
       animation: none;
     }
   }
@@ -227,12 +328,30 @@
 </head>
 <body>
 
-  <!-- ===== НОВАЯ СТРАНИЦА ===== -->
+  <!-- ===== НОВАЯ СТРАНИЦА (фон Изображение 95.jpeg) ===== -->
   <section class="content">
-    <div class="content-inner">
-      <div class="names">Александр <span class="amp">&amp;</span> Мария</div>
-      <div class="date">12 · 09 · 2026</div>
+
+    <!-- герой-экран: имена сверху + скролл-хинт внизу -->
+    <div class="hero">
+      <div class="top">
+        <div class="names">Александр <span class="amp">&amp;</span> Мария</div>
+        <div class="date">12 · 09 · 2026</div>
+      </div>
+
+      <div class="scroll-hint">
+        <div class="scroll-line"></div>
+        <p class="scroll-text">Листайте ниже</p>
+      </div>
     </div>
+
+    <!-- нижний блок — можно заполнить любым содержимым -->
+    <div class="below">
+      <p class="below-placeholder">
+        Здесь будет дополнительная информация<br>
+        о торжестве
+      </p>
+    </div>
+
   </section>
 
   <!-- ===== ЗАСТАВКА ===== -->
@@ -245,9 +364,7 @@
     <div class="center">
       <div class="center-inner" id="centerInner">
         <div class="envelope-wrap">
-          <img class="envelope"
-               src="конверт.png"
-               alt="Конверт">
+          <img class="envelope" src="конверт.png" alt="Конверт">
           <button class="open-btn" id="openBtn" aria-label="Открыть приглашение"></button>
         </div>
         <p class="hint">Нажмите, чтобы открыть приглашение</p>
@@ -262,19 +379,13 @@
 
   function openInvitation() {
     if (document.body.classList.contains('opened')) return;
-
     document.body.classList.add('opened');
 
-    // после завершения анимации — убираем заставку из потока (оптимизация)
-    intro.addEventListener('transitionend', () => {
-      intro.style.display = 'none';
-    }, { once: true });
+    // убираем заставку после завершения анимации (2.4s + запас)
+    setTimeout(() => { intro.style.display = 'none'; }, 2600);
   }
 
-  // клик по круглой прозрачной области над конвертом
   openBtn.addEventListener('click', openInvitation);
-
-  // клик по подписи / всему блоку — на случай если попали мимо круга
   centerInner.addEventListener('click', openInvitation);
 </script>
 
