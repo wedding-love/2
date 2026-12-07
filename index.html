@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Приглашение</title>
 <style>
-  /* ============ ШРИФТЫ (лёгкие начертания) ============ */
+  /* ============ ШРИФТЫ ============ */
+  /* Nunito ExtraLight — для имён и даты (самый лёгкий, элегантный) */
   @font-face {
-    font-family: 'MAK';
-    src: url('MAK.otf') format('opentype');
+    font-family: 'Nunito';
+    src: url('Nunito-ExtraLight.ttf') format('truetype');
     font-display: swap;
-    font-weight: 400;
+    font-weight: 200;
     font-style: normal;
   }
+  /* Nunito Light — для подписей и подсказок */
   @font-face {
     font-family: 'Nunito';
     src: url('Nunito-Light.ttf') format('truetype');
@@ -21,7 +23,6 @@
     font-style: normal;
   }
 
-  /* ============ БАЗА ============ */
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   html, body {
@@ -38,21 +39,18 @@
     --brown: #3f2a1b;
   }
 
-  /* ============ НОВАЯ СТРАНИЦА (фон Изображение 95.jpeg) ============ */
+  /* ============ ВТОРАЯ СТРАНИЦА (Изображение 95.jpeg) ============ */
   .content {
     position: fixed;
     inset: 0;
     z-index: 1;
     background: url('Изображение 95.jpeg') center center / cover no-repeat fixed;
+    background-color: #e8dcc8; /* fallback на случай медленной загрузки */
     overflow-y: auto;
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
-    opacity: 0;
-    transition: opacity .9s ease .15s;
-  }
-
-  body.opened .content {
-    opacity: 1;
+    /* ⚠️ без fade — всегда видна под заставкой,
+       поэтому при раскрытии не проступает чёрный */
   }
 
   /* ===== ГЕРОЙ-ЭКРАН ===== */
@@ -74,18 +72,17 @@
     gap: clamp(6px, 1.1vw, 14px);
   }
 
-  /* ===== ИМЕНА ===== */
+  /* ===== ИМЕНА — Nunito ExtraLight, БЕЛЫЙ ===== */
   .names {
-    font-family: 'MAK', sans-serif;
-    font-weight: 400;
-    font-size: clamp(18px, 6.4vw, 108px);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 200;
+    font-size: clamp(20px, 6.8vw, 112px);
     line-height: 1.1;
-    color: var(--brown);
-    letter-spacing: .005em;
+    color: #fff;
+    letter-spacing: .01em;
     white-space: nowrap;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, .35);
+    text-shadow: 0 2px 14px rgba(0, 0, 0, .35);
 
-    /* анимация сверху вниз */
     opacity: 0;
     transform: translateY(-30px);
     transition:
@@ -101,22 +98,22 @@
 
   .names .amp {
     display: inline-block;
-    margin: 0 .12em;
+    margin: 0 .14em;
     font-size: .72em;
-    opacity: .8;
+    opacity: .85;
   }
 
-  /* ===== ДАТА ===== */
+  /* ===== ДАТА — Nunito ExtraLight, БЕЛЫЙ ===== */
   .date {
-    font-family: 'MAK', sans-serif;
-    font-weight: 400;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 200;
     font-size: clamp(13px, 2.1vw, 29px);
-    letter-spacing: .32em;
+    letter-spacing: .34em;
     text-transform: uppercase;
-    color: var(--brown);
+    color: #fff;
     white-space: nowrap;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, .3);
-    padding-left: .32em;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, .3);
+    padding-left: .34em;
 
     opacity: 0;
     transform: translateY(-30px);
@@ -131,7 +128,7 @@
     transition-delay: 1.15s;
   }
 
-  /* ===== СКРОЛЛ-ХИНТ ВНИЗУ ===== */
+  /* ===== СКРОЛЛ-ХИНТ (стрелочка) ВНИЗУ ===== */
   .scroll-hint {
     margin-top: auto;
     padding-top: 40px;
@@ -153,30 +150,32 @@
     transition-delay: 1.4s;
   }
 
-  /* тонкая вертикальная полосочка — индикатор «листайте ниже» */
+  /* тонкая полосочка — БЕЛАЯ */
   .scroll-line {
     width: 1px;
     height: clamp(36px, 6vh, 60px);
-    background: var(--brown);
-    opacity: .45;
+    background: #fff;
+    opacity: .65;
     transform-origin: top center;
     animation: linePulse 2.6s ease-in-out infinite;
+    box-shadow: 0 0 6px rgba(0, 0, 0, .25);
   }
 
   @keyframes linePulse {
-    0%, 100% { transform: scaleY(.55); opacity: .35; }
-    50%      { transform: scaleY(1);   opacity: .7; }
+    0%, 100% { transform: scaleY(.55); opacity: .45; }
+    50%      { transform: scaleY(1);   opacity: .9;  }
   }
 
+  /* текст «Листайте ниже» — БЕЛЫЙ */
   .scroll-text {
     font-family: 'Nunito', sans-serif;
     font-weight: 300;
     font-size: clamp(11px, 1.4vw, 15px);
     letter-spacing: .32em;
     text-transform: uppercase;
-    color: var(--brown);
+    color: #fff;
     padding-left: .32em;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, .35);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, .3);
     user-select: none;
   }
 
@@ -197,11 +196,12 @@
     font-size: clamp(14px, 2vw, 20px);
     letter-spacing: .1em;
     line-height: 1.7;
-    color: var(--brown);
-    opacity: .45;
+    color: #fff;
+    opacity: .85;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, .3);
   }
 
-  /* ============ ИНТРО (заставка) ============ */
+  /* ============ ЗАСТАВКА ============ */
   .intro {
     position: fixed;
     inset: 0;
@@ -209,7 +209,6 @@
     overflow: hidden;
   }
 
-  /* 4 части экрана с тем же фоном */
   .q {
     position: absolute;
     width: 50%;
@@ -218,7 +217,6 @@
     background-size: 200% 200%;
     background-repeat: no-repeat;
     will-change: transform;
-    /* медленнее и плавнее */
     transition: transform 2.4s cubic-bezier(.19, 1, .22, 1);
   }
 
@@ -227,13 +225,11 @@
   .q.bl { bottom: 0; left: 0;   background-position: 0%   100%; }
   .q.br { bottom: 0; right: 0;  background-position: 100% 100%; }
 
-  /* разлёт на 4 стороны */
   body.opened .q.tl { transform: translate(-101%, -101%); }
   body.opened .q.tr { transform: translate(101%, -101%);  }
   body.opened .q.bl { transform: translate(-101%, 101%);  }
   body.opened .q.br { transform: translate(101%, 101%);   }
 
-  /* центральный слой: конверт + кнопка + подпись */
   .center {
     position: absolute;
     inset: 0;
@@ -296,6 +292,7 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  /* Подпись на заставке — остаётся коричневой (это НЕ вторая страница) */
   .hint {
     font-family: 'Nunito', sans-serif;
     font-weight: 300;
@@ -318,7 +315,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .q, .center, .envelope, .hint, .names, .date, .scroll-hint, .content {
+    .q, .center, .envelope, .hint, .names, .date, .scroll-hint {
       transition-duration: .01ms !important;
       transition-delay: 0s !important;
       animation: none;
@@ -328,10 +325,8 @@
 </head>
 <body>
 
-  <!-- ===== НОВАЯ СТРАНИЦА (фон Изображение 95.jpeg) ===== -->
+  <!-- ===== ВТОРАЯ СТРАНИЦА (фон Изображение 95.jpeg) ===== -->
   <section class="content">
-
-    <!-- герой-экран: имена сверху + скролл-хинт внизу -->
     <div class="hero">
       <div class="top">
         <div class="names">Александр <span class="amp">&amp;</span> Мария</div>
@@ -344,14 +339,12 @@
       </div>
     </div>
 
-    <!-- нижний блок — можно заполнить любым содержимым -->
     <div class="below">
       <p class="below-placeholder">
         Здесь будет дополнительная информация<br>
         о торжестве
       </p>
     </div>
-
   </section>
 
   <!-- ===== ЗАСТАВКА ===== -->
@@ -380,8 +373,6 @@
   function openInvitation() {
     if (document.body.classList.contains('opened')) return;
     document.body.classList.add('opened');
-
-    // убираем заставку после завершения анимации (2.4s + запас)
     setTimeout(() => { intro.style.display = 'none'; }, 2600);
   }
 
