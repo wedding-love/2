@@ -57,7 +57,7 @@
     -webkit-tap-highlight-color: transparent;
     --brown: #3f2a1b;
     --black: #111111;
-    --line: rgba(17, 17, 17, .85);
+    --line: rgba(17, 17, 17, .7);
   }
 
   .content {
@@ -87,7 +87,6 @@
     gap: clamp(16px, 2.8vw, 38px);
   }
 
-  /* ============ ОБЩИЙ КЛАСС ЗАГОЛОВКОВ — теперь Lighthaus ============ */
   .title {
     font-family: 'Lighthaus', 'OldStandard', Georgia, serif;
     font-weight: 400;
@@ -195,43 +194,22 @@
     50%      { transform: scaleY(1);   opacity: 1;   }
   }
 
-  /* ============ ОБЩЕЕ ДЛЯ БЕЛЫХ БЛОКОВ ============ */
+  /* ============ ОБЩЕЕ ДЛЯ БЕЛЫХ БЛОКОВ (компактно) ============ */
   .section {
     background: #ffffff;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    padding: clamp(90px, 14vh, 190px) 6vw;
-    gap: clamp(40px, 6vw, 80px);
+    /* уменьшенные отступы — блоки занимают столько, сколько нужно */
+    padding: clamp(45px, 7vh, 85px) 6vw;
+    gap: clamp(24px, 3.5vw, 42px);
   }
 
+  /* заголовки секций — БЕЗ декоративных чёрточек */
   .section-title {
-    position: relative;
     color: var(--black);
-    padding: clamp(10px, 1.6vw, 20px) clamp(20px, 3vw, 40px);
     display: inline-block;
-  }
-
-  .section-title::before,
-  .section-title::after {
-    content: '';
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--line);
-  }
-
-  .section-title::before {
-    top: 0;
-    width: clamp(46px, 6vw, 84px);
-    height: 1px;
-  }
-
-  .section-title::after {
-    bottom: 0;
-    width: clamp(46px, 6vw, 84px);
-    height: 1px;
   }
 
   /* ===== БЛОК 2 — ПРИГЛАШЕНИЕ ===== */
@@ -253,7 +231,6 @@
     grid-template-columns: repeat(2, 1fr);
     gap: clamp(12px, 1.8vw, 24px);
     width: min(90vw, 720px);
-    margin-top: clamp(6px, 1.4vw, 18px);
   }
 
   .collage-item {
@@ -352,19 +329,18 @@
     .venue-photo { flex: 0 0 100px; }
   }
 
-  /* ============ БЛОК 4 — ПРОГРАММА ДНЯ (исправлен) ============ */
+  /* ============ БЛОК 4 — ПРОГРАММА ДНЯ ============ */
   .program {
     background: #ffffff;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    padding: clamp(90px, 14vh, 190px) 6vw;
-    gap: clamp(40px, 6vw, 80px);
+    padding: clamp(45px, 7vh, 85px) 6vw;
+    gap: clamp(24px, 3.5vw, 42px);
     overflow: hidden;
   }
 
-  /* контейнер программы: относительное позиционирование для линии и точек */
   .program-list {
     position: relative;
     width: min(92vw, 820px);
@@ -377,8 +353,8 @@
     content: '';
     position: absolute;
     left: 50%;
-    top: 20px;
-    bottom: 20px;
+    top: 12px;
+    bottom: 12px;
     width: 1px;
     background: linear-gradient(
       to bottom,
@@ -387,47 +363,33 @@
       var(--line) 92%,
       transparent
     );
-    opacity: .55;
     transform: translateX(-50%);
     pointer-events: none;
   }
 
-  /* строка события */
   .event {
     position: relative;
     display: flex;
     align-items: center;
     width: 100%;
-    padding: 14px 0;
-    opacity: 0;
-    transition:
-      opacity 1.1s ease,
-      transform 1.1s cubic-bezier(.22, 1, .36, 1);
-    will-change: opacity, transform;
+    padding: clamp(10px, 1.6vw, 18px) 0;
   }
 
-  /* чётные (1,3,5) — карточка слева, выезд слева */
+  /* карточка слева (нечётные) */
   .event:nth-child(odd) {
     justify-content: flex-start;
-    padding-left: 20px;
-    padding-right: calc(50% + 20px);
-    transform: translateX(-70px);
+    padding-left: 12px;
+    padding-right: calc(50% + 16px);
   }
 
-  /* нечётные (2,4,6) — карточка справа, выезд справа */
+  /* карточка справа (чётные) */
   .event:nth-child(even) {
     justify-content: flex-end;
-    padding-right: 20px;
-    padding-left: calc(50% + 20px);
-    transform: translateX(70px);
+    padding-right: 12px;
+    padding-left: calc(50% + 16px);
   }
 
-  .event.visible {
-    opacity: 1;
-    transform: translateX(0);
-  }
-
-  /* центральная точка-медальон (внешнее кольцо) */
+  /* точка-медальон (внешнее кольцо) */
   .event::before {
     content: '';
     position: absolute;
@@ -438,8 +400,12 @@
     border-radius: 50%;
     border: 1px solid var(--black);
     background: #fff;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
     z-index: 2;
+    transition:
+      opacity .45s ease,
+      transform .6s cubic-bezier(.34, 1.4, .64, 1);
   }
 
   /* внутренняя точка */
@@ -452,11 +418,26 @@
     height: 5px;
     border-radius: 50%;
     background: var(--black);
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
     z-index: 3;
+    transition:
+      opacity .4s ease,
+      transform .5s cubic-bezier(.34, 1.4, .64, 1);
   }
 
-  /* карточка с двойным ободком */
+  .event.visible::before {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .event.visible::after {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    transition-delay: .18s;
+  }
+
+  /* карточка события */
   .event-card {
     position: relative;
     width: 100%;
@@ -465,14 +446,31 @@
     border: 1px solid var(--black);
     border-radius: 4px;
     background: #fff;
+    opacity: 0;
     transition:
-      box-shadow .35s ease,
-      transform .35s ease;
+      opacity .9s ease,
+      transform 1s cubic-bezier(.22, 1, .36, 1),
+      box-shadow .35s ease;
+  }
+
+  /* стартовое состояние: карточка «прижата» к центральной линии */
+  .event:nth-child(odd) .event-card {
+    transform: translateX(55px) scale(.88);
+  }
+
+  .event:nth-child(even) .event-card {
+    transform: translateX(-55px) scale(.88);
+  }
+
+  /* появление: карточка плавно отъезжает на своё место */
+  .event.visible .event-card {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    transition-delay: .12s;
   }
 
   .event-card:hover {
     box-shadow: 0 12px 26px rgba(0, 0, 0, .12);
-    transform: translateY(-2px);
   }
 
   /* внутренний тонкий ободок */
@@ -485,14 +483,8 @@
     pointer-events: none;
   }
 
-  /* выравнивание текста в карточке: у левой карточки — по правому краю */
-  .event:nth-child(odd) .event-card {
-    text-align: right;
-  }
-
-  .event:nth-child(even) .event-card {
-    text-align: left;
-  }
+  .event:nth-child(odd) .event-card { text-align: right; }
+  .event:nth-child(even) .event-card { text-align: left; }
 
   .event-time {
     font-family: 'Lighthaus', 'OldStandard', Georgia, serif;
@@ -514,7 +506,7 @@
     opacity: .78;
   }
 
-  /* мобильная версия программы: одна колонка слева */
+  /* мобильная версия программы */
   @media (max-width: 640px) {
     .program-list::before {
       left: 20px;
@@ -525,13 +517,8 @@
     .event:nth-child(odd),
     .event:nth-child(even) {
       justify-content: flex-start;
-      padding: 12px 0 12px 48px;
+      padding: 10px 0 10px 46px;
     }
-
-    .event:nth-child(odd)  { transform: translateX(-40px); }
-    .event:nth-child(even) { transform: translateX(40px);  }
-
-    .event.visible { transform: translateX(0); }
 
     .event::before,
     .event::after {
@@ -543,16 +530,23 @@
     .event:nth-child(even) .event-card {
       max-width: none;
       text-align: left;
+      /* прижата к точке слева */
+      transform: translateX(30px) scale(.9);
+    }
+
+    .event.visible .event-card {
+      opacity: 1;
+      transform: translateX(0) scale(1);
     }
   }
 
-  /* ============ ОБЩАЯ АНИМАЦИЯ ПОЯВЛЕНИЯ ============ */
+  /* ============ АНИМАЦИЯ ПОЯВЛЕНИЯ СНИЗУ ВВЕРХ ============ */
   .reveal {
     opacity: 0;
-    transform: translateY(50px);
+    transform: translateY(70px);
     transition:
-      opacity 1.2s ease,
-      transform 1.2s cubic-bezier(.22, 1, .36, 1);
+      opacity 1.3s ease,
+      transform 1.3s cubic-bezier(.22, 1, .36, 1);
   }
 
   .reveal.visible {
@@ -679,7 +673,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .q, .center, .envelope, .hint, .names, .date, .scroll-hint,
-    .reveal, .event, .map-btn {
+    .reveal, .event, .event-card, .event::before, .event::after, .map-btn {
       transition-duration: .01ms !important;
       transition-delay: 0s !important;
       animation: none;
@@ -830,7 +824,7 @@
   openBtn.addEventListener('click', openInvitation);
   centerInner.addEventListener('click', openInvitation);
 
-  /* ===== общая анимация появления (заголовки, текст, блоки) ===== */
+  /* ===== появление заголовков и блоков снизу вверх при видимости ===== */
   const revealEls = document.querySelectorAll('.reveal');
   const io = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -839,23 +833,27 @@
         io.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
+  }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
 
   revealEls.forEach(el => io.observe(el));
 
-  /* ===== события программы: поочерёдное появление ===== */
+  /* ===== события программы: поочерёдное появление при прокрутке ===== */
   const events = document.querySelectorAll('.event');
   const ioEvents = new IntersectionObserver((entries) => {
+    // если несколько событий попали в кадр одновременно —
+    // показываем их по очереди с задержкой 160 мс
+    let counter = 0;
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        const idx = Array.from(events).indexOf(entry.target);
+        const delay = counter * 160;
+        counter++;
         setTimeout(() => {
           entry.target.classList.add('visible');
-        }, idx * 160);
+        }, delay);
         ioEvents.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.2, rootMargin: '0px 0px -5% 0px' });
+  }, { threshold: 0.25, rootMargin: '0px 0px -8% 0px' });
 
   events.forEach(el => ioEvents.observe(el));
 </script>
