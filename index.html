@@ -63,6 +63,7 @@
     font-weight: 400;
     -webkit-tap-highlight-color: transparent;
     --brown: #3f2a1b;
+    --black: #111111;
   }
 
   .content {
@@ -92,7 +93,7 @@
     gap: clamp(16px, 2.8vw, 38px);
   }
 
-  /* ============ ОБЩИЙ КЛАСС ЗАГОЛОВКОВ (увеличены) ============ */
+  /* ============ ОБЩИЙ КЛАСС ЗАГОЛОВКОВ ============ */
   .title {
     font-family: 'Ekaterina', 'OldStandard', serif;
     font-weight: 400;
@@ -151,7 +152,7 @@
     transition-delay: 1.15s;
   }
 
-  /* ===== скролл-хинт (белый, с усиленной тенью) ===== */
+  /* ===== скролл-хинт: сначала текст, потом палочка ===== */
   .scroll-hint {
     margin-top: auto;
     padding-top: 40px;
@@ -173,6 +174,19 @@
     transition-delay: 1.4s;
   }
 
+  .scroll-text {
+    font-family: 'OldStandard', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(14px, 1.9vw, 20px);
+    letter-spacing: .12em;
+    color: #fff;
+    text-shadow:
+      0 2px 12px rgba(0, 0, 0, .55),
+      0 1px 3px rgba(0, 0, 0, .35);
+    user-select: none;
+  }
+
   .scroll-line {
     width: 2px;
     height: clamp(46px, 7vh, 78px);
@@ -188,22 +202,7 @@
     50%      { transform: scaleY(1);   opacity: 1;   }
   }
 
-  .scroll-text {
-    font-family: 'OldStandard', serif;
-    font-style: italic;
-    font-weight: 400;
-    font-size: clamp(14px, 1.9vw, 20px);
-    letter-spacing: .3em;
-    text-transform: uppercase;
-    color: #fff;
-    padding-left: .3em;
-    text-shadow:
-      0 2px 12px rgba(0, 0, 0, .55),
-      0 1px 3px rgba(0, 0, 0, .35);
-    user-select: none;
-  }
-
-  /* ============ БЛОК 2 — ПРИГЛАШЕНИЕ (белый фон) ============ */
+  /* ============ БЛОК 2 — ПРИГЛАШЕНИЕ (белый фон, чёрный текст) ============ */
   .story {
     background: #ffffff;
     display: flex;
@@ -215,7 +214,7 @@
   }
 
   .greeting {
-    color: var(--brown);
+    color: var(--black);
   }
 
   .invitation-text {
@@ -223,7 +222,7 @@
     font-weight: 400;
     font-size: clamp(16px, 2.3vw, 28px);
     line-height: 1.75;
-    color: var(--brown);
+    color: var(--black);
     max-width: 780px;
   }
 
@@ -241,7 +240,7 @@
     aspect-ratio: 1 / 1;
     overflow: hidden;
     border-radius: 6px;
-    box-shadow: 0 12px 26px rgba(63, 42, 27, .18);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, .15);
 
     opacity: 0;
     transform: translateY(40px) scale(.94);
@@ -286,33 +285,33 @@
     transform: translateY(0);
   }
 
-  /* ============ ЗАСТАВКА ============ */
+  /* ============ ЗАСТАВКА (ЧЁРНЫЙ ФОН) ============ */
   .intro {
     position: fixed;
     inset: 0;
     z-index: 10;
     overflow: hidden;
+    background: #000;
   }
 
   body.opened .intro {
     pointer-events: none;
   }
 
+  /* 4 чёрные четверти — эффект раскрытия экрана */
   .q {
     position: absolute;
     width: 50%;
     height: 50%;
-    background-image: url('Изображение 93.jpeg');
-    background-size: 200% 200%;
-    background-repeat: no-repeat;
+    background: #000;
     will-change: transform;
     transition: transform 4.2s cubic-bezier(.19, 1, .22, 1);
   }
 
-  .q.tl { top: 0;    left: 0;   background-position: 0%   0%;   }
-  .q.tr { top: 0;    right: 0;  background-position: 100% 0%;   }
-  .q.bl { bottom: 0; left: 0;   background-position: 0%   100%; }
-  .q.br { bottom: 0; right: 0;  background-position: 100% 100%; }
+  .q.tl { top: 0;    left: 0;   }
+  .q.tr { top: 0;    right: 0;  }
+  .q.bl { bottom: 0; left: 0;   }
+  .q.br { bottom: 0; right: 0;  }
 
   body.opened .q.tl { transform: translate(-101%, -101%); }
   body.opened .q.tr { transform: translate(101%, -101%);  }
@@ -357,7 +356,7 @@
     user-select: none;
     pointer-events: none;
     animation: floaty 5s ease-in-out infinite;
-    filter: drop-shadow(0 22px 48px rgba(40, 20, 5, .45));
+    filter: drop-shadow(0 22px 48px rgba(0, 0, 0, .55));
   }
 
   @keyframes floaty {
@@ -381,6 +380,7 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  /* подпись на чёрном фоне — белая */
   .hint {
     font-family: 'OldStandard', serif;
     font-style: italic;
@@ -388,19 +388,19 @@
     font-size: clamp(13px, 1.9vw, 21px);
     letter-spacing: .22em;
     text-transform: uppercase;
-    color: var(--brown);
+    color: #fff;
     text-align: center;
     line-height: 1.55;
     max-width: 92vw;
     padding-left: .22em;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, .35);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, .5);
     animation: hintPulse 2.6s ease-in-out infinite;
     user-select: none;
   }
 
   @keyframes hintPulse {
-    0%, 100% { opacity: .5; }
-    50%      { opacity: 1;  }
+    0%, 100% { opacity: .55; }
+    50%      { opacity: 1;   }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -424,15 +424,16 @@
         <div class="date title">12 · 09 · 2027</div>
       </div>
 
+      <!-- сначала текст, потом тонкая палочка -->
       <div class="scroll-hint">
-        <div class="scroll-line"></div>
         <p class="scroll-text">Листайте вниз</p>
+        <div class="scroll-line"></div>
       </div>
     </div>
 
-    <!-- ===== БЛОК 2 (белый фон) ===== -->
+    <!-- ===== БЛОК 2 (белый фон, чёрный текст) ===== -->
     <div class="story">
-      <p class="greeting title reveal">Дорогие близкие</p>
+      <p class="greeting title reveal">Дорогие близкие!</p>
 
       <p class="invitation-text reveal">
         С радостью и волнением приглашаем вас разделить с нами
@@ -450,7 +451,7 @@
 
   </section>
 
-  <!-- ===== ЗАСТАВКА ===== -->
+  <!-- ===== ЗАСТАВКА (ЧЁРНЫЙ ФОН) ===== -->
   <div class="intro" id="intro">
     <div class="q tl"></div>
     <div class="q tr"></div>
