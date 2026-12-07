@@ -6,18 +6,20 @@
 <title>Приглашение</title>
 <style>
   /* ============ ШРИФТЫ ============ */
+  /* Заголовки — MAK Bold */
   @font-face {
-    font-family: 'Berold';
-    src: url('Berold.otf') format('opentype');
+    font-family: 'MAK';
+    src: url('MAK-bold.otf') format('opentype');
     font-display: swap;
-    font-weight: normal;
+    font-weight: 700;
     font-style: normal;
   }
+  /* Основной текст — Nunito Regular */
   @font-face {
-    font-family: 'Carolina';
-    src: url('carolina.ttf') format('truetype');
+    font-family: 'Nunito';
+    src: url('Nunito-Regular.ttf') format('truetype');
     font-display: swap;
-    font-weight: normal;
+    font-weight: 400;
     font-style: normal;
   }
 
@@ -32,8 +34,12 @@
   }
 
   body {
-    font-family: 'Berold', serif;
+    font-family: 'Nunito', sans-serif;
     -webkit-tap-highlight-color: transparent;
+
+    /* основной цвет текста — тёмно-коричневый */
+    --brown: #3f2a1b;
+    --brown-soft: #5a3d28;
   }
 
   /* ============ НОВАЯ СТРАНИЦА (содержимое) ============ */
@@ -60,32 +66,36 @@
     transform: translateY(0);
   }
 
+  /* Имена — заголовок шрифтом MAK */
   .names {
-    font-family: 'Carolina', cursive;
-    font-size: clamp(38px, 9vw, 110px);
-    line-height: 1.15;
-    color: #fff;
-    text-shadow: 0 4px 34px rgba(0, 0, 0, .35);
-    letter-spacing: .01em;
+    font-family: 'MAK', sans-serif;
+    font-weight: 700;
+    font-size: clamp(44px, 10vw, 128px);
+    line-height: 1.08;
+    color: var(--brown);
+    letter-spacing: .015em;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .35);
   }
 
   .names .amp {
-    font-family: 'Carolina', cursive;
+    font-family: 'MAK', sans-serif;
     display: inline-block;
-    margin: 0 .12em;
-    font-size: .8em;
-    opacity: .9;
+    margin: 0 .14em;
+    font-size: .72em;
+    opacity: .85;
   }
 
+  /* Дата — заголовок шрифтом MAK */
   .date {
-    font-family: 'Berold', serif;
-    margin-top: clamp(14px, 3vw, 34px);
-    font-size: clamp(15px, 2.6vw, 30px);
-    letter-spacing: .38em;
+    font-family: 'MAK', sans-serif;
+    font-weight: 700;
+    margin-top: clamp(16px, 3.4vw, 38px);
+    font-size: clamp(16px, 2.8vw, 34px);
+    letter-spacing: .34em;
     text-transform: uppercase;
-    color: #fff;
-    text-shadow: 0 2px 20px rgba(0, 0, 0, .35);
-    padding-left: .38em;
+    color: var(--brown);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .3);
+    padding-left: .34em;
   }
 
   /* ============ ИНТРО (заставка) ============ */
@@ -141,9 +151,9 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: clamp(18px, 3.2vw, 40px);
+    gap: clamp(20px, 3.6vw, 46px);
     cursor: pointer;
-    max-width: 96vw;
+    max-width: 98vw;
   }
 
   .envelope-wrap {
@@ -152,19 +162,20 @@
     line-height: 0;
   }
 
+  /* Конверт — сильно увеличен по ширине (и высота тянется пропорционально) */
   .envelope {
     display: block;
-    width: clamp(300px, 58vw, 680px);
+    width: clamp(380px, 88vw, 1000px);
     height: auto;
     user-select: none;
     pointer-events: none;
     animation: floaty 5s ease-in-out infinite;
-    filter: drop-shadow(0 18px 40px rgba(0, 0, 0, .35));
+    filter: drop-shadow(0 22px 48px rgba(40, 20, 5, .45));
   }
 
   @keyframes floaty {
     0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(-12px); }
+    50%      { transform: translateY(-14px); }
   }
 
   /* круглая полностью прозрачная кнопка поверх конверта */
@@ -184,18 +195,19 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* подпись под конвертом */
+  /* подпись под конвертом — Nunito, тёмно-коричневый */
   .hint {
-    font-family: 'Berold', serif;
-    font-size: clamp(11px, 1.7vw, 18px);
-    letter-spacing: .3em;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 400;
+    font-size: clamp(13px, 1.9vw, 21px);
+    letter-spacing: .26em;
     text-transform: uppercase;
-    color: #fff;
+    color: var(--brown);
     text-align: center;
-    line-height: 1.5;
-    max-width: 90vw;
-    padding-left: .3em;
-    text-shadow: 0 2px 18px rgba(0, 0, 0, .6);
+    line-height: 1.55;
+    max-width: 92vw;
+    padding-left: .26em;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .35);
     animation: hintPulse 2.6s ease-in-out infinite;
     user-select: none;
   }
@@ -259,7 +271,7 @@
     }, { once: true });
   }
 
-  // клик по кнопке (круглая область над конвертом)
+  // клик по круглой прозрачной области над конвертом
   openBtn.addEventListener('click', openInvitation);
 
   // клик по подписи / всему блоку — на случай если попали мимо круга
