@@ -575,7 +575,7 @@
   .guest-form-el {
     display: flex;
     flex-direction: column;
-    gap: clamp(22px, 3vw, 32px);
+    gap: clamp(26px, 3.5vw, 38px);
     width: min(92vw, 620px);
     text-align: left;
   }
@@ -624,25 +624,25 @@
     min-height: 100px;
   }
 
-  /* опции (radio / checkbox) */
+  /* ===== ВСЕ ВАРИАНТЫ ОТВЕТОВ — В СТОЛБИК (flex-direction: column) ===== */
   .option-list {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     gap: 10px;
     margin-top: 4px;
   }
 
   .option {
     position: relative;
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 11px 18px;
+    gap: 12px;
+    padding: 13px 20px;
     border: 1px solid rgba(255, 255, 255, .35);
-    border-radius: 999px;
+    border-radius: 8px;
     cursor: pointer;
     color: rgba(255, 255, 255, .85);
-    font-size: clamp(14px, 1.7vw, 18px);
+    font-size: clamp(14px, 1.8vw, 19px);
     transition: border-color .3s ease, background .3s ease, color .3s ease;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
@@ -655,8 +655,8 @@
   }
 
   .option-indicator {
-    width: 15px;
-    height: 15px;
+    width: 16px;
+    height: 16px;
     border-radius: 50%;
     border: 1.5px solid rgba(255, 255, 255, .65);
     flex-shrink: 0;
@@ -694,7 +694,6 @@
     background: rgba(255, 255, 255, .08);
   }
 
-  /* кнопка отправки */
   .submit-btn {
     align-self: center;
     display: inline-flex;
@@ -726,7 +725,6 @@
     box-shadow: 0 12px 28px rgba(255, 255, 255, .15);
   }
 
-  /* сообщение об успехе */
   .form-success {
     display: none;
     text-align: center;
@@ -748,6 +746,114 @@
   }
 
   .form.hidden { display: none; }
+
+  /* ============ БЛОК 8 — КОНТАКТЫ (на чёрном фоне) ============ */
+  .contacts {
+    background: #111111;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: clamp(45px, 7vh, 85px) 6vw;
+    gap: clamp(24px, 3.5vw, 42px);
+    color: #ffffff;
+  }
+
+  .contacts .section-title {
+    color: #ffffff;
+  }
+
+  .contacts-intro {
+    font-size: clamp(15px, 2vw, 22px);
+    line-height: 1.8;
+    color: rgba(255, 255, 255, .85);
+    max-width: 640px;
+  }
+
+  .contacts-list {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(14px, 2vw, 22px);
+    width: min(92vw, 480px);
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: clamp(14px, 2vw, 20px) clamp(18px, 2.5vw, 26px);
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 12px;
+    text-decoration: none;
+    color: #ffffff;
+    font-family: 'Lighthaus', Georgia, serif;
+    font-size: clamp(16px, 2vw, 22px);
+    letter-spacing: .02em;
+    transition:
+      background .35s ease,
+      border-color .35s ease,
+      transform .35s cubic-bezier(.22, 1, .36, 1);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .contact-item:hover,
+  .contact-item:focus-visible,
+  .contact-item:active {
+    background: rgba(255, 255, 255, .08);
+    border-color: #ffffff;
+    transform: translateY(-2px);
+  }
+
+  .contact-name {
+    text-align: left;
+    line-height: 1.3;
+  }
+
+  .contact-role {
+    display: block;
+    font-size: clamp(12px, 1.5vw, 15px);
+    color: rgba(255, 255, 255, .6);
+    margin-top: 4px;
+    letter-spacing: .06em;
+  }
+
+  .contact-icon {
+    width: clamp(30px, 4vw, 40px);
+    height: clamp(30px, 4vw, 40px);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+  }
+
+  .contact-icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    stroke: currentColor;
+    fill: currentColor;
+  }
+
+  /* ============ БЛОК 9 — ФИНАЛЬНОЕ ФОТО (Изображение 106) ============ */
+  .final-photo {
+    background: #111111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(45px, 7vh, 85px) 6vw;
+    text-align: center;
+  }
+
+  .final-photo img {
+    display: block;
+    width: min(88vw, 640px);
+    height: auto;
+    user-select: none;
+    pointer-events: none;
+    filter: drop-shadow(0 20px 44px rgba(0, 0, 0, .5));
+  }
 
   /* ============ МОДАЛЬНОЕ ОКНО ============ */
   .modal {
@@ -1090,7 +1196,7 @@
       </div>
     </div>
 
-    <!-- ===== БЛОК 5 — ДРЕСС-КОД + ПАЛИТРА ===== -->
+    <!-- ===== БЛОК 5 — ДРЕСС-КОД ===== -->
     <div class="dresscode section">
       <h2 class="title section-title reveal">Дресс-код</h2>
 
@@ -1110,7 +1216,7 @@
       </div>
     </div>
 
-    <!-- ===== БЛОК 6 — ПОЖЕЛАНИЯ (кнопка БЕЗ .reveal, всегда видна) ===== -->
+    <!-- ===== БЛОК 6 — ПОЖЕЛАНИЯ ===== -->
     <div class="wishes section">
       <h2 class="title section-title reveal">Пожелания</h2>
 
@@ -1124,7 +1230,7 @@
       </button>
     </div>
 
-    <!-- ===== БЛОК 7 — АНКЕТА ГОСТЯ (на чёрном фоне) ===== -->
+    <!-- ===== БЛОК 7 — АНКЕТА ГОСТЯ (на чёрном фоне, всё в столбик) ===== -->
     <div class="guest-form">
       <h2 class="title section-title reveal">Анкета гостя</h2>
 
@@ -1225,6 +1331,55 @@
         Ваша анкета отправлена. Мы очень рады,<br>
         что вы будете с нами в этот день.
       </div>
+    </div>
+
+    <!-- ===== БЛОК 8 — КОНТАКТЫ (на чёрном фоне, с Telegram) ===== -->
+    <div class="contacts">
+      <h2 class="title section-title reveal">Контакты</h2>
+
+      <p class="contacts-intro reveal">
+        Если у вас остались вопросы — напишите нам в Telegram,
+        мы всегда рады помочь и ответить.
+      </p>
+
+      <div class="contacts-list">
+        <a class="contact-item reveal"
+           href="https://t.me/alexander"
+           target="_blank"
+           rel="noopener noreferrer">
+          <span class="contact-name">
+            Александр
+            <span class="contact-role">@alexander</span>
+          </span>
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="none">
+              <path fill="currentColor" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+            </svg>
+          </span>
+        </a>
+
+        <a class="contact-item reveal"
+           href="https://t.me/maria"
+           target="_blank"
+           rel="noopener noreferrer">
+          <span class="contact-name">
+            Мария
+            <span class="contact-role">@maria</span>
+          </span>
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="none">
+              <path fill="currentColor" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <!-- ===== БЛОК 9 — ФИНАЛЬНОЕ ФОТО ===== -->
+    <div class="final-photo">
+      <img class="reveal"
+           src="Изображение 106-Photoroom.png"
+           alt="Финальное фото">
     </div>
 
   </section>
@@ -1375,7 +1530,6 @@
   guestForm.addEventListener('submit', (e) => {
     e.preventDefault();
 
-    /* === ВАЛИДАЦИЯ === */
     const name   = guestForm.querySelector('#guestName').value.trim();
     const attend = guestForm.querySelector('input[name="attend"]:checked');
 
@@ -1385,29 +1539,21 @@
     }
 
     if (!attend) {
-      // подсветим группу «Придёте ли вы»
-      const group = attendGroup;
       return;
     }
 
     /* === ЗДЕСЬ МОЖНО ОТПРАВИТЬ НА БЭКЕНД ===
-       Например:
        fetch('https://formspree.io/f/xxxxx', {
          method: 'POST',
          body: new FormData(guestForm)
        });
     */
 
-    /* === ЗАГЛУШКА: показываем сообщение === */
     guestForm.classList.add('hidden');
     formSuccess.classList.add('visible');
 
-    // плавно прокрутим к сообщению
     formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
-
-  // сохраняем ссылку на группу attend для валидации
-  const attendGroup = guestForm.querySelectorAll('input[name="attend"]')[0].closest('.form-group');
 </script>
 
 </body>
