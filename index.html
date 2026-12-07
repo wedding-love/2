@@ -37,39 +37,42 @@
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  /* ============ БАЗА + НАТИВНЫЙ СКРОЛЛ ЧЕРЕЗ BODY ============ */
+  /* ============ БАЗА ============ */
   html, body {
     width: 100%;
-    min-height: 100%;
     margin: 0;
     padding: 0;
     background: #000;
+  }
+
+  /* СКРОЛЛ — нативный, на html (это самый надёжный способ на мобильных) */
+  html {
+    overflow: hidden;              /* до открытия — заблокирован */
+    overscroll-behavior-y: none;   /* без pull-to-refresh */
+    scroll-behavior: smooth;
+  }
+
+  html.opened {
+    overflow-y: auto;
     overflow-x: hidden;
   }
 
   body {
+    width: 100%;
+    min-height: 100vh;
     font-family: 'OldStandard', Georgia, serif;
     font-weight: 400;
     -webkit-tap-highlight-color: transparent;
     --brown: #3f2a1b;
-
-    overflow-y: hidden;
-    overscroll-behavior-y: none;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  body.opened {
-    overflow-y: auto;
   }
 
   .content {
     position: relative;
     z-index: 1;
     width: 100%;
-    touch-action: pan-y;
   }
 
-  /* ============ БЛОК 1 — ГЕРОЙ (Изображение 95.jpeg) ============ */
+  /* ============ БЛОК 1 — ГЕРОЙ ============ */
   .hero {
     min-height: 100vh;
     min-height: 100dvh;
@@ -90,18 +93,16 @@
     gap: clamp(10px, 2vw, 26px);
   }
 
-  /* ============ ОБЩИЙ КЛАСС ДЛЯ ВСЕХ ЗАГОЛОВКОВ ============ */
+  /* ============ ОБЩИЙ КЛАСС ЗАГОЛОВКОВ ============ */
   .title {
     font-family: 'Ekaterina', 'OldStandard', serif;
     font-weight: 400;
-    /* один размер для имён, даты, приветствия и даты на фото */
     font-size: clamp(20px, 5vw, 68px);
     line-height: 1.2;
     letter-spacing: .01em;
     white-space: nowrap;
   }
 
-  /* имена */
   .names {
     color: #fff;
     text-shadow: 0 2px 16px rgba(0, 0, 0, .4);
@@ -130,7 +131,6 @@
     vertical-align: middle;
   }
 
-  /* дата на 1-м экране */
   .date {
     color: #fff;
     text-shadow: 0 1px 10px rgba(0, 0, 0, .35);
@@ -198,9 +198,9 @@
     user-select: none;
   }
 
-  /* ============ БЛОК 2 — ПРИГЛАШЕНИЕ (без тарелки, кремовый фон) ============ */
+  /* ============ БЛОК 2 ============ */
   .story {
-    background: #efe4d0;   /* тёплый кремовый, вместо фото с тарелкой */
+    background: #efe4d0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -209,12 +209,10 @@
     text-align: center;
   }
 
-  /* приветствие — тот же шрифт и размер, что имена */
   .greeting {
     color: var(--brown);
   }
 
-  /* текст приглашения — один абзац, OldStandard Regular */
   .invitation-text {
     font-family: 'OldStandard', serif;
     font-weight: 400;
@@ -224,7 +222,7 @@
     max-width: 780px;
   }
 
-  /* ===== ФОТО С ДАТОЙ ВНУТРИ ===== */
+  /* ===== ФОТО С ДАТОЙ ===== */
   .photo-wrap {
     position: relative;
     display: inline-block;
@@ -240,7 +238,6 @@
     filter: drop-shadow(0 24px 48px rgba(0, 0, 0, .35));
   }
 
-  /* дата на фото — Ekaterina (тот же шрифт и размер, что заголовки) */
   .photo-date {
     position: absolute;
     left: 50%;
@@ -282,7 +279,7 @@
     }
   }
 
-  /* ===== КОЛЛАЖ ИЗ 4 КВАДРАТНЫХ ФОТО ===== */
+  /* ===== КОЛЛАЖ ===== */
   .collage {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -314,7 +311,6 @@
     pointer-events: none;
   }
 
-  /* каскадное появление коллажа */
   .collage.visible .collage-item:nth-child(1) {
     opacity: 1; transform: translateY(0) scale(1); transition-delay: 0s;
   }
@@ -348,6 +344,11 @@
     inset: 0;
     z-index: 10;
     overflow: hidden;
+  }
+
+  /* после клика интро пропускает тач-события на скролл */
+  body.opened .intro {
+    pointer-events: none;
   }
 
   .q {
@@ -484,18 +485,14 @@
 
     <!-- ===== БЛОК 2 ===== -->
     <div class="story">
-
-      <!-- приветствие — Ekaterina, тот же размер, что имена -->
       <p class="greeting title reveal">Дорогие близкие и друзья!</p>
 
-      <!-- текст приглашения — один абзац -->
       <p class="invitation-text reveal">
         С радостью и волнением приглашаем вас разделить с нами
         самый счастливый день нашей жизни — день нашей свадьбы.
         Будем счастливы видеть вас среди наших гостей.
       </p>
 
-      <!-- фото с датой внутри -->
       <div class="photo-wrap reveal">
         <img class="story-photo"
              src="Изображение 96-Photoroom.png"
@@ -503,14 +500,12 @@
         <div class="photo-date title">12.09.2027</div>
       </div>
 
-      <!-- коллаж из 4 квадратных фото -->
       <div class="collage reveal">
         <div class="collage-item"><img src="Изображение 100.jpeg" alt=""></div>
         <div class="collage-item"><img src="Изображение 99.jpeg"  alt=""></div>
         <div class="collage-item"><img src="Изображение 98.jpeg"  alt=""></div>
         <div class="collage-item"><img src="Изображение 97.jpeg"  alt=""></div>
       </div>
-
     </div>
 
   </section>
@@ -534,37 +529,43 @@
   </div>
 
 <script>
-  /* ===== открытие ===== */
   const openBtn     = document.getElementById('openBtn');
   const centerInner = document.getElementById('centerInner');
   const intro       = document.getElementById('intro');
 
   function openInvitation() {
-    if (document.body.classList.contains('opened')) return;
+    if (document.documentElement.classList.contains('opened')) return;
 
-    window.scrollTo(0, 0);
+    // 1) класс на html включает нативный скролл html
+    document.documentElement.classList.add('opened');
     document.body.classList.add('opened');
-    requestAnimationFrame(() => window.scrollTo(0, 0));
 
+    // 2) принудительный reflow — чтобы Safari сразу «увидел» скролл
+    void document.documentElement.offsetHeight;
+
+    // 3) «толчок» — заставляем браузер зарегистрировать скролл-контейнер
+    window.scrollTo(0, 1);
+    window.scrollTo(0, 0);
+
+    // 4) убираем заставку после завершения анимации
     setTimeout(() => { intro.style.display = 'none'; }, 4400);
   }
 
   openBtn.addEventListener('click', openInvitation);
   centerInner.addEventListener('click', openInvitation);
 
-  /* ===== появление блоков только при полной видимости ===== */
+  /* ===== появление блоков при полной видимости ===== */
   const revealEls = document.querySelectorAll('.reveal');
-
-  const ioReveal = new IntersectionObserver((entries) => {
+  const io = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
-        ioReveal.unobserve(entry.target);
+        io.unobserve(entry.target);
       }
     });
   }, { threshold: 0.75, rootMargin: '0px 0px -10% 0px' });
 
-  revealEls.forEach(el => ioReveal.observe(el));
+  revealEls.forEach(el => io.observe(el));
 </script>
 
 </body>
