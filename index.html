@@ -93,7 +93,7 @@
     gap: clamp(16px, 2.8vw, 38px);
   }
 
-  /* ============ ОБЩИЙ КЛАСС ЗАГОЛОВКОВ ============ */
+  /* ============ ОБЩИЙ КЛАСС ЗАГОЛОВКОВ (без жирного) ============ */
   .title {
     font-family: 'Ekaterina', 'OldStandard', serif;
     font-weight: 400;
@@ -152,7 +152,7 @@
     transition-delay: 1.15s;
   }
 
-  /* ===== скролл-хинт: сначала текст, потом палочка ===== */
+  /* ===== скролл-хинт ===== */
   .scroll-hint {
     margin-top: auto;
     padding-top: 40px;
@@ -202,7 +202,7 @@
     50%      { transform: scaleY(1);   opacity: 1;   }
   }
 
-  /* ============ БЛОК 2 — ПРИГЛАШЕНИЕ (белый фон, чёрный текст) ============ */
+  /* ============ БЛОК 2 — ПРИГЛАШЕНИЕ (белый фон) ============ */
   .story {
     background: #ffffff;
     display: flex;
@@ -271,9 +271,9 @@
     opacity: 1; transform: translateY(0) scale(1); transition-delay: .45s;
   }
 
-  /* ============ БЛОК 3 — МЕСТО ПРОВЕДЕНИЯ (лёгкий кремовый оттенок) ============ */
+  /* ============ БЛОК 3 — МЕСТО ПРОВЕДЕНИЯ (белый фон, как у .story) ============ */
   .venue {
-    background: #faf7f2;
+    background: #ffffff;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -286,13 +286,13 @@
     color: var(--black);
   }
 
-  /* декоративная точка-разделитель */
+  /* тонкий разделитель */
   .venue-divider {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 12px;
-    opacity: .55;
+    opacity: .45;
   }
 
   .venue-divider::before,
@@ -312,45 +312,43 @@
     border-radius: 50%;
   }
 
+  /* адрес — БЕЗ жирного, только курсив */
   .venue-address {
     font-family: 'OldStandard', serif;
     font-style: italic;
     font-weight: 400;
     font-size: clamp(15px, 2.1vw, 24px);
-    line-height: 1.7;
+    line-height: 1.75;
     color: var(--black);
     max-width: 640px;
-    opacity: .85;
+    opacity: .9;
   }
 
-  .venue-address strong {
-    font-style: normal;
-    font-weight: 700;
-    display: block;
-    margin-bottom: .3em;
-    letter-spacing: .04em;
-  }
-
+  /* фото-вырезка (Photoroom) — тень по контуру, без рамок */
   .venue-photo {
-    width: min(90vw, 720px);
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, .14);
+    width: min(88vw, 680px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: clamp(6px, 1.4vw, 16px) 0;
   }
 
   .venue-photo img {
     display: block;
-    width: 100%;
+    max-width: 100%;
     height: auto;
+    user-select: none;
+    pointer-events: none;
+    filter: drop-shadow(0 18px 42px rgba(0, 0, 0, .18));
   }
 
-  /* кнопка «Показать на карте» */
+  /* ===== КНОПКА «Показать на карте» ===== */
   .map-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 12px;
-    padding: 18px 44px;
+    padding: 18px 46px;
     border: 1.5px solid var(--black);
     border-radius: 999px;
     font-family: 'OldStandard', serif;
@@ -405,7 +403,7 @@
     transform: translateY(0);
   }
 
-  /* ============ ЗАСТАВКА (СВЕТЛЫЙ ФОН — Изображение 93.jpeg) ============ */
+  /* ============ ЗАСТАВКА ============ */
   .intro {
     position: fixed;
     inset: 0;
@@ -549,7 +547,7 @@
       </div>
     </div>
 
-    <!-- ===== БЛОК 2 (белый фон, чёрный текст) ===== -->
+    <!-- ===== БЛОК 2 (белый фон) ===== -->
     <div class="story">
       <p class="greeting title reveal">Дорогие близкие!</p>
 
@@ -567,20 +565,20 @@
       </div>
     </div>
 
-    <!-- ===== БЛОК 3 — МЕСТО ПРОВЕДЕНИЯ ===== -->
+    <!-- ===== БЛОК 3 — МЕСТО ПРОВЕДЕНИЯ (белый фон) ===== -->
     <div class="venue">
       <p class="venue-title title reveal">Место проведения</p>
 
       <div class="venue-divider reveal"><span></span></div>
 
       <p class="venue-address reveal">
-        <strong>Загородный клуб «Белый сад»</strong>
+        Загородный клуб «Белый сад»<br>
         г. Москва, ул. Примерная, 1<br>
         Сбор гостей в 15:00
       </p>
 
       <div class="venue-photo reveal">
-        <img src="Изображение 104.jpeg" alt="Место проведения">
+        <img src="2026-12-07 19.51.17-Photoroom.png" alt="Место проведения">
       </div>
 
       <!-- ВАЖНО: замените ссылку на реальный адрес места -->
@@ -589,7 +587,7 @@
          target="_blank"
          rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
              aria-hidden="true">
           <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
           <circle cx="12" cy="10" r="3"/>
@@ -600,7 +598,7 @@
 
   </section>
 
-  <!-- ===== ЗАСТАВКА (СВЕТЛЫЙ ФОН — 93.jpeg) ===== -->
+  <!-- ===== ЗАСТАВКА ===== -->
   <div class="intro" id="intro">
     <div class="q tl"></div>
     <div class="q tr"></div>
