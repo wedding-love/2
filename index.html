@@ -6,7 +6,6 @@
 <title>Приглашение</title>
 <style>
   /* ============ ШРИФТЫ ============ */
-  /* Nunito ExtraLight — для имён и даты (самый лёгкий, элегантный) */
   @font-face {
     font-family: 'Nunito';
     src: url('Nunito-ExtraLight.ttf') format('truetype');
@@ -14,7 +13,6 @@
     font-weight: 200;
     font-style: normal;
   }
-  /* Nunito Light — для подписей и подсказок */
   @font-face {
     font-family: 'Nunito';
     src: url('Nunito-Light.ttf') format('truetype');
@@ -39,24 +37,24 @@
     --brown: #3f2a1b;
   }
 
-  /* ============ ВТОРАЯ СТРАНИЦА (Изображение 95.jpeg) ============ */
+  /* ============ КОНТЕЙНЕР СТРАНИЦЫ (скролл) ============ */
   .content {
     position: fixed;
     inset: 0;
     z-index: 1;
-    background: url('Изображение 95.jpeg') center center / cover no-repeat fixed;
-    background-color: #e8dcc8; /* fallback на случай медленной загрузки */
     overflow-y: auto;
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
-    /* ⚠️ без fade — всегда видна под заставкой,
-       поэтому при раскрытии не проступает чёрный */
+    /* без fade и без своего фона — фон задаётся блоками ниже,
+       поэтому при раскрытии заставки чёрного не видно */
   }
 
-  /* ===== ГЕРОЙ-ЭКРАН ===== */
+  /* ============ БЛОК 1 — ГЕРОЙ (Изображение 95.jpeg) ============ */
   .hero {
     min-height: 100vh;
     min-height: 100dvh;
+    background: url('Изображение 95.jpeg') center center / cover no-repeat;
+    background-color: #e8dcc8;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -69,19 +67,19 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: clamp(6px, 1.1vw, 14px);
+    gap: clamp(6px, 1.1vw, 16px);
   }
 
-  /* ===== ИМЕНА — Nunito ExtraLight, БЕЛЫЙ ===== */
+  /* ===== ИМЕНА — Nunito ExtraLight, БЕЛЫЙ, крупнее ===== */
   .names {
     font-family: 'Nunito', sans-serif;
     font-weight: 200;
-    font-size: clamp(20px, 6.8vw, 112px);
+    font-size: clamp(24px, 7.4vw, 128px);
     line-height: 1.1;
     color: #fff;
     letter-spacing: .01em;
     white-space: nowrap;
-    text-shadow: 0 2px 14px rgba(0, 0, 0, .35);
+    text-shadow: 0 2px 16px rgba(0, 0, 0, .4);
 
     opacity: 0;
     transform: translateY(-30px);
@@ -107,12 +105,12 @@
   .date {
     font-family: 'Nunito', sans-serif;
     font-weight: 200;
-    font-size: clamp(13px, 2.1vw, 29px);
+    font-size: clamp(15px, 2.5vw, 36px);
     letter-spacing: .34em;
     text-transform: uppercase;
     color: #fff;
     white-space: nowrap;
-    text-shadow: 0 1px 8px rgba(0, 0, 0, .3);
+    text-shadow: 0 1px 10px rgba(0, 0, 0, .35);
     padding-left: .34em;
 
     opacity: 0;
@@ -135,7 +133,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
+    gap: 16px;
 
     opacity: 0;
     transform: translateY(16px);
@@ -150,10 +148,9 @@
     transition-delay: 1.4s;
   }
 
-  /* тонкая полосочка — БЕЛАЯ */
   .scroll-line {
     width: 1px;
-    height: clamp(36px, 6vh, 60px);
+    height: clamp(44px, 7vh, 76px);
     background: #fff;
     opacity: .65;
     transform-origin: top center;
@@ -166,39 +163,89 @@
     50%      { transform: scaleY(1);   opacity: .9;  }
   }
 
-  /* текст «Листайте ниже» — БЕЛЫЙ */
   .scroll-text {
     font-family: 'Nunito', sans-serif;
     font-weight: 300;
-    font-size: clamp(11px, 1.4vw, 15px);
+    font-size: clamp(13px, 1.7vw, 18px);
     letter-spacing: .32em;
     text-transform: uppercase;
     color: #fff;
     padding-left: .32em;
-    text-shadow: 0 1px 6px rgba(0, 0, 0, .3);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, .35);
     user-select: none;
   }
 
-  /* ===== НИЖНИЙ БЛОК (заполнить по необходимости) ===== */
-  .below {
-    min-height: 100vh;
-    min-height: 100dvh;
+  /* ============ БЛОК 2 — ИСТОРИЯ (Изображение 93.jpeg) ============ */
+  .story {
+    background: url('Изображение 93.jpeg') center center / cover no-repeat;
+    background-color: #f0e6d2;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding: 60px 6vw;
+    padding: clamp(60px, 10vh, 140px) 6vw clamp(60px, 10vh, 140px);
+    gap: clamp(30px, 5vw, 70px);
     text-align: center;
   }
 
-  .below-placeholder {
+  /* «Дорогие близкие и друзья!» — вверху, крупно */
+  .greeting {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 200;
+    font-size: clamp(32px, 5.8vw, 88px);
+    line-height: 1.15;
+    color: #fff;
+    letter-spacing: .01em;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, .4);
+    white-space: nowrap;
+  }
+
+  /* текст приглашения */
+  .invitation-text {
     font-family: 'Nunito', sans-serif;
     font-weight: 300;
-    font-size: clamp(14px, 2vw, 20px);
-    letter-spacing: .1em;
+    font-size: clamp(16px, 2.3vw, 28px);
     line-height: 1.7;
     color: #fff;
-    opacity: .85;
-    text-shadow: 0 1px 6px rgba(0, 0, 0, .3);
+    max-width: 760px;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, .35);
+  }
+
+  .invitation-text .space {
+    display: block;
+    height: .8em;
+  }
+
+  /* ===== ФОТО С ДАТОЙ ВНУТРИ ===== */
+  .photo-wrap {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    margin-top: clamp(10px, 2vw, 30px);
+  }
+
+  .story-photo {
+    display: block;
+    max-width: min(90vw, 720px);
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 24px 48px rgba(0, 0, 0, .35));
+  }
+
+  /* дата внутри фото — можно двигать через top/bottom/left/right */
+  .photo-date {
+    position: absolute;
+    left: 50%;
+    bottom: 8%;
+    transform: translateX(-50%);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 200;
+    font-size: clamp(24px, 5.4vw, 72px);
+    letter-spacing: .06em;
+    color: #fff;
+    text-shadow: 0 2px 22px rgba(0, 0, 0, .55);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
   }
 
   /* ============ ЗАСТАВКА ============ */
@@ -217,7 +264,8 @@
     background-size: 200% 200%;
     background-repeat: no-repeat;
     will-change: transform;
-    transition: transform 2.4s cubic-bezier(.19, 1, .22, 1);
+    /* ЗАМЕДЛЕНО: 2.4s → 4.2s, плавное expo-out */
+    transition: transform 4.2s cubic-bezier(.19, 1, .22, 1);
   }
 
   .q.tl { top: 0;    left: 0;   background-position: 0%   0%;   }
@@ -292,11 +340,10 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* Подпись на заставке — остаётся коричневой (это НЕ вторая страница) */
   .hint {
     font-family: 'Nunito', sans-serif;
     font-weight: 300;
-    font-size: clamp(12px, 1.7vw, 19px);
+    font-size: clamp(14px, 2vw, 22px);
     letter-spacing: .24em;
     text-transform: uppercase;
     color: var(--brown);
@@ -325,12 +372,14 @@
 </head>
 <body>
 
-  <!-- ===== ВТОРАЯ СТРАНИЦА (фон Изображение 95.jpeg) ===== -->
+  <!-- ===== ОСНОВНОЙ КОНТЕНТ ===== -->
   <section class="content">
+
+    <!-- ===== БЛОК 1: фон 95 + имена/дата/скролл ===== -->
     <div class="hero">
       <div class="top">
         <div class="names">Александр <span class="amp">&amp;</span> Мария</div>
-        <div class="date">12 · 09 · 2026</div>
+        <div class="date">12 · 09 · 2027</div>
       </div>
 
       <div class="scroll-hint">
@@ -339,12 +388,27 @@
       </div>
     </div>
 
-    <div class="below">
-      <p class="below-placeholder">
-        Здесь будет дополнительная информация<br>
-        о торжестве
+    <!-- ===== БЛОК 2: фон 93 + текст приглашения + фото с датой ===== -->
+    <div class="story">
+      <p class="greeting">Дорогие близкие<br>и друзья!</p>
+
+      <p class="invitation-text">
+        С радостью и волнением приглашаем вас<br>
+        разделить с нами самый счастливый день<br>
+        нашей жизни — день нашей свадьбы.
+        <span class="space"></span>
+        Будем счастливы видеть вас<br>
+        среди наших гостей.
       </p>
+
+      <div class="photo-wrap">
+        <img class="story-photo"
+             src="Изображение 96-Photoroom.png"
+             alt="Фото пары">
+        <div class="photo-date">12.09.2027</div>
+      </div>
     </div>
+
   </section>
 
   <!-- ===== ЗАСТАВКА ===== -->
@@ -373,7 +437,8 @@
   function openInvitation() {
     if (document.body.classList.contains('opened')) return;
     document.body.classList.add('opened');
-    setTimeout(() => { intro.style.display = 'none'; }, 2600);
+    // таймер под новую длительность анимации (4.2s + запас)
+    setTimeout(() => { intro.style.display = 'none'; }, 4400);
   }
 
   openBtn.addEventListener('click', openInvitation);
