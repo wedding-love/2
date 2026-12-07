@@ -5,21 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Приглашение</title>
 <style>
-  /* ============ ШРИФТЫ ============ */
-  @font-face {
-    font-family: 'OldStandard';
-    src: url('OldStandard-Regular.ttf') format('truetype');
-    font-display: swap;
-    font-weight: 400;
-    font-style: normal;
-  }
-  @font-face {
-    font-family: 'OldStandard';
-    src: url('OldStandard-Italic.ttf') format('truetype');
-    font-display: swap;
-    font-weight: 400;
-    font-style: italic;
-  }
+  /* ============ ШРИФТ (один на всё — Lighthaus) ============ */
   @font-face {
     font-family: 'Lighthaus';
     src: url('Lighthaus.otf') format('opentype');
@@ -52,8 +38,9 @@
   body {
     width: 100%;
     min-height: 100vh;
-    font-family: 'OldStandard', Georgia, serif;
+    font-family: 'Lighthaus', Georgia, serif;
     font-weight: 400;
+    font-style: normal;
     -webkit-tap-highlight-color: transparent;
     --brown: #3f2a1b;
     --black: #111111;
@@ -88,7 +75,7 @@
   }
 
   .title {
-    font-family: 'Lighthaus', 'OldStandard', Georgia, serif;
+    font-family: 'Lighthaus', Georgia, serif;
     font-weight: 400;
     font-size: clamp(26px, 6.4vw, 88px);
     line-height: 1.2;
@@ -117,9 +104,6 @@
 
   .names .amp {
     display: inline-block;
-    font-family: 'OldStandard', serif;
-    font-style: italic;
-    font-weight: 400;
     font-size: .7em;
     margin: 0 .18em;
     opacity: .9;
@@ -167,9 +151,6 @@
   }
 
   .scroll-text {
-    font-family: 'OldStandard', serif;
-    font-style: italic;
-    font-weight: 400;
     font-size: clamp(14px, 1.9vw, 20px);
     letter-spacing: .12em;
     color: #fff;
@@ -216,17 +197,13 @@
   }
 
   .invitation-text {
-    font-family: 'OldStandard', serif;
-    font-weight: 400;
     font-size: clamp(16px, 2.3vw, 28px);
     line-height: 1.85;
     color: var(--black);
     max-width: 760px;
   }
 
-  /* дата свадьбы в блоке «Дорогие близкие» */
   .wedding-date {
-    font-family: 'Lighthaus', 'OldStandard', Georgia, serif;
     font-size: clamp(30px, 4.6vw, 58px);
     line-height: 1.2;
     letter-spacing: .04em;
@@ -292,8 +269,6 @@
   }
 
   .venue-address {
-    font-family: 'OldStandard', serif;
-    font-weight: 400;
     font-size: clamp(15px, 2vw, 23px);
     line-height: 1.8;
     color: var(--black);
@@ -307,8 +282,7 @@
     padding: 14px 36px;
     border: 1.5px solid var(--black);
     border-radius: 999px;
-    font-family: 'OldStandard', serif;
-    font-weight: 400;
+    font-family: 'Lighthaus', Georgia, serif;
     font-size: clamp(15px, 2vw, 23px);
     letter-spacing: .02em;
     color: var(--black);
@@ -481,8 +455,6 @@
   .event:nth-child(even) .event-card { text-align: left; }
 
   .event-time {
-    font-family: 'Lighthaus', 'OldStandard', Georgia, serif;
-    font-weight: 400;
     font-size: clamp(24px, 3.6vw, 46px);
     line-height: 1.1;
     color: var(--black);
@@ -490,9 +462,6 @@
   }
 
   .event-title {
-    font-family: 'OldStandard', serif;
-    font-weight: 400;
-    font-style: italic;
     font-size: clamp(14px, 1.7vw, 19px);
     line-height: 1.5;
     color: var(--black);
@@ -527,11 +496,8 @@
     }
   }
 
-  /* ============ БЛОК 5 — ДРЕСС-КОД + ПАЛИТРА ============ */
+  /* ============ БЛОК 5 — ДРЕСС-КОД + ПАЛИТРА (без засветов) ============ */
   .dresscode-text {
-    font-family: 'OldStandard', serif;
-    font-weight: 400;
-    font-style: italic;
     font-size: clamp(16px, 2.3vw, 26px);
     line-height: 1.9;
     color: var(--black);
@@ -539,7 +505,6 @@
     opacity: .9;
   }
 
-  /* палитра из «мягких» полосочек */
   .palette {
     display: flex;
     justify-content: center;
@@ -550,6 +515,7 @@
     flex-wrap: nowrap;
   }
 
+  /* полосочки — чистый цвет, капсульная форма, без прозрачности/маски */
   .palette-stripe {
     width: clamp(38px, 6vw, 66px);
     height: clamp(90px, 14vw, 160px);
@@ -557,23 +523,6 @@
     border-radius: 999px;
     flex: 0 0 auto;
 
-    /* мягкое растворение краёв сверху и снизу */
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      transparent 0%,
-      #000 18%,
-      #000 82%,
-      transparent 100%
-    );
-    mask-image: linear-gradient(
-      to bottom,
-      transparent 0%,
-      #000 18%,
-      #000 82%,
-      transparent 100%
-    );
-
-    /* поочерёдное появление */
     opacity: 0;
     transform: translateY(24px) scaleY(.7);
     transform-origin: center center;
@@ -592,6 +541,149 @@
   .palette.visible .palette-stripe:nth-child(3) { transition-delay: .2s;  }
   .palette.visible .palette-stripe:nth-child(4) { transition-delay: .3s;  }
   .palette.visible .palette-stripe:nth-child(5) { transition-delay: .4s;  }
+
+  /* ============ БЛОК 6 — ПОЖЕЛАНИЯ (с модалкой) ============ */
+  .wishes-text {
+    font-size: clamp(16px, 2.3vw, 26px);
+    line-height: 1.9;
+    color: var(--black);
+    max-width: 700px;
+    opacity: .9;
+  }
+
+  .show-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 46px;
+    border: 1.5px solid var(--black);
+    border-radius: 999px;
+    font-family: 'Lighthaus', Georgia, serif;
+    font-size: clamp(15px, 2vw, 22px);
+    letter-spacing: .06em;
+    color: var(--black);
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background .4s ease,
+      color .4s ease,
+      transform .35s cubic-bezier(.22, 1, .36, 1),
+      box-shadow .4s ease;
+  }
+
+  .show-btn:hover,
+  .show-btn:focus-visible,
+  .show-btn:active {
+    background: var(--black);
+    color: #fff;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .22);
+    transform: translateY(-2px);
+  }
+
+  /* ============ МОДАЛЬНОЕ ОКНО ============ */
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity .45s ease,
+      visibility .45s ease;
+  }
+
+  .modal.open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, .55);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-card {
+    position: relative;
+    z-index: 1;
+    background: #fff;
+    width: 100%;
+    max-width: 560px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: clamp(36px, 5vw, 56px) clamp(28px, 4vw, 48px);
+    border-radius: 6px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .4);
+    transform: scale(.92) translateY(24px);
+    transition: transform .5s cubic-bezier(.22, 1, .36, 1);
+    text-align: left;
+    font-family: 'Lighthaus', Georgia, serif;
+    color: var(--black);
+  }
+
+  .modal.open .modal-card {
+    transform: scale(1) translateY(0);
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--black);
+    background: #fff;
+    color: var(--black);
+    font-size: 22px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background .3s ease, color .3s ease, transform .3s ease;
+  }
+
+  .modal-close:hover,
+  .modal-close:focus-visible {
+    background: var(--black);
+    color: #fff;
+    transform: rotate(90deg);
+  }
+
+  .modal-title {
+    font-family: 'Lighthaus', Georgia, serif;
+    font-size: clamp(26px, 4vw, 42px);
+    line-height: 1.2;
+    color: var(--black);
+    margin-bottom: clamp(20px, 3vw, 32px);
+    text-align: center;
+  }
+
+  .modal-body p {
+    font-size: clamp(15px, 1.9vw, 20px);
+    line-height: 1.75;
+    color: var(--black);
+    margin-bottom: clamp(16px, 2.2vw, 22px);
+  }
+
+  .modal-body p:last-child { margin-bottom: 0; }
+
+  .modal-body strong {
+    display: block;
+    font-weight: 400;
+    font-size: clamp(16px, 2.1vw, 22px);
+    margin-bottom: 4px;
+    letter-spacing: .02em;
+  }
 
   /* ============ АНИМАЦИЯ ПОЯВЛЕНИЯ СНИЗУ ВВЕРХ ============ */
   .reveal {
@@ -703,9 +795,6 @@
   }
 
   .hint {
-    font-family: 'OldStandard', serif;
-    font-style: italic;
-    font-weight: 400;
     font-size: clamp(13px, 1.9vw, 21px);
     letter-spacing: .22em;
     text-transform: uppercase;
@@ -727,7 +816,7 @@
   @media (prefers-reduced-motion: reduce) {
     .q, .center, .envelope, .hint, .names, .date, .scroll-hint,
     .reveal, .event, .event-card, .event::before, .event::after,
-    .palette-stripe, .map-btn {
+    .palette-stripe, .map-btn, .show-btn, .modal, .modal-card {
       transition-duration: .01ms !important;
       transition-delay: 0s !important;
       animation: none;
@@ -859,7 +948,59 @@
       </div>
     </div>
 
+    <!-- ===== БЛОК 6 — ПОЖЕЛАНИЯ ===== -->
+    <div class="wishes section">
+      <h2 class="title section-title reveal">Пожелания</h2>
+
+      <p class="wishes-text reveal">
+        Несколько тёплых слов о том, что сделает наш праздник
+        ещё более уютным и радостным для каждого из вас.
+      </p>
+
+      <button class="show-btn reveal" id="openWishesBtn" type="button">
+        Показать
+      </button>
+    </div>
+
   </section>
+
+  <!-- ===== МОДАЛЬНОЕ ОКНО ===== -->
+  <div class="modal" id="wishesModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="wishesModalTitle">
+      <button class="modal-close" type="button" data-close aria-label="Закрыть">×</button>
+      <h3 class="modal-title" id="wishesModalTitle">Пожелания</h3>
+
+      <div class="modal-body">
+        <p>
+          <strong>Дети на празднике</strong>
+          Мы будем счастливы видеть ваших детей на нашем торжестве.
+          Пожалуйста, заранее сообщите нам об их возрасте и количестве,
+          чтобы мы могли подготовить удобные места и маленькие сюрпризы.
+        </p>
+
+        <p>
+          <strong>Цветы</strong>
+          Вместо традиционных букетов мы будем очень благодарны
+          за цветы в горшочках или небольшие композиции в горшках —
+          так они будут радовать нас дома гораздо дольше.
+        </p>
+
+        <p>
+          <strong>Подарки</strong>
+          Самым ценным подарком для нас будет ваше присутствие.
+          Если же вы хотите порадовать нас чем-то ещё, будем благодарны
+          за вклад в нашу семейную мечту — свадебное путешествие.
+        </p>
+
+        <p>
+          <strong>Фотографии</strong>
+          Пожалуйста, делитесь с нами вашими кадрами этого дня —
+          они станут частью нашей общей истории.
+        </p>
+      </div>
+    </div>
+  </div>
 
   <!-- ===== ЗАСТАВКА ===== -->
   <div class="intro" id="intro">
@@ -880,6 +1021,7 @@
   </div>
 
 <script>
+  /* ===== открытие приглашения ===== */
   const openBtn     = document.getElementById('openBtn');
   const centerInner = document.getElementById('centerInner');
   const intro       = document.getElementById('intro');
@@ -930,6 +1072,36 @@
   }, { threshold: 0.25, rootMargin: '0px 0px -8% 0px' });
 
   events.forEach(el => ioEvents.observe(el));
+
+  /* ===== модальное окно «Пожелания» ===== */
+  const wishesModal = document.getElementById('wishesModal');
+  const openWishes  = document.getElementById('openWishesBtn');
+
+  function openModal() {
+    wishesModal.classList.add('open');
+    wishesModal.setAttribute('aria-hidden', 'false');
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    wishesModal.classList.remove('open');
+    wishesModal.setAttribute('aria-hidden', 'true');
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+  }
+
+  openWishes.addEventListener('click', openModal);
+
+  wishesModal.querySelectorAll('[data-close]').forEach(el => {
+    el.addEventListener('click', closeModal);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && wishesModal.classList.contains('open')) {
+      closeModal();
+    }
+  });
 </script>
 
 </body>
