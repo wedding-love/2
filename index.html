@@ -129,6 +129,7 @@
     white-space: nowrap;
   }
 
+  /* Имена — появляются быстрее */
   .names {
     color: #fff;
     text-shadow:
@@ -136,14 +137,14 @@
       0 1px 4px rgba(0, 0, 0, .35);
 
     opacity: 0;
-    transform: translateY(50px);
-    transition: opacity 2.2s cubic-bezier(0.22, 0.61, 0.36, 1), transform 2.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+    transform: translateY(40px);
+    transition: opacity 1.8s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.8s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
 
   body.opened .names {
     opacity: 1;
     transform: translateY(0);
-    transition-delay: 4s;
+    transition-delay: 1.1s;
   }
 
   .names .amp {
@@ -158,23 +159,24 @@
     text-transform: none;
   }
 
+  /* Дата — тоже быстрее */
   .date {
     color: #fff;
     text-shadow:
       0 1px 14px rgba(0, 0, 0, .5),
       0 1px 4px rgba(0, 0, 0, .35);
     opacity: 0;
-    transform: translateY(50px);
-    transition: opacity 2.2s cubic-bezier(0.22, 0.61, 0.36, 1), transform 2.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+    transform: translateY(40px);
+    transition: opacity 1.8s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.8s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
 
   body.opened .date {
     opacity: 1;
     transform: translateY(0);
-    transition-delay: 4.5s;
+    transition-delay: 1.45s;
   }
 
-  /* ===== «Листайте вниз» — текст + стрелочка под ним, по центру ===== */
+  /* Кнопка «Листайте вниз» */
   .scroll-hint {
     margin-top: auto;
     padding-top: 40px;
@@ -182,13 +184,13 @@
     justify-content: center;
     opacity: 0;
     transform: translateY(20px);
-    transition: opacity 2s cubic-bezier(0.22, 0.61, 0.36, 1), transform 2s cubic-bezier(0.22, 0.61, 0.36, 1);
+    transition: opacity 1.8s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.8s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
 
   body.opened .scroll-hint {
     opacity: 1;
     transform: translateY(0);
-    transition-delay: 5s;
+    transition-delay: 1.9s;
   }
 
   .scroll-down-btn {
@@ -927,15 +929,17 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
-    padding: clamp(45px, 7vh, 85px) 6vw;
+    padding: clamp(45px, 7vh, 85px) 3vw;
     gap: clamp(28px, 4vw, 48px);
     color: #ffffff;
   }
 
+  /* «Мы вас очень ждём!» — в одну строку */
   .final-title {
     color: #ffffff;
-    white-space: normal;
-    font-size: clamp(28px, 6vw, 68px);
+    white-space: nowrap;
+    font-size: clamp(20px, 5.2vw, 60px);
+    letter-spacing: 0.03em;
   }
 
   .final-photo {
@@ -1058,38 +1062,42 @@
     margin-bottom: 8px;
   }
 
-  /* ============ ЗАСТАВКА — ОЧЕНЬ МЕДЛЕННАЯ ПЛАВНАЯ АНИМАЦИЯ ============ */
+  /* ============================================================
+     ЗАСТАВКА — НОВАЯ АНИМАЦИЯ: РАСКРЫТИЕ КРУГОМ (IRIS REVEAL)
+     заставка схлопывается в точку из центра через clip-path,
+     а конверт «улетает в камеру» и растворяется
+     ============================================================ */
   .intro {
     position: fixed;
     inset: 0;
     z-index: 10;
     overflow: hidden;
+    clip-path: circle(150% at 50% 50%);
+    transition: clip-path 3.2s cubic-bezier(0.65, 0, 0.35, 1);
+    will-change: clip-path;
+    /* fallback: если браузер не поддерживает clip-path transition */
+    background: #000;
   }
 
-  body.opened .intro { pointer-events: none; }
+  body.opened .intro {
+    clip-path: circle(0% at 50% 50%);
+    pointer-events: none;
+  }
 
-  .q {
+  /* фон заставки — общий, с лёгким «наездом камеры» */
+  .intro-bg {
     position: absolute;
-    width: 50%;
-    height: 50%;
-    background-image: url('Изображение 93.jpeg');
-    background-size: 200% 200%;
-    background-repeat: no-repeat;
+    inset: 0;
+    background: url('Изображение 93.jpeg') center center / cover no-repeat;
+    transition: transform 3.2s cubic-bezier(0.65, 0, 0.35, 1);
     will-change: transform;
-    /* очень медленное, очень плавное раскрытие (5.5s + мягкая кривая) */
-    transition: transform 5.5s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .q.tl { top: 0;    left: 0;   background-position: 0%   0%;   }
-  .q.tr { top: 0;    right: 0;  background-position: 100% 0%;   }
-  .q.bl { bottom: 0; left: 0;   background-position: 0%   100%; }
-  .q.br { bottom: 0; right: 0;  background-position: 100% 100%; }
+  body.opened .intro-bg {
+    transform: scale(1.18);
+  }
 
-  body.opened .q.tl { transform: translate(-101%, -101%); }
-  body.opened .q.tr { transform: translate(101%, -101%);  }
-  body.opened .q.bl { transform: translate(-101%, 101%);  }
-  body.opened .q.br { transform: translate(101%, 101%);   }
-
+  /* центр: конверт + подпись */
   .center {
     position: absolute;
     inset: 0;
@@ -1097,12 +1105,12 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: opacity 1.2s ease, transform 1.2s ease;
+    transition: opacity 1.4s ease, transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   body.opened .center {
     opacity: 0;
-    transform: scale(1.08);
+    transform: scale(1.55) translateY(-20px);
     pointer-events: none;
   }
 
@@ -1173,7 +1181,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .q, .center, .envelope, .hint, .names, .date, .scroll-hint,
+    .intro, .intro-bg, .center, .envelope, .hint, .names, .date, .scroll-hint,
     .anim-fade-up, .anim-fade-left, .anim-fade-right, .anim-scale,
     .event, .event-card, .event::before, .event::after,
     .palette-stripe, .map-btn, .show-btn, .submit-btn, .modal, .modal-card {
@@ -1467,7 +1475,7 @@
       </div>
     </div>
 
-    <!-- ===== БЛОК 9 — «Мы вас очень ждём!» + финальное фото ===== -->
+    <!-- ===== БЛОК 9 — «Мы вас очень ждём!» в одну строку + фото ===== -->
     <div class="final">
       <h2 class="title final-title">Мы вас очень ждём!</h2>
 
@@ -1516,12 +1524,9 @@
     </div>
   </div>
 
-  <!-- ===== ЗАСТАВКА ===== -->
+  <!-- ===== ЗАСТАВКА (новая анимация — iris reveal) ===== -->
   <div class="intro" id="intro">
-    <div class="q tl"></div>
-    <div class="q tr"></div>
-    <div class="q bl"></div>
-    <div class="q br"></div>
+    <div class="intro-bg"></div>
 
     <div class="center">
       <div class="center-inner" id="centerInner">
@@ -1550,8 +1555,8 @@
     window.scrollTo(0, 1);
     window.scrollTo(0, 0);
 
-    // заставка скрывается после медленного раскрытия (5.5s) + запас
-    setTimeout(() => { intro.style.display = 'none'; }, 6500);
+    // убираем заставку после завершения iris-анимации (3.2s) + запас
+    setTimeout(() => { intro.style.display = 'none'; }, 3600);
   }
 
   openBtn.addEventListener('click', openInvitation);
@@ -1564,35 +1569,31 @@
   });
 
   /* ===========================================================
-     УНИВЕРСАЛЬНАЯ АНИМАЦИЯ ПОЯВЛЕНИЯ ВСЕХ ЭЛЕМЕНТОВ ЧЕРЕЗ JS
-     — только при полной видимости (threshold 0.35 + отступ снизу)
+     УНИВЕРСАЛЬНАЯ АНИМАЦИЯ ВСЕХ ЭЛЕМЕНТОВ ЧЕРЕЗ JS
+     — только при полной видимости (threshold 0.35)
      — медленный дорогой последовательный stagger (180 мс)
-     — длительность перехода 2.4s (в CSS)
      =========================================================== */
 
-  // Все элементы, к которым применяется анимация
   const ANIM_SELECTORS = [
-    '.section-title',        // все заголовки секций
+    '.section-title',
     '.invitation-text',
     '.wedding-date',
-    '.collage-item',         // 4 фото каскадом
+    '.collage-item',
     '.venue-photo',
     '.venue-info',
     '.dresscode-text',
     '.wishes-text',
     '.show-btn',
-    '.form-group',           // каждое поле формы
+    '.form-group',
     '.submit-btn',
-    '.contact-item',         // 2 квадратные карточки Telegram
+    '.contact-item',
     '.final-title',
     '.final-photo img'
   ];
 
   const animEls = document.querySelectorAll(ANIM_SELECTORS.join(','));
 
-  // Навешиваем классы появления через JS
   animEls.forEach(el => {
-    // чередуем типы по смыслу
     if (el.matches('.collage-item, .final-photo img, .venue-photo')) {
       el.classList.add('anim-scale');
     } else if (el.matches('.venue-info')) {
@@ -1604,19 +1605,13 @@
     }
   });
 
-  // Наблюдатель: появляются только при полной видимости
   const fadeObserver = new IntersectionObserver((entries) => {
-    // считаем индекс для каскада: элементы, попавшие в кадр одновременно,
-    // идут друг за другом с задержкой 180 мс
     let batchIndex = 0;
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         const target = entry.target;
-
-        // stagger по порядку появления в этой пачке
         const delay = Math.min(batchIndex * 180, 1200);
         batchIndex++;
-
         setTimeout(() => target.classList.add('visible'), delay);
         fadeObserver.unobserve(target);
       }
@@ -1628,13 +1623,13 @@
 
   animEls.forEach(el => fadeObserver.observe(el));
 
-  /* ===== события программы — своя поочерёдная анимация ===== */
+  /* ===== события программы — поочерёдная анимация ===== */
   const events = document.querySelectorAll('.event');
   const ioEvents = new IntersectionObserver((entries) => {
     let counter = 0;
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        const delay = counter * 220; // медленный шаг между событиями
+        const delay = counter * 220;
         counter++;
         setTimeout(() => entry.target.classList.add('visible'), delay);
         ioEvents.unobserve(entry.target);
@@ -1643,7 +1638,7 @@
   }, { threshold: 0.3, rootMargin: '0px 0px -10% 0px' });
   events.forEach(el => ioEvents.observe(el));
 
-  /* ===== палитра — поочерёдное появление ===== */
+  /* ===== палитра ===== */
   const palette = document.querySelector('.palette');
   if (palette) {
     const ioPalette = new IntersectionObserver((entries) => {
