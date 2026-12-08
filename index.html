@@ -63,32 +63,32 @@
     --line: rgba(17, 17, 17, .7);
   }
 
-  /* ============ АНИМАЦИИ ============ */
+  /* ============ АНИМАЦИИ (медленные, дорогие) ============ */
   .anim-fade-up {
     opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 1.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+    transform: translateY(50px);
+    transition: opacity 2.4s cubic-bezier(0.22, 0.61, 0.36, 1), transform 2.4s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
   .anim-fade-up.visible { opacity: 1; transform: translateY(0); }
 
   .anim-fade-left {
     opacity: 0;
-    transform: translateX(-40px);
-    transition: opacity 1.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+    transform: translateX(-50px);
+    transition: opacity 2.4s cubic-bezier(0.22, 0.61, 0.36, 1), transform 2.4s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
   .anim-fade-left.visible { opacity: 1; transform: translateX(0); }
 
   .anim-fade-right {
     opacity: 0;
-    transform: translateX(40px);
-    transition: opacity 1.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+    transform: translateX(50px);
+    transition: opacity 2.4s cubic-bezier(0.22, 0.61, 0.36, 1), transform 2.4s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
   .anim-fade-right.visible { opacity: 1; transform: translateX(0); }
 
   .anim-scale {
     opacity: 0;
-    transform: scale(0.95);
-    transition: opacity 1.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+    transform: scale(0.92);
+    transition: opacity 2.4s cubic-bezier(0.22, 0.61, 0.36, 1), transform 2.4s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
   .anim-scale.visible { opacity: 1; transform: scale(1); }
 
@@ -136,14 +136,14 @@
       0 1px 4px rgba(0, 0, 0, .35);
 
     opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 1.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+    transform: translateY(50px);
+    transition: opacity 2.2s cubic-bezier(0.22, 0.61, 0.36, 1), transform 2.2s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
 
   body.opened .names {
     opacity: 1;
     transform: translateY(0);
-    transition-delay: .9s;
+    transition-delay: 4s;
   }
 
   .names .amp {
@@ -164,37 +164,39 @@
       0 1px 14px rgba(0, 0, 0, .5),
       0 1px 4px rgba(0, 0, 0, .35);
     opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 1.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+    transform: translateY(50px);
+    transition: opacity 2.2s cubic-bezier(0.22, 0.61, 0.36, 1), transform 2.2s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
 
   body.opened .date {
     opacity: 1;
     transform: translateY(0);
-    transition-delay: 1.15s;
+    transition-delay: 4.5s;
   }
 
-  /* ===== «Листайте вниз» — просто белый текст без подложки ===== */
+  /* ===== «Листайте вниз» — текст + стрелочка под ним, по центру ===== */
   .scroll-hint {
     margin-top: auto;
     padding-top: 40px;
     display: flex;
     justify-content: center;
     opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 1.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+    transform: translateY(20px);
+    transition: opacity 2s cubic-bezier(0.22, 0.61, 0.36, 1), transform 2s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
 
   body.opened .scroll-hint {
     opacity: 1;
     transform: translateY(0);
-    transition-delay: 1.4s;
+    transition-delay: 5s;
   }
 
   .scroll-down-btn {
-    display: inline-flex;
+    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 14px;
     background: transparent;
     border: none;
     padding: 0;
@@ -209,7 +211,7 @@
     text-shadow:
       0 2px 12px rgba(0, 0, 0, .55),
       0 1px 3px rgba(0, 0, 0, .35);
-    transition: opacity .25s ease, transform .25s ease;
+    transition: opacity .35s ease;
     -webkit-tap-highlight-color: transparent;
     -webkit-appearance: none;
     appearance: none;
@@ -218,20 +220,22 @@
   .scroll-down-btn:hover,
   .scroll-down-btn:focus-visible {
     opacity: .8;
-    transform: translateY(-1px);
     outline: none;
   }
 
-  .scroll-down-btn:active { transform: translateY(0); }
-
   .scroll-down-btn svg {
-    margin-left: 10px;
-    width: 11px;
-    height: 11px;
+    width: 14px;
+    height: 14px;
     fill: none;
     stroke: #ffffff;
     stroke-width: 1.4;
     flex-shrink: 0;
+    animation: arrowBounce 2.6s ease-in-out infinite;
+  }
+
+  @keyframes arrowBounce {
+    0%, 100% { transform: translateY(0);    opacity: 1;   }
+    50%      { transform: translateY(6px);  opacity: .65; }
   }
 
   /* ============ ОБЩЕЕ ДЛЯ БЕЛЫХ БЛОКОВ ============ */
@@ -437,7 +441,7 @@
     transform: translate(-50%, -50%) scale(0);
     opacity: 0;
     z-index: 2;
-    transition: opacity .6s ease, transform .8s cubic-bezier(.34, 1.4, .64, 1);
+    transition: opacity .7s ease, transform .9s cubic-bezier(.34, 1.4, .64, 1);
   }
 
   .event::after {
@@ -450,7 +454,7 @@
     transform: translate(-50%, -50%) scale(0);
     opacity: 0;
     z-index: 3;
-    transition: opacity .5s ease, transform .6s cubic-bezier(.34, 1.4, .64, 1);
+    transition: opacity .6s ease, transform .8s cubic-bezier(.34, 1.4, .64, 1);
   }
 
   .event.visible::before {
@@ -461,7 +465,7 @@
   .event.visible::after {
     opacity: 1;
     transform: translate(-50%, -50%) scale(1);
-    transition-delay: .2s;
+    transition-delay: .25s;
   }
 
   .event-card {
@@ -473,16 +477,16 @@
     border-radius: 4px;
     background: #fff;
     opacity: 0;
-    transition: opacity 1.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.7s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow .35s ease;
+    transition: opacity 2.2s cubic-bezier(0.22, 0.61, 0.36, 1), transform 2.2s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow .35s ease;
   }
 
-  .event:nth-child(odd) .event-card  { transform: translateX(55px) scale(.9); }
-  .event:nth-child(even) .event-card { transform: translateX(-55px) scale(.9); }
+  .event:nth-child(odd) .event-card  { transform: translateX(55px) scale(.92); }
+  .event:nth-child(even) .event-card { transform: translateX(-55px) scale(.92); }
 
   .event.visible .event-card {
     opacity: 1;
     transform: translateX(0) scale(1);
-    transition-delay: .15s;
+    transition-delay: .2s;
   }
 
   .event-card:hover { box-shadow: 0 12px 26px rgba(0, 0, 0, .12); }
@@ -537,7 +541,7 @@
     .event:nth-child(even) .event-card {
       max-width: none;
       text-align: left;
-      transform: translateX(30px) scale(.9);
+      transform: translateX(30px) scale(.92);
     }
 
     .event.visible .event-card {
@@ -574,9 +578,9 @@
     border-radius: 999px;
     flex: 0 0 auto;
     opacity: 0;
-    transform: translateY(24px) scaleY(.7);
+    transform: translateY(30px) scaleY(.7);
     transform-origin: center center;
-    transition: opacity 1.4s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+    transition: opacity 2s cubic-bezier(0.22, 0.61, 0.36, 1), transform 2s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
 
   .palette.visible .palette-stripe {
@@ -585,10 +589,10 @@
   }
 
   .palette.visible .palette-stripe:nth-child(1) { transition-delay: 0s;   }
-  .palette.visible .palette-stripe:nth-child(2) { transition-delay: .1s;  }
-  .palette.visible .palette-stripe:nth-child(3) { transition-delay: .2s;  }
-  .palette.visible .palette-stripe:nth-child(4) { transition-delay: .3s;  }
-  .palette.visible .palette-stripe:nth-child(5) { transition-delay: .4s;  }
+  .palette.visible .palette-stripe:nth-child(2) { transition-delay: .18s; }
+  .palette.visible .palette-stripe:nth-child(3) { transition-delay: .36s; }
+  .palette.visible .palette-stripe:nth-child(4) { transition-delay: .54s; }
+  .palette.visible .palette-stripe:nth-child(5) { transition-delay: .72s; }
 
   /* ============ БЛОК 6 — ПОЖЕЛАНИЯ ============ */
   .wishes-text {
@@ -823,7 +827,7 @@
 
   .form.hidden { display: none; }
 
-  /* ============ БЛОК 8 — КОНТАКТЫ (квадратные карточки) ============ */
+  /* ============ БЛОК 8 — КОНТАКТЫ ============ */
   .contacts {
     background: #111111;
     display: flex;
@@ -916,7 +920,7 @@
     text-transform: none;
   }
 
-  /* ============ БЛОК 9 — ФИНАЛЬНЫЙ (заголовок + фото) ============ */
+  /* ============ БЛОК 9 — ФИНАЛЬНЫЙ ============ */
   .final {
     background: #111111;
     display: flex;
@@ -1054,7 +1058,7 @@
     margin-bottom: 8px;
   }
 
-  /* ============ ЗАСТАВКА ============ */
+  /* ============ ЗАСТАВКА — ОЧЕНЬ МЕДЛЕННАЯ ПЛАВНАЯ АНИМАЦИЯ ============ */
   .intro {
     position: fixed;
     inset: 0;
@@ -1072,7 +1076,8 @@
     background-size: 200% 200%;
     background-repeat: no-repeat;
     will-change: transform;
-    transition: transform 4.2s cubic-bezier(.19, 1, .22, 1);
+    /* очень медленное, очень плавное раскрытие (5.5s + мягкая кривая) */
+    transition: transform 5.5s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .q.tl { top: 0;    left: 0;   background-position: 0%   0%;   }
@@ -1092,12 +1097,12 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: opacity .8s ease, transform .8s ease;
+    transition: opacity 1.2s ease, transform 1.2s ease;
   }
 
   body.opened .center {
     opacity: 0;
-    transform: scale(1.06);
+    transform: scale(1.08);
     pointer-events: none;
   }
 
@@ -1202,34 +1207,34 @@
 
     <!-- ===== БЛОК 2 — ПРИГЛАШЕНИЕ ===== -->
     <div class="story section">
-      <h2 class="greeting title section-title anim-fade-up">Дорогие близкие!</h2>
+      <h2 class="greeting title section-title">Дорогие близкие!</h2>
 
-      <p class="invitation-text anim-fade-up">
+      <p class="invitation-text">
         С радостью и волнением приглашаем вас разделить с нами
         самый счастливый день нашей жизни — день нашей свадьбы.
         Будем счастливы видеть вас среди наших гостей.
       </p>
 
-      <p class="wedding-date anim-fade-up">12 · 09 · 2027</p>
+      <p class="wedding-date">12 · 09 · 2027</p>
 
       <div class="collage">
-        <div class="collage-item anim-scale"><img src="Изображение 100.jpeg" alt=""></div>
-        <div class="collage-item anim-scale"><img src="Изображение 99.jpeg"  alt=""></div>
-        <div class="collage-item anim-scale"><img src="Изображение 98.jpeg"  alt=""></div>
-        <div class="collage-item anim-scale"><img src="Изображение 97.jpeg"  alt=""></div>
+        <div class="collage-item"><img src="Изображение 100.jpeg" alt=""></div>
+        <div class="collage-item"><img src="Изображение 99.jpeg"  alt=""></div>
+        <div class="collage-item"><img src="Изображение 98.jpeg"  alt=""></div>
+        <div class="collage-item"><img src="Изображение 97.jpeg"  alt=""></div>
       </div>
     </div>
 
     <!-- ===== БЛОК 3 — МЕСТО ПРОВЕДЕНИЯ ===== -->
     <div class="venue section">
-      <h2 class="venue-title title section-title anim-fade-up">Место проведения</h2>
+      <h2 class="venue-title title section-title">Место проведения</h2>
 
       <div class="venue-content">
-        <div class="venue-photo anim-fade-left">
+        <div class="venue-photo">
           <img src="2026-12-07 19.51.17-Photoroom.png" alt="Место проведения">
         </div>
 
-        <div class="venue-info anim-fade-right">
+        <div class="venue-info">
           <p class="venue-address">
             Загородный клуб «Белый сад»<br>
             г. Москва, ул. Примерная, 1
@@ -1247,7 +1252,7 @@
 
     <!-- ===== БЛОК 4 — ПРОГРАММА ДНЯ ===== -->
     <div class="program">
-      <h2 class="title section-title anim-fade-up">Программа дня</h2>
+      <h2 class="title section-title">Программа дня</h2>
 
       <div class="program-list">
         <div class="event">
@@ -1289,9 +1294,9 @@
 
     <!-- ===== БЛОК 5 — ДРЕСС-КОД ===== -->
     <div class="dresscode section">
-      <h2 class="title section-title anim-fade-up">Дресс-код</h2>
+      <h2 class="title section-title">Дресс-код</h2>
 
-      <p class="dresscode-text anim-fade-up">
+      <p class="dresscode-text">
         Мы будем очень признательны, если вы поддержите палитру нашего
         торжества и выберете наряд в этих тёплых, природных оттенках.
         Пусть этот день будет по-настоящему красивым и гармоничным
@@ -1309,35 +1314,35 @@
 
     <!-- ===== БЛОК 6 — ПОЖЕЛАНИЯ ===== -->
     <div class="wishes section">
-      <h2 class="title section-title anim-fade-up">Пожелания</h2>
+      <h2 class="title section-title">Пожелания</h2>
 
-      <p class="wishes-text anim-fade-up">
+      <p class="wishes-text">
         Несколько тёплых слов о том, что сделает наш праздник
         ещё более уютным и радостным для каждого из вас.
       </p>
 
-      <button class="show-btn anim-fade-up" id="openWishesBtn" type="button">
+      <button class="show-btn" id="openWishesBtn" type="button">
         Показать
       </button>
     </div>
 
     <!-- ===== БЛОК 7 — АНКЕТА ГОСТЯ ===== -->
     <div class="guest-form">
-      <h2 class="title section-title anim-fade-up">Анкета гостя</h2>
+      <h2 class="title section-title">Анкета гостя</h2>
 
-      <p class="guest-form-intro anim-fade-up">
+      <p class="guest-form-intro">
         Пожалуйста, ответьте на несколько вопросов, чтобы мы могли
         позаботиться о каждом госте и сделать праздник по-настоящему
         комфортным для вас.
       </p>
 
       <form class="guest-form-el form" id="guestForm" novalidate>
-        <div class="form-group anim-fade-up">
+        <div class="form-group">
           <label class="form-label" for="guestName">Имя и фамилия</label>
           <input class="form-input" type="text" id="guestName" name="name" placeholder="Как вас зовут?" required>
         </div>
 
-        <div class="form-group anim-fade-up">
+        <div class="form-group">
           <span class="form-label">Придёте ли вы?</span>
           <div class="option-list">
             <label class="option">
@@ -1353,7 +1358,7 @@
           </div>
         </div>
 
-        <div class="form-group anim-fade-up">
+        <div class="form-group">
           <span class="form-label">С кем вы будете?</span>
           <div class="option-list">
             <label class="option">
@@ -1374,7 +1379,7 @@
           </div>
         </div>
 
-        <div class="form-group anim-fade-up">
+        <div class="form-group">
           <span class="form-label">Предпочтения по напиткам</span>
           <div class="option-list">
             <label class="option option-checkbox">
@@ -1405,12 +1410,12 @@
           </div>
         </div>
 
-        <div class="form-group anim-fade-up">
+        <div class="form-group">
           <label class="form-label" for="guestNotes">Аллергии и особые пожелания по еде</label>
           <textarea class="form-textarea" id="guestNotes" name="notes" placeholder="Например: аллергия на орехи, вегетарианство…"></textarea>
         </div>
 
-        <button class="submit-btn anim-fade-up" type="submit">Отправить</button>
+        <button class="submit-btn" type="submit">Отправить</button>
       </form>
 
       <div class="form-success" id="formSuccess">
@@ -1420,17 +1425,17 @@
       </div>
     </div>
 
-    <!-- ===== БЛОК 8 — КОНТАКТЫ (квадратные карточки) ===== -->
+    <!-- ===== БЛОК 8 — КОНТАКТЫ ===== -->
     <div class="contacts">
-      <h2 class="title section-title anim-fade-up">Контакты</h2>
+      <h2 class="title section-title">Контакты</h2>
 
-      <p class="contacts-intro anim-fade-up">
+      <p class="contacts-intro">
         Если у вас остались вопросы — напишите нам в Telegram,
         мы всегда рады помочь и ответить.
       </p>
 
       <div class="contacts-list">
-        <a class="contact-item anim-fade-up"
+        <a class="contact-item"
            href="https://t.me/alexander"
            target="_blank"
            rel="noopener noreferrer">
@@ -1445,7 +1450,7 @@
           </span>
         </a>
 
-        <a class="contact-item anim-fade-up"
+        <a class="contact-item"
            href="https://t.me/maria"
            target="_blank"
            rel="noopener noreferrer">
@@ -1464,12 +1469,10 @@
 
     <!-- ===== БЛОК 9 — «Мы вас очень ждём!» + финальное фото ===== -->
     <div class="final">
-      <h2 class="title final-title anim-fade-up">Мы вас очень ждём!</h2>
+      <h2 class="title final-title">Мы вас очень ждём!</h2>
 
       <div class="final-photo">
-        <img class="anim-scale"
-             src="Изображение 106-Photoroom.png"
-             alt="Финальное фото">
+        <img src="Изображение 106-Photoroom.png" alt="Финальное фото">
       </div>
     </div>
 
@@ -1547,7 +1550,8 @@
     window.scrollTo(0, 1);
     window.scrollTo(0, 0);
 
-    setTimeout(() => { intro.style.display = 'none'; }, 4400);
+    // заставка скрывается после медленного раскрытия (5.5s) + запас
+    setTimeout(() => { intro.style.display = 'none'; }, 6500);
   }
 
   openBtn.addEventListener('click', openInvitation);
@@ -1559,41 +1563,87 @@
     if (story) story.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  /* ===== универсальный наблюдатель anim-* ===== */
+  /* ===========================================================
+     УНИВЕРСАЛЬНАЯ АНИМАЦИЯ ПОЯВЛЕНИЯ ВСЕХ ЭЛЕМЕНТОВ ЧЕРЕЗ JS
+     — только при полной видимости (threshold 0.35 + отступ снизу)
+     — медленный дорогой последовательный stagger (180 мс)
+     — длительность перехода 2.4s (в CSS)
+     =========================================================== */
+
+  // Все элементы, к которым применяется анимация
+  const ANIM_SELECTORS = [
+    '.section-title',        // все заголовки секций
+    '.invitation-text',
+    '.wedding-date',
+    '.collage-item',         // 4 фото каскадом
+    '.venue-photo',
+    '.venue-info',
+    '.dresscode-text',
+    '.wishes-text',
+    '.show-btn',
+    '.form-group',           // каждое поле формы
+    '.submit-btn',
+    '.contact-item',         // 2 квадратные карточки Telegram
+    '.final-title',
+    '.final-photo img'
+  ];
+
+  const animEls = document.querySelectorAll(ANIM_SELECTORS.join(','));
+
+  // Навешиваем классы появления через JS
+  animEls.forEach(el => {
+    // чередуем типы по смыслу
+    if (el.matches('.collage-item, .final-photo img, .venue-photo')) {
+      el.classList.add('anim-scale');
+    } else if (el.matches('.venue-info')) {
+      el.classList.add('anim-fade-right');
+    } else if (el.matches('.venue-photo')) {
+      el.classList.add('anim-fade-left');
+    } else {
+      el.classList.add('anim-fade-up');
+    }
+  });
+
+  // Наблюдатель: появляются только при полной видимости
   const fadeObserver = new IntersectionObserver((entries) => {
+    // считаем индекс для каскада: элементы, попавшие в кадр одновременно,
+    // идут друг за другом с задержкой 180 мс
+    let batchIndex = 0;
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        const parent = entry.target.parentElement;
-        const siblings = parent
-          ? Array.from(parent.querySelectorAll('.anim-fade-up, .anim-fade-left, .anim-fade-right, .anim-scale'))
-          : [entry.target];
-        const idx = siblings.indexOf(entry.target);
-        const delay = Math.min(Math.max(0, idx) * 70, 400);
-        setTimeout(() => entry.target.classList.add('visible'), delay);
-        fadeObserver.unobserve(entry.target);
+        const target = entry.target;
+
+        // stagger по порядку появления в этой пачке
+        const delay = Math.min(batchIndex * 180, 1200);
+        batchIndex++;
+
+        setTimeout(() => target.classList.add('visible'), delay);
+        fadeObserver.unobserve(target);
       }
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+  }, {
+    threshold: 0.35,
+    rootMargin: '0px 0px -12% 0px'
+  });
 
-  document.querySelectorAll('.anim-fade-up, .anim-fade-left, .anim-fade-right, .anim-scale')
-    .forEach(el => fadeObserver.observe(el));
+  animEls.forEach(el => fadeObserver.observe(el));
 
-  /* ===== события программы ===== */
+  /* ===== события программы — своя поочерёдная анимация ===== */
   const events = document.querySelectorAll('.event');
   const ioEvents = new IntersectionObserver((entries) => {
     let counter = 0;
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        const delay = counter * 180;
+        const delay = counter * 220; // медленный шаг между событиями
         counter++;
         setTimeout(() => entry.target.classList.add('visible'), delay);
         ioEvents.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.25, rootMargin: '0px 0px -8% 0px' });
+  }, { threshold: 0.3, rootMargin: '0px 0px -10% 0px' });
   events.forEach(el => ioEvents.observe(el));
 
-  /* ===== палитра ===== */
+  /* ===== палитра — поочерёдное появление ===== */
   const palette = document.querySelector('.palette');
   if (palette) {
     const ioPalette = new IntersectionObserver((entries) => {
@@ -1603,7 +1653,7 @@
           ioPalette.disconnect();
         }
       });
-    }, { threshold: 0.3 });
+    }, { threshold: 0.35, rootMargin: '0px 0px -10% 0px' });
     ioPalette.observe(palette);
   }
 
